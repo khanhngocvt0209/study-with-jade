@@ -19,3 +19,5 @@
 #profileBtn,#teacherBtn{white-space:nowrap}
 @media(max-width:1000px){.teacher-columns{grid-template-columns:1fr}.topbar{gap:10px}.topbar nav{gap:10px}}
 @media(max-width:630px){.teacher-studio{padding:20px}.teacher-studio .form-inline{grid-template-columns:1fr}.topbar .outline{padding:8px 11px;font-size:14px}.topbar .brand{font-size:1.4rem}}
+
+@media(max-width:630px){#teacherBtn{display:none}.topbar{padding:0 10px;gap:7px}.topbar .brand{font-size:1.22rem}.topbar .outline{font-size:12px;padding:7px 8px}}
