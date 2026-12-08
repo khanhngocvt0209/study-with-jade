@@ -1,0 +1,23 @@
+name: Static web checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check required assets and JavaScript syntax
+        run: |
+          test -f public/index.html
+          test -f public/styles.css
+          test -f public/app.js
+          test -f public/teacher.js
+          cp public/app.js /tmp/jade-app.mjs
+          cp public/teacher.js /tmp/jade-teacher.mjs
+          node --check /tmp/jade-app.mjs
+          node --check /tmp/jade-teacher.mjs
