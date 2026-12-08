@@ -1,2 +1,68 @@
-# study-with-jade
-Personalised English Learning Platform
+# Study with Jade ୨ৎ
+
+Responsive English learning platform. Retro editorial bento design; **TOEIC** is the active collection. General English, IELTS and Communication are placeholders for future development.
+
+## Live stack
+
+- Frontend: static HTML, CSS and JavaScript (no build step)
+- Hosting: Cloudflare Pages
+- Authentication/database: Supabase project `study-with-jade`
+- Source: GitHub repository `khanhngocvt0209/study-with-jade`
+
+## Deploy to Cloudflare Pages
+
+In Cloudflare **Workers & Pages → Create application**, select the legacy **Continue to Pages** link (if shown), then **Connect to Git**. Choose the `study-with-jade` repository and branch `main`.
+
+Build framework: **None**. Build command: **leave blank**. Build output directory: **/** (repository root). Deploy. Subsequent commits to `main` will automatically trigger builds.
+
+If Cloudflare offers a Workers repository-based workflow instead, switch to the Pages workflow. These are different deployment targets.
+
+## Supabase authentication
+
+The browser uses a **publishable** Supabase key (safe to publish only when RLS is correctly enabled). Never put a service-role/secret key or database password in this repository.
+
+Supabase Auth → URL Configuration:
+- Set **Site URL** to the actual Cloudflare Pages deployment URL after deploy.
+- Add that exact URL to **Redirect URLs**.
+- Email/password signup and email confirmations can be configured in Auth → Providers → Email.
+
+**IMPORTANT:** New users become `student` by default. A trusted database administrator must grant the teacher role **manually** to the verified teacher's authenticated user ID. Do not add self-service teacher role selection.
+
+For example, run in the Supabase SQL Editor only after confirming the target account:
+```sql
+update public.profiles
+set role = 'teacher'
+where id = 'REPLACE_WITH_VERIFIED_TEACHER_AUTH_USER_UUID';
+```
+
+## Database
+
+Migration `jade_v1_secure_learning_schema` has been applied to the connected Supabase project. Tables include profiles, lessons, lesson assignments, knowledge items, test records, mistake records, study logs and learning reports.
+
+All exposed public tables use Row Level Security:
+- Students can only view their own test records, notes and assigned published lessons.
+- Teachers can view and manage records after being explicitly verified and assigned.
+- Study logs can be created only by their owner (or teacher).
+- No historical student data or answer keys are hard-coded in the frontend.
+
+## Current scope
+
+- Responsive landing page and TOEIC bento navigation
+- Supabase email/password authentication
+- Private student dashboard with verified records only
+- Lessons, vocabulary, review queue, tests, mistakes, growth journal
+- Study logging and teacher-aware UI
+
+**Not yet implemented:** actual TOEIC question engine, scoring via backend, detailed lesson content import, complete historical records of the student, teacher editing interface, automated 7-lesson/monthly reports. They require further development and validation. The visual dashboard must not be mistaken for full functionality.
+
+## Security and quality
+
+- Do not copy private student records into a public GitHub repository.
+- Never disable RLS to fix authorization errors.
+- Verify student A cannot read student B's records before real-data import.
+- Use a teacher account to import data only after verifying the account has the correct role.
+- Check mobile/desktop browsers and audio before opening real TOEIC assessments.
+
+## Color palette
+
+Pink `#F8D5DF` · Yellow `#FCF8C5` · Lime `#D3E5A3` · Green `#ABD79E` · Blue `#B7D9F0` · Ice `#C8EEF1`.
