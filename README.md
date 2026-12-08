@@ -66,3 +66,11 @@ All exposed public tables use Row Level Security:
 ## Color palette
 
 Pink `#F8D5DF` · Yellow `#FCF8C5` · Lime `#D3E5A3` · Green `#ABD79E` · Blue `#B7D9F0` · Ice `#C8EEF1`.
+
+## Update: personalized targets and Teacher Center (Dec 2026)
+
+- TOEIC goals are not preassigned. Each authenticated account chooses a goal in **My Profile**; the database enforces values from 10 to 990 in steps of five.
+- Teacher Center appears only for verified teacher accounts. It includes pending student roster, test record input, lesson creation, lesson assignment and registered-student linking.
+- Existing Mai Tra My historical roster: placement 570, eight provisional test records; each source is labeled unverified until original material is reviewed. No learner account has been linked yet; the target remains unset.
+- A teacher can link a pending roster entry to a verified student's registered account, then transfer historical scores via a privileged server-side function. Verify the account holder before linking.
+- Known limitations: full lesson content, question engine and audio still pending; no verified end-to-end browser tests yet. Security advisor flags optional leaked-password protection and the intentionally teacher-restricted history-sync RPC for review.
