@@ -4,7 +4,7 @@ const labels={books:'Books & Courses',vocabulary:'Vocabulary by Topic',parts:'Pr
 const icons={books:'▤',vocabulary:'✿',parts:'✧',grammar:'❀'};
 export function setupToeicLibrary(db,{getSession,getProfile}){
  const root=document.createElement('section');root.id='toeicLearningLibrary';root.className='library-page';root.hidden=true;document.querySelector('#toeic').append(root);
- let modules=[],attempts=[],loaded=false,activeModule=null,currentQuestions=[],answers={},result=null,busy=false;
+ let modules=[],attempts=[],loaded=false,activeModule=null,currentQuestions=[],words=[],answers={},result=null,busy=false;
 
  const feature=document.createElement('div');feature.className='library-entry-tiles';feature.innerHTML=[
   ['books','Books & Courses','#f8d5df','▤'],
@@ -51,12 +51,16 @@ export function setupToeicLibrary(db,{getSession,getProfile}){
   return button(book||part?base:link(),'Back to '+(book||part?'category':'library'))+
    header(specific)+nav+(rows.length?modulesHtml(rows):'<p class="notice">No published exercises in this category yet. New material will be added without blocking the other books.</p>');
  }
+ function wordCards(){
+  if(!words.length)return '';
+  return '<section class="vocabulary-study"><h3>Study the vocabulary</h3><p>Read the English word, recall the meaning, then expand each card to check.</p><div class="vocabulary-flashcards">'+words.map(w=>'<details class="vocabulary-flashcard"><summary><b>'+h(w.term)+'</b><small>'+h(w.part_of_speech)+'</small><span>Reveal meaning ↗</span></summary><div><strong>'+h(w.meaning_vi)+'</strong><p><em>'+h(w.example)+'</em></p></div></details>').join('')+'</div></section>';
+ }
  function modulePage(module,questions){
   const breadcrumbs='<div class="library-breadcrumbs">'+button(link(module.section),labels[module.section])+'</div>';
   const count=questions.length;
   return breadcrumbs+header(module.title,'TOEIC / '+h(module.source_unit||module.topic||'PRACTICE'))+
   '<div class="library-lesson-meta"><span>'+h(module.source_title)+'</span><span>'+count+' questions</span><span>'+h(module.level)+'</span></div>'+
-  '<p class="library-lesson-summary">'+h(module.summary)+'</p>'+
+  '<p class="library-lesson-summary">'+h(module.summary)+'</p>'+wordCards()+
   (count?'<form id="toeicMiniQuiz" class="library-quiz">'+questions.map((q,i)=>'<fieldset class="library-question"><legend><span>Q'+(i+1)+'</span> '+h(q.prompt)+'</legend><div class="library-choices">'+q.choices.map((opt,j)=>'<label><input type="radio" name="'+h(q.id)+'" value="'+j+'" '+(answers[q.id]===j?'checked':'')+'><span>'+String.fromCharCode(65+j)+'. '+h(opt)+'</span></label>').join('')+'</div></fieldset>').join('')+
   '<button type="submit" class="cta">'+(isTeacher()?'Teacher preview (no submission)':'Submit & review answers')+'</button></form>':'<p class="notice">This lesson is being prepared.</p>')+
   (result?resultHtml(result,questions):'')+'<p id="libraryStatus" role="status"></p>';
@@ -67,11 +71,12 @@ export function setupToeicLibrary(db,{getSession,getProfile}){
  async function openLesson(slug){
   const module=modules.find(x=>x.slug===slug);
   if(!module){root.innerHTML=header('Lesson unavailable')+'<p class="notice">This lesson has not been published.</p>';return}
-  activeModule=module;answers={};result=null;busy=false;
+  activeModule=module;answers={};result=null;busy=false;words=[];
   root.innerHTML=button(link(module.section),'Back to '+labels[module.section])+'<p class="notice">Loading questions...</p>';
   const q=await db.rpc('toeic_get_practice_questions',{p_module:module.id});
   if(q.error)throw q.error;
   currentQuestions=q.data||[];
+  if(module.section==='vocabulary'){const w=await db.from('toeic_topic_words').select('term,part_of_speech,meaning_vi,example,sort_order').eq('module_id',module.id).order('sort_order');if(w.error)throw w.error;words=w.data||[]}
   drawLesson();
  }
  function drawLesson(){
@@ -88,7 +93,7 @@ export function setupToeicLibrary(db,{getSession,getProfile}){
   try{const r=await db.rpc('toeic_submit_practice',{p_module:activeModule.id,p_answers:answers});if(r.error)throw r.error;result=r.data;attempts.unshift({module_id:activeModule.id,correct:result.correct,total:result.total,submitted_at:new Date().toISOString()});drawLesson();root.querySelector('.library-results')?.scrollIntoView({behavior:'smooth'})}catch(err){root.querySelector('#libraryStatus').textContent='Could not submit: '+err.message;b.disabled=false}finally{busy=false}
  }
  async function open(path){
-  root.hidden=false;activeModule=null;currentQuestions=[];result=null;
+  root.hidden=false;activeModule=null;currentQuestions=[];words=[];result=null;
   if(!allowed()){root.innerHTML=header('TOEIC Learning Library')+'<p class="notice">Sign in with your teacher-approved student account to access the shared practice library.</p>';return}
   root.innerHTML=header('TOEIC Learning Library')+'<p class="notice">Loading your practice library...</p>';
   try{
