@@ -225,3 +225,16 @@ body[data-study-mode="focus"] .library-question{box-shadow:0 4px 14px #2a453b0c;
  .focus-main h3{font-size:2.15rem}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Keep the dashboard browsable: essentials first, secondary tools on demand. */
+#features:not(.expanded) > .feature[data-view]:not([data-view="lessons"]):not([data-view="performance"]),
+#features:not(.expanded) > #teacherFeature,
+#features:not(.expanded) > #privateFeature,
+#features:not(.expanded) > #weeklyExamLauncher{display:none!important}
+.tool-expander{display:flex;justify-content:center;margin:18px 0 8px}
+.tool-expander .outline{border:1px solid #cbded0;background:#fffdf8;padding:12px 21px}
+.tool-expander .outline:hover{background:#e8f4e8}
+.tool-expander .outline span{margin-left:10px}
+.nav-toggle[hidden]{display:none!important}
+@media(max-width:910px){body[data-page="home"] .nav-toggle{display:none!important}}
+@media(max-width:470px){.features{grid-template-columns:repeat(2,minmax(0,1fr))}}
