@@ -35,7 +35,7 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
       if (r.error) throw r.error;
       const p = r.data;
       const student = p.linked_student_id;
-      const [pending, tests, mistakes, logs, reports, materials, assignments, weekly] = await Promise.all([
+      const [pending, tests, mistakes, logs, reports, materials, assignments, weekly, weeklyAttempts] = await Promise.all([
         read('pending_test_records',pendingId,'pending_student_id'),
         read('test_records',student),
         read('mistake_records',student),
@@ -43,7 +43,8 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         read('learning_reports',student),
         read('private_learning_assets',pendingId,'pending_student_id'),
         student ? supabase.from('lesson_assignments').select('lesson_id,lessons(title,lesson_number)').eq('student_id',student).then(x=>{if(x.error)throw x.error;return x.data??[]}) : Promise.resolve([]),
-        read('weekly_exams',pendingId,'pending_student_id')
+        read('weekly_exams',pendingId,'pending_student_id'),
+        read('weekly_exam_attempts',student)
       ]);
       if (current !== pendingId) return;
       const totals = pending.map(x=> x.total>0 ? x.correct/x.total*100 : null).filter(x=>x!==null);
@@ -58,7 +59,7 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         '<div class="metric"><small>ACCOUNT STATUS</small><strong style="font-size:2rem">'+(student?'Linked':'Pending')+'</strong><p>'+(student?'Student-owned history is visible.':'Learner must register before assigned content can be accessed.')+'</p></div></div>'+
         '<div class="teacher-columns"><section>'+heading('Legacy test archive',pending.length)+
         block(pending,x=>'<article class="record"><strong>'+h(x.title)+'</strong> · '+x.correct+'/'+x.total+' ('+(100*x.correct/x.total).toFixed(1)+'%)<p class="muted">'+h(x.source)+' · '+d(x.taken_at)+'</p>'+(uniqueBySource.has(x.id)?'<small>Synced to linked learner</small>':'<small>Pending learner sync</small>')+'</article>')+
-        heading('Live test results',realTests.length)+block(realTests,x=>'<article class="record"><strong>'+h(x.title)+'</strong> · '+x.correct+'/'+x.total+'</article>')+
+        heading('Live test results',realTests.length+weeklyAttempts.length)+block(realTests,x=>'<article class="record"><strong>'+h(x.title)+'</strong> · '+x.correct+'/'+x.total+'</article>')+block(weeklyAttempts,x=>'<article class="record"><strong>Weekly TOEIC Review</strong> · '+x.correct+'/'+x.total+' ('+(100*x.correct/x.total).toFixed(1)+'%) · '+d(x.submitted_at)+'</article>')+
         heading('Error patterns',mistakes.length)+block(mistakes,x=>'<article class="record"><b>'+h(x.category)+'</b><p>'+h(x.question)+'</p><small>'+h(x.explanation)+'</small></article>')+
         heading('Study logs',logs.length)+block(logs,x=>'<article class="record"><strong>'+h(x.activity)+'</strong> · '+x.minutes+' min <small>'+d(x.logged_at)+'</small></article>')+'</section>'+
         '<section>'+heading('Assigned lessons',assignments.length)+block(assignments,x=>'<article class="record">'+h(x.lessons?.title||'Lesson')+'</article>')+
