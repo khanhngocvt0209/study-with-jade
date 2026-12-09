@@ -6,7 +6,7 @@ import {setupTeacherStudio} from './teacher.js';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.95.3';
 const supabase=createClient('https://eapgdtxwbmuahhxcxdvf.supabase.co','sb_publishable_KG-q9WRPnfA4C4Ze_q5MaQ_-U8ykekS');
 const $=s=>document.querySelector(s);const escapeHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const features=[['My Lessons','✿','#f8d5df','lessons'],['Knowledge Library','❦','#fcf8c5','knowledge'],['Smart Review','✳','#d3e5a3','review'],['Skills Practice','✦','#c8eef1','skills'],['Test Center','☼','#b7d9f0','tests'],['Mistake Notebook','✎','#f8d5df','mistakes'],['Study Planner','❀','#fcf8c5','planner'],['Growth Journal','✿','#abd79e','reports'],['My Performance','✧','#c8eef1','performance']];
+const features=[['My Lessons','✿','#f8d5df','lessons'],['Smart Review','✳','#d3e5a3','review'],['Test Center','☼','#b7d9f0','tests'],['Mistake Notebook','✎','#f8d5df','mistakes'],['Study Planner','❀','#fcf8c5','planner'],['Growth Journal','✿','#abd79e','reports'],['My Performance','✧','#c8eef1','performance']];
 let session=null,profile=null,mode='login',data={};
 const showStatus=(text)=>{$('#authStatus').textContent=text};
 $('#features').innerHTML=features.map(([name,symbol,color,key],i)=>'<button class="feature" style="background:'+color+'" data-view="'+key+'"><span class="feature-top">COLLECTION '+String(i+1).padStart(2,'0')+' <span>↗</span></span><span class="symbol">'+symbol+'</span><b>'+name+'</b></button>').join('');
