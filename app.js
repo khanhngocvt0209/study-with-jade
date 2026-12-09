@@ -48,7 +48,7 @@ if(!isTeacher()&&profile.approval_status!=='approved'){
   $('#privateFeature').hidden=true;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();assignmentCenter.sync();toeicLibrary.sync();personalPractice.sync();
   if(location.hash.includes('/profile'))render('profile');
   return;
-}await Promise.all([['lessons','lessons'],['knowledge_items','knowledge'],['test_records','tests'],['mistake_records','mistakes'],['study_logs','logs'],['learning_reports','reports'],['weekly_exam_attempts','weeklyAttempts']].map(async([t,k])=>{data[k]=await query(t,'*',{limit:500})}));data.assignments=await query('lesson_assignments','*',{limit:500});
+}await Promise.all([['lessons','lessons'],['knowledge_items','knowledge'],['test_records','tests'],['mistake_records','mistakes'],['study_logs','logs'],['learning_reports','reports'],['weekly_exam_attempts','weeklyAttempts'],['toeic_personal_practice_sessions','personalAttempts']].map(async([t,k])=>{data[k]=await query(t,'*',{limit:500})}));data.assignments=await query('lesson_assignments','*',{limit:500});
 data.privateAssets=await query('private_learning_assets','*',{limit:500});
 const privateFeature=$('#privateFeature');if(privateFeature)privateFeature.hidden=isTeacher()||!data.privateAssets.length;
 if(isTeacher()){
@@ -68,8 +68,9 @@ else if(key==='knowledge'){html=data.knowledge.length?data.knowledge.map(x=>reco
 else if(key==='tests'||key==='performance'){
 const tests=[...data.tests].sort((a,b)=>(b.taken_at||'').localeCompare(a.taken_at||''));
 const historical=tests.map(x=>recordCard(x.title,'<b>'+x.correct+'/'+x.total+' · '+(100*x.correct/x.total).toFixed(1)+'% correct</b><div class="progress"><i style="width:'+(100*x.correct/x.total)+'%"></i></div><p>'+escapeHtml(x.notes)+'</p>',date(x.taken_at)+' · '+x.category)).join('');
+const personal=[...(data.personalAttempts||[])].filter(x=>x.submitted_at).sort((a,b)=>(b.submitted_at||'').localeCompare(a.submitted_at||'')).map(x=>recordCard('Personal Revision · '+(x.focus==='parts'?'Part '+x.part:x.focus),'<b>'+x.correct+'/'+x.total+' · '+(100*x.correct/x.total).toFixed(1)+'% correct</b><p>Individual revision set based on your selected skill and prior learning.</p>',date(x.submitted_at?.slice(0,10)))).join('');
 const weekly=[...(data.weeklyAttempts||[])].sort((a,b)=>(b.submitted_at||'').localeCompare(a.submitted_at||'')).map(x=>recordCard('Weekly TOEIC Review · Units 11 & 18','<b>'+x.correct+'/'+x.total+' · '+(100*x.correct/x.total).toFixed(1)+'% correct</b><div class="progress"><i style="width:'+(100*x.correct/x.total)+'%"></i></div><p>Stored assessment · revisit explanations in Weekly TOEIC Test.</p>',date(x.submitted_at?.slice(0,10))+' · Weekly Targeted Review')).join('');
-html=(historical||weekly)?historical+weekly:empty('No verified test results in your account yet.');
+html=(historical||weekly||personal)?historical+weekly+personal:empty('No verified test results in your account yet.');
 if(key==='performance')html='<p class="notice">Accuracy is specific to each test. Mini-test percentages are not TOEIC scaled scores.</p>'+html
 }
 else if(key==='mistakes'||key==='review'){let items=data.mistakes;if(key==='review')items=items.filter(x=>!x.resolved&&(!x.next_review||x.next_review<=new Date().toISOString().slice(0,10)));html=items.length?items.map(x=>recordCard(x.category,'<p>'+escapeHtml(x.question)+'</p><p><b>Your answer:</b> '+escapeHtml(x.selected_answer)+'</p><p><b>Correct answer:</b> '+escapeHtml(x.correct_answer)+'</p><p>'+escapeHtml(x.explanation)+'</p>',x.resolved?'Reviewed':'Next review: '+(x.next_review||'not scheduled'))).join(''):empty('No recorded mistakes due for review.')}
