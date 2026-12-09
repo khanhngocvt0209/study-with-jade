@@ -17,7 +17,8 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
   }
   async function read(table, studentId, column = 'student_id') {
     if (!studentId) return [];
-    const q = await supabase.from(table).select('*').eq(column, studentId).order('created_at', {ascending:false}).limit(300);
+    const orderColumn = table === 'study_logs' ? 'logged_at' : table === 'weekly_exam_attempts' ? 'submitted_at' : table === 'pending_test_records' ? 'created_at' : 'created_at';
+    const q = await supabase.from(table).select('*').eq(column, studentId).order(orderColumn, {ascending:false}).limit(300);
     if (q.error) throw q.error;
     return q.data ?? [];
   }
