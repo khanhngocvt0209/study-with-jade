@@ -117,3 +117,5 @@
 .journal-month-switch small{color:#64776c}
 .journal-day.upcoming{background:#f2f3f0;opacity:.6}
 .journal-teacher-comment{padding:15px;background:#d3e5a3;border-radius:12px;margin:12px 0}
+
+.teacher-invite-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap;width:100%}.teacher-invite-form label{flex:1;min-width:220px;display:grid;gap:7px;font-weight:600}.teacher-invite-form input{width:100%;padding:11px;border:1px solid #b9c9bd;border-radius:9px;background:white;color:var(--ink)}.teacher-invite-form button{white-space:nowrap}.teacher-invite-form .cta{padding:12px 16px}@media(max-width:580px){.teacher-invite-form{display:grid}.teacher-invite-form label{min-width:0}}
