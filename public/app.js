@@ -1,3 +1,4 @@
+import {setupAssignmentCenter} from './assignments.js';
 import {setupDailyJournal} from './study-journal.js';
 import {setupWeeklyExam} from './weekly-exam.js';
 import {setupTeacherStudio} from './teacher.js';
@@ -12,6 +13,7 @@ const pf=document.createElement('button');pf.id='privateFeature';pf.dataset.view
 const teacherStudio=setupTeacherStudio(supabase,{getSession:()=>session,getProfile:()=>profile});
 const weeklyExam=setupWeeklyExam(supabase,{getSession:()=>session,getProfile:()=>profile});
 const dailyJournal=setupDailyJournal(supabase,{getSession:()=>session,getProfile:()=>profile});
+const assignmentCenter=setupAssignmentCenter(supabase,{getSession:()=>session,getProfile:()=>profile});
 
 function authOpen(){mode='login';$('#authTitle').textContent='Your learning space awaits';$('#authSubmit').textContent='Sign in';$('#switchAuth').textContent='Need an account? Sign up';showStatus('');$('#authDialog').showModal()}
 $('#accountBtn').onclick=()=>session?supabase.auth.signOut():authOpen();
@@ -34,12 +36,12 @@ function formatArchiveContent(c){
 }
 const isTeacher=()=>profile?.role==='teacher';
 async function query(table,columns='*',opts={}){let q=supabase.from(table).select(columns);if(opts.order)q=q.order(opts.order,{ascending:false});if(opts.limit)q=q.limit(opts.limit);const {data,error}=await q;if(error)throw error;return data||[]}
-async function refresh(){if(!session){profile=null;data={};$('#accountBtn').textContent='Sign in';$('#profileBtn').hidden=true;$('#memberInfo').innerHTML='<span>✧</span> Sign in to see your personal lessons, test history and learning journal.';$('#dashboard').innerHTML=empty('Sign in to load your private progress.');$('#detail').hidden=true;const privateFeature=$('#privateFeature');if(privateFeature)privateFeature.hidden=true;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();return}
-try{const p=await supabase.from('profiles').select('*').eq('id',session.user.id).single();if(p.error)throw p.error;profile=p.data;$('#accountBtn').textContent='Sign out';$('#profileBtn').hidden=false;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();$('#memberInfo').textContent='✿ Welcome, '+profile.display_name+' · '+(isTeacher()?'Teacher Studio':'Personal TOEIC Studio');
+async function refresh(){if(!session){profile=null;data={};$('#accountBtn').textContent='Sign in';$('#profileBtn').hidden=true;$('#memberInfo').innerHTML='<span>✧</span> Sign in to see your personal lessons, test history and learning journal.';$('#dashboard').innerHTML=empty('Sign in to load your private progress.');$('#detail').hidden=true;const privateFeature=$('#privateFeature');if(privateFeature)privateFeature.hidden=true;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();assignmentCenter.sync();return}
+try{const p=await supabase.from('profiles').select('*').eq('id',session.user.id).single();if(p.error)throw p.error;profile=p.data;$('#accountBtn').textContent='Sign out';$('#profileBtn').hidden=false;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();assignmentCenter.sync();assignmentCenter.sync();$('#memberInfo').textContent='✿ Welcome, '+profile.display_name+' · '+(isTeacher()?'Teacher Studio':'Personal TOEIC Studio');
 if(!isTeacher()&&profile.approval_status!=='approved'){
   $('#memberInfo').textContent='Account awaiting teacher approval · '+profile.display_name;
   $('#dashboard').innerHTML=empty('Your account is '+(profile.approval_status==='suspended'?'suspended':'pending approval')+'. The teacher must approve and link your profile before lessons, journals and tests unlock.');
-  $('#privateFeature').hidden=true;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();
+  $('#privateFeature').hidden=true;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();assignmentCenter.sync();
   if(location.hash.includes('/profile'))render('profile');
   return;
 }await Promise.all([['lessons','lessons'],['knowledge_items','knowledge'],['test_records','tests'],['mistake_records','mistakes'],['study_logs','logs'],['learning_reports','reports'],['weekly_exam_attempts','weeklyAttempts']].map(async([t,k])=>{data[k]=await query(t,'*',{limit:500})}));data.assignments=await query('lesson_assignments','*',{limit:500});
@@ -76,7 +78,7 @@ if(key==='profile')$('#targetForm')?.addEventListener('submit',async e=>{e.preve
 function setDetail(html){$('#detailBody').innerHTML='<div class="detail-content">'+html+'</div>';$('#detail').scrollIntoView({behavior:'smooth',block:'start'})}
 $('#features').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(b)location.hash='#/toeic/'+b.dataset.view});$('#closeDetail').onclick=()=>{$('#detail').hidden=true};
 
-const subpageLabels={profile:'My Profile',lessons:'My Lessons',knowledge:'Knowledge Library',review:'Smart Review',skills:'Skills Practice',tests:'Test Center',mistakes:'Mistake Notebook',planner:'Study Planner',reports:'Growth Journal',performance:'My Performance',private:'My TOEIC Archive',journal:'Daily Study Journal',weekly:'Weekly TOEIC Test',teacher:'Teacher Center'};
+const subpageLabels={profile:'My Profile',lessons:'My Lessons',knowledge:'Knowledge Library',review:'Smart Review',skills:'Skills Practice',tests:'Test Center',mistakes:'Mistake Notebook',planner:'Study Planner',reports:'Growth Journal',performance:'My Performance',private:'My TOEIC Archive',journal:'Daily Study Journal',weekly:'Weekly TOEIC Test',assignments:'My Assignments',teacher:'Teacher Center'};
 async function applyRoute(){
   const path=(decodeURIComponent(location.hash.replace(/^#\/?/,'')||'home')).split('/').filter(Boolean);
   const section=path[0]||'home',slug=path[1]||'';
@@ -86,10 +88,11 @@ async function applyRoute(){
   $('#subpageBack').hidden=!slug;
   $('#subpageTrail').textContent=' / '+(subpageLabels[slug]||'My learning');
   if(!onToeic)return;
-  if(!slug){$('#detail').hidden=true;$('#teacherStudio')?.setAttribute('hidden','');$('#dailyJournal')?.setAttribute('hidden','');$('#weeklyExamStudio')?.setAttribute('hidden','');return}
-  for(const id of ['detail','teacherStudio','dailyJournal','weeklyExamStudio']){const node=document.getElementById(id);if(node)node.hidden=true}
+  if(!slug){$('#detail').hidden=true;$('#teacherStudio')?.setAttribute('hidden','');$('#dailyJournal')?.setAttribute('hidden','');$('#weeklyExamStudio')?.setAttribute('hidden','');assignmentCenter.hide();return}
+  assignmentCenter.hide();for(const id of ['detail','teacherStudio','dailyJournal','weeklyExamStudio','assignmentCenter']){const node=document.getElementById(id);if(node)node.hidden=true}
   if(slug==='teacher'){if(isTeacher())await teacherStudio.open();else $('#memberInfo').textContent='Only your teacher can open Teacher Center.';return}
   if(slug==='journal'){await dailyJournal.open();return}
+  if(slug==='assignments'){await assignmentCenter.open();return}
   if(slug==='weekly'){await weeklyExam.sync();if(path[2])await weeklyExam.open(path[2]);else weeklyExam.showList();return}
   render(slug);
 }
