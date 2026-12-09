@@ -5,6 +5,15 @@ const icons={books:'▤',vocabulary:'✿',parts:'✧',grammar:'❀'};
 export function setupToeicLibrary(db,{getSession,getProfile}){
  const root=document.createElement('section');root.id='toeicLearningLibrary';root.className='library-page';root.hidden=true;document.querySelector('#toeic').append(root);
  let modules=[],attempts=[],loaded=false,activeModule=null,currentQuestions=[],answers={},result=null,busy=false;
+
+ const feature=document.createElement('div');feature.className='library-entry-tiles';feature.innerHTML=[
+  ['books','Books & Courses','#f8d5df','▤'],
+  ['vocabulary','Vocabulary by Topic','#d3e5a3','✿'],
+  ['parts','Practice by TOEIC Part','#b7d9f0','✧'],
+  ['grammar','Grammar Review','#fcf8c5','❀']
+ ].map(([kind,title,color,symbol])=>'<a class="feature library-feature" href="#/toeic/library/'+kind+'" style="background:'+color+'"><span class="feature-top">TOEIC LIBRARY <span>↗</span></span><span class="symbol">'+symbol+'</span><b>'+title+'</b></a>').join('');
+ document.querySelector('#features').prepend(feature);
+
  const user=()=>getSession()?.user?.id;
  const isTeacher=()=>getProfile()?.role==='teacher';
  const allowed=()=>Boolean(user()&&(isTeacher()||getProfile()?.approval_status==='approved'));
