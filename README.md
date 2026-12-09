@@ -74,3 +74,13 @@ Pink `#F8D5DF` · Yellow `#FCF8C5` · Lime `#D3E5A3` · Green `#ABD79E` · Blue 
 - Existing Mai Tra My historical roster: placement 570, eight provisional test records; each source is labeled unverified until original material is reviewed. No learner account has been linked yet; the target remains unset.
 - A teacher can link a pending roster entry to a verified student's registered account, then transfer historical scores via a privileged server-side function. Verify the account holder before linking.
 - Known limitations: full lesson content, question engine and audio still pending; no verified end-to-end browser tests yet. Security advisor flags optional leaked-password protection and the intentionally teacher-restricted history-sync RPC for review.
+
+## Private TOEIC lessons and administrator student view
+
+Teacher Center → select a roster entry → **View student as admin**. This is an administrator read-only inspection of the learner's progress; it does not impersonate the learner or obtain their password or session. The view contains historical assessments, recorded exercise errors, student study logs, assigned lessons, reports and specialized materials.
+
+The private material form saves content to `private_learning_assets` with a single owner (pending student plus optional linked authenticated learner). A learner can query their own published, source-verified material only. RLS denies access to other learners. A teacher must verify original material and link the learner's account before publishing. Existing links cannot be reassigned automatically to prevent accidental exposure of historical records.
+
+**My migration status:** one provisional roster entry with placement 570; eight legacy assessment scores; two unpublished source-check drafts containing only learning index and diagnostics, not complete exams. Full original exercise/test content, audio and answer explanations have **not** yet been recovered from files. Do not claim old exercises are uploaded in full. Pending drafts cannot appear on another student's dashboard.
+
+**Checks required before accepting real student use:** confirm Cloudflare's new deployment, verify Student A vs Student B authorization in browser, inspect teacher account profile and selected learner, and validate source content before publishing. Supabase security advisor still reports leaked-password protection configuration and a teacher-guarded history-sync privileged RPC; review these before production-scale use.
