@@ -269,3 +269,31 @@ body[data-page="toeic-subpage"] #assignmentCenter{margin-top:12px}
  .topbar nav a{font-size:.9rem}
  .topbar .outline{font-size:.88rem;padding:7px 11px}
 }
+
+
+/* Study with Jade: personalized revision builder */
+.personal-practice{min-height:70vh;background:#fffdf8;border:1px solid #e0e9df;border-radius:20px;padding:30px;margin:20px 0 45px}
+.personal-practice .detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid #dfe7df}
+.personal-practice .detail-head h2{font-size:clamp(2.5rem,4vw,4rem)}
+.personal-practice .detail-head p:not(.eyebrow){color:#617b70;max-width:610px}
+.practice-creator,.personal-quiz,.personal-result,.practice-history{margin:24px 0;padding:23px;border-radius:16px;border:1px solid #e2e8dd;background:white}
+.practice-creator h3,.personal-quiz h3,.practice-history h3,.personal-result h3{font-size:2.2rem;margin-bottom:16px}
+.practice-choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.practice-type{cursor:pointer;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:13px;border:2px solid transparent}
+.practice-type:has(input:checked){border-color:#70998a;box-shadow:0 0 0 2px #ffffffe8 inset}
+.practice-type input{align-self:flex-start;accent-color:#57806f}
+.practice-type span{font-size:3rem;line-height:1.1}
+.practice-type b{font-size:1.25rem}
+.practice-type small{color:#576d64}
+.practice-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;margin:20px 0}
+.practice-fields label{display:grid;gap:8px;font-weight:600}
+.practice-fields input,.practice-fields select{width:100%;border:1px solid #c9d7cc;padding:12px;border-radius:10px;background:#fffcf7;color:var(--ink)}
+.practice-source{font-size:.96rem;padding:16px;border-radius:12px;background:#f5f8f1;color:#4b6b5e;margin:14px 0 19px}
+.practice-history{background:#f9fbf5}
+.practice-history-row{padding:13px;display:flex;gap:12px;align-items:center;justify-content:space-between;border-bottom:1px solid #dce5d9}
+.practice-history-row:last-child{border-bottom:0}
+.personal-quiz .notice{margin-bottom:15px}
+.personal-quiz>p{margin:14px 0 20px}
+.personal-result{background:#f3faf0}
+.personal-result .library-result-row{background:white}
+@media(max-width:770px){.practice-choice-grid{grid-template-columns:1fr}.personal-practice{padding:15px}.personal-practice .detail-head{display:block}.personal-practice .detail-head a{display:inline-block;margin-top:12px}}
