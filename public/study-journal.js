@@ -6,21 +6,21 @@ const extTypes={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','applic
 export function setupDailyJournal(supabase,{getSession,getProfile}){
  const root=document.createElement('section');root.className='journal-shell';root.id='dailyJournal';root.hidden=true;document.querySelector('#toeic').append(root);
  const btn=document.createElement('button');btn.className='feature';btn.id='dailyJournalFeature';btn.style.background='#abd79e';btn.hidden=true;btn.innerHTML='<span class="feature-top">DAILY LEARNING <span>↗</span></span><span class="symbol">✎</span><b>Daily Study Journal</b>';document.querySelector('#features').append(btn);
- let entries=[],attachments=[],selected=localDate(new Date()),busy=false,studentId=null;
+ let entries=[],attachments=[],selected=localDate(new Date()),selectedMonth=localDate(new Date()).slice(0,7),busy=false,studentId=null;
  const show=()=>{root.hidden=false;root.scrollIntoView({behavior:'smooth',block:'start'})};
  const rowsFor=(id)=>attachments.filter(a=>a.entry_id===id);
- const todayRange=()=>{const a=[];const now=new Date();for(let i=13;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);a.push(localDate(d))}return a};
+ const monthDays=()=>{const [year,month]=selectedMonth.split('-').map(Number);return Array.from({length:new Date(year,month,0).getDate()},(_,i)=>selectedMonth+'-'+String(i+1).padStart(2,'0'))};
  const entryFor=(d)=>entries.find(e=>e.study_date===d);
  function overview(){
-  const recent=todayRange(), studied=recent.filter(d=>entryFor(d)?.status==='studied').length,off=recent.filter(d=>entryFor(d)?.status==='off').length,missing=recent.length-studied-off,minutes=recent.reduce((s,d)=>s+(entryFor(d)?.status==='studied'?Number(entryFor(d).actual_minutes||0):0),0);
-  return '<div class="dash-grid journal-metrics"><div class="metric"><small>STUDY DAYS / 14</small><strong>'+studied+'</strong></div><div class="metric"><small>OFF DAYS / 14</small><strong>'+off+'</strong></div><div class="metric"><small>HOURS RECORDED</small><strong>'+(minutes/60).toFixed(1)+'</strong></div></div><p class="muted">Days without a submission remain “Missing”, not automatically “Off”. Choose Off and give a reason for each rest day.</p><div class="journal-calendar">'+recent.map(d=>{const r=entryFor(d);return '<button type="button" class="journal-day '+(r?.status||'missing')+(d===selected?' selected':'')+'" data-day="'+d+'"><small>'+esc(displayDate(d))+'</small><b>'+(r?.status==='studied'?'Studied':r?.status==='off'?'Off':'Missing')+'</b></button>'}).join('')+'</div>';
+  const all=monthDays(),recent=all.filter(d=>d<=localDate(new Date())),studied=recent.filter(d=>entryFor(d)?.status==='studied').length,off=recent.filter(d=>entryFor(d)?.status==='off').length,missing=recent.length-studied-off,minutes=recent.reduce((s,d)=>s+(entryFor(d)?.status==='studied'?Number(entryFor(d).actual_minutes||0):0),0);
+  return '<div class="journal-month-switch"><label>Monthly tracker <input type="month" id="journalMonth" value="'+selectedMonth+'"></label><small>'+missing+' days without a submission</small></div><div class="dash-grid journal-metrics"><div class="metric"><small>STUDY DAYS / MONTH</small><strong>'+studied+'</strong></div><div class="metric"><small>OFF DAYS / MONTH</small><strong>'+off+'</strong></div><div class="metric"><small>HOURS RECORDED</small><strong>'+(minutes/60).toFixed(1)+'</strong></div></div><p class="muted">Days without a submission remain “Missing”, not automatically “Off”. Choose Off and give a reason for each rest day.</p><div class="journal-calendar">'+all.map(d=>{const r=entryFor(d);return '<button type="button" class="journal-day '+(r?.status||(d>localDate(new Date())?'upcoming':'missing'))+(d===selected?' selected':'')+'" data-day="'+d+'"><small>'+esc(displayDate(d))+'</small><b>'+(r?.status==='studied'?'Studied':r?.status==='off'?'Off':d>localDate(new Date())?'Upcoming':'Missing')+'</b></button>'}).join('')+'</div>';
  }
  function optionsStatus(v){return '<div class="journal-status-row"><label><input type="radio" name="status" value="studied" '+(v!=='off'?'checked':'')+'> Studied</label><label><input type="radio" name="status" value="off" '+(v==='off'?'checked':'')+'> Off / Rest day</label></div>'}
  const input=(name,title,val,opts={})=>'<label>'+title+'<input name="'+name+'" type="'+(opts.type||'text')+'" value="'+esc(val??'')+'" '+(opts.min!==undefined?'min="'+opts.min+'" ':'')+(opts.max!==undefined?'max="'+opts.max+'" ':'')+(opts.placeholder?'placeholder="'+esc(opts.placeholder)+'"':'')+'></label>';
  const textarea=(name,title,val,placeholder)=>'<label class="journal-field-wide">'+title+'<textarea name="'+name+'" rows="3" placeholder="'+esc(placeholder||'')+'">'+esc(val||'')+'</textarea></label>';
  function form(){
   const e=entryFor(selected)||{},a=rowsFor(e.id),isOff=e.status==='off';
-  return '<div class="journal-editor"><div class="journal-form-title"><h3>'+esc(displayDate(selected))+'</h3><p class="muted">One record per day · Edit and save anytime</p></div><form id="dailyJournalForm">'+
+  return '<div class="journal-editor"><div class="journal-form-title"><h3>'+esc(displayDate(selected))+'</h3><p class="muted">One record per day · Edit and save anytime</p></div><div class="journal-teacher-comment" '+(!e.teacher_feedback?'hidden':'')+'><strong>Teacher feedback:</strong> '+esc(e.teacher_feedback||'')+'</div><form id="dailyJournalForm">'+
   '<label class="journal-field-wide">Study date<input type="date" name="study_date" value="'+selected+'" required></label>'+optionsStatus(e.status)+
   '<div id="journalOffFields" '+(!isOff?'hidden':'')+'>'+textarea('off_reason','Reason for your off day *',e.off_reason,'Why were you unable to study today?')+'</div>'+
   '<div id="journalStudyFields" '+(isOff?'hidden':'')+'><div class="journal-form-grid">'+
@@ -45,9 +45,10 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   if(!studentId){root.hidden=true;return}
   root.innerHTML='<div class="detail-head"><div><p class="eyebrow">MY LEARNING RECORD</p><h2>Daily Study Journal ✿</h2><p class="muted">Log each study day, or mark Off and explain why.</p></div><button class="outline" id="journalClose">Close ×</button></div>'+overview()+form()+history();
   root.querySelector('#journalClose').onclick=()=>{root.hidden=true};
+  root.querySelector('#journalMonth').onchange=ev=>{selectedMonth=ev.target.value;selected=selectedMonth+'-01';render()};
   root.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=b.dataset.day;render()});
   root.querySelectorAll('[name=status]').forEach(r=>r.onchange=()=>toggleStatus());
-  root.querySelector('#dailyJournalForm [name=study_date]').onchange=e=>{selected=e.target.value;render()};
+  root.querySelector('#dailyJournalForm [name=study_date]').onchange=e=>{selected=e.target.value;selectedMonth=selected.slice(0,7);render()};
   root.querySelector('#dailyJournalForm').onsubmit=save;
   root.querySelectorAll('[data-preview-attachment]').forEach(b=>b.onclick=()=>openFile(b.dataset.previewAttachment));
   root.querySelectorAll('[data-delete-attachment]').forEach(b=>b.onclick=()=>removeFile(b.dataset.deleteAttachment));
