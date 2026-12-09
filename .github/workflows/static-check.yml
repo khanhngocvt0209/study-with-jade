@@ -19,11 +19,14 @@ jobs:
           test -f public/teacher.js
           test -f public/student-admin.js
           test -f public/weekly-exam.js
+          test -f public/study-journal.js
           cp public/app.js /tmp/jade-app.mjs
           cp public/teacher.js /tmp/jade-teacher.mjs
           cp public/student-admin.js /tmp/jade-admin.mjs
           cp public/weekly-exam.js /tmp/jade-weekly.mjs
+          cp public/study-journal.js /tmp/jade-journal.mjs
           node --check /tmp/jade-app.mjs
           node --check /tmp/jade-teacher.mjs
           node --check /tmp/jade-admin.mjs
           node --check /tmp/jade-weekly.mjs
+          node --check /tmp/jade-journal.mjs
