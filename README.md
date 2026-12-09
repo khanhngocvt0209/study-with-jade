@@ -124,3 +124,36 @@ The student opens the invitation email and signs in on Study with Jade, then cho
 Never put a service-role key in frontend JavaScript, GitHub source or browser. The invitation Edge Function reads it only from Supabase's server-side environment. Its endpoint requires an authenticated teacher role.
 
 **Not yet verified:** end-to-end invitation delivery, invitation landing flow and new student password establishment (no student email has been provided; sending test invitations would create real accounts). Changes in GitHub are syntax-checked; Cloudflare and Supabase email configuration require confirmation.
+
+## Current onboarding and page navigation (10 Dec 2026)
+
+**This section supersedes the older teacher-only-registration instructions above.** Learners may **Sign up** with their own email/password, but remain **Pending** until a teacher verifies their identity and links the account to a specific student roster entry. After linkage, the account changes to **Approved**. Teachers may suspend/restore learner access and see verified student email and account status in **Teacher Center → Registered accounts & approvals**. The previous teacher-initiated email invitation method remains available for a student who has not registered.
+
+For self-registration to work, Supabase Authentication must have **Allow new users to sign up** enabled. Client-side UI alone cannot override a provider-level disabled-signup setting. A direct API sign-up does not grant access to content until the teacher links and approves the account; database RLS enforces this.
+
+### TOEIC subpages
+
+Hash-based navigable subpages preserve URLs and browser Back:
+- `#/home` — program collection
+- `#/toeic` — TOEIC dashboard
+- `#/toeic/profile` — own account and target
+- `#/toeic/teacher` — teacher administration
+- `#/toeic/journal` — student's Daily Study Journal (file upload + Off reasons)
+- `#/toeic/weekly` — assigned weekly assessment
+- `#/toeic/lessons`, `knowledge`, `review`, `skills`, `tests`, `mistakes`, `planner`, `reports`, `performance`, `private` — other dedicated TOEIC panels.
+
+Teacher Center contains a read-only preview of the journal upload form, so the teacher can see where students submit handwritten notes and completed worksheets, even before an actual learner signs up. Real uploads still require an approved student account.
+
+### Mai Tra My historical data imported
+
+- **14 private source-index entries**: handwritten vocabulary sets, Tactics Listening Part 4 Units 11/18, Test A and Progress Test error analysis, original text of the **vocab baron 28-10.docx** and **adj adv 26-10.docx** worksheets, baseline overview and earlier Part 3 progress summary.
+- **8 provisional historical test records** from previously reviewed learning summaries.
+- **3 historical study days** from the October 16–18, 2026 tracker screenshot. These will populate the learner's private calendar when correctly linked; no imaginary Off entries are generated.
+- **42-question specialized weekly test**, currently a teacher-only draft, awaiting explicit assignment.
+- Four vocabulary-note groups and two Unit 11/18 notes, plus the two original DOCX texts, have been checked against the accessible source text/images. Error summaries and historical indexed reports retain the **awaiting_original** provenance marker until their complete original test sheets are recovered.
+
+**Not uploaded as original binary attachments:** the eight photographed TOEIC notebook/workbook scans and the two DOCX files. Their transcribed/extracted content is stored privately as text and metadata. Student-submitted *new* scans are saved to private Supabase Storage. Do not claim all past photo/PDF binaries are attached to the student's portal.
+
+### Quality status
+
+RLS was checked by temporarily simulating a pending learner: pending learners saw zero specialized notes, weekly tests and daily entries. Teacher can inspect all 14 private archive entries and the historical tracker. JavaScript static CI passes. Cloudflare Workers site/browser tests, actual student enrollment, real upload and invitation emails still require end-to-end verification.
