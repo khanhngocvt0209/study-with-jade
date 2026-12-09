@@ -13,10 +13,11 @@ const teacherStudio=setupTeacherStudio(supabase,{getSession:()=>session,getProfi
 const weeklyExam=setupWeeklyExam(supabase,{getSession:()=>session,getProfile:()=>profile});
 const dailyJournal=setupDailyJournal(supabase,{getSession:()=>session,getProfile:()=>profile});
 document.addEventListener('jade:openWeekly',e=>weeklyExam.open(e.detail.examId));
-function authOpen(){mode='login';$('#authTitle').textContent='Your learning space awaits';$('#authSubmit').textContent='Sign in';showStatus('');$('#authDialog').showModal()}
+function authOpen(){mode='login';$('#authTitle').textContent='Your learning space awaits';$('#authSubmit').textContent='Sign in';$('#switchAuth').textContent='Need an account? Sign up';showStatus('');$('#authDialog').showModal()}
 $('#accountBtn').onclick=()=>session?supabase.auth.signOut():authOpen();
+$('#switchAuth').onclick=()=>{mode=mode==='login'?'signup':'login';$('#authTitle').textContent=mode==='login'?'Your learning space awaits':'Create your learning account';$('#authSubmit').textContent=mode==='login'?'Sign in':'Sign up';$('#switchAuth').textContent=mode==='login'?'Need an account? Sign up':'Already have an account? Sign in';showStatus('')};
 $('#profileBtn').onclick=()=>render('profile');
-$('#authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('#email').value.trim(),password=$('#password').value;$('#authSubmit').disabled=true;showStatus('Connecting...');try{const result=await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;showStatus('Signed in.');if(result.data.session)$('#authDialog').close()}catch(e){showStatus(e.message)}finally{$('#authSubmit').disabled=false}});
+$('#authForm').addEventListener('submit',async e=>{e.preventDefault();const email=$('#email').value.trim(),password=$('#password').value;$('#authSubmit').disabled=true;showStatus('Connecting...');try{const result=mode==='signup'?await supabase.auth.signUp({email,password}):await supabase.auth.signInWithPassword({email,password});if(result.error)throw result.error;showStatus(mode==='signup'?'Account created. Check your email, then wait for teacher approval.':'Signed in.');if(result.data.session)$('#authDialog').close()}catch(e){showStatus(e.message)}finally{$('#authSubmit').disabled=false}});
 function recordCard(title,body,sub=''){return '<article class="record"><h4>'+escapeHtml(title)+'</h4><p>'+body+'</p>'+(sub?'<p class="muted">'+escapeHtml(sub)+'</p>':'')+'</article>'}
 function empty(text){return '<div class="empty-card">'+escapeHtml(text)+'</div>'}
 function date(s){return s?new Date(s+'T12:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Date not recorded'}
