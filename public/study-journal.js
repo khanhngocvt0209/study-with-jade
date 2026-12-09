@@ -4,7 +4,7 @@ const displayDate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-GB',{weekday
 const bucket='jade-student-notes';
 const extTypes={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'docx'};
 export function setupDailyJournal(supabase,{getSession,getProfile}){
- const root=document.createElement('section');root.className='journal-shell';root.id='dailyJournal';root.hidden=true;document.querySelector('#toeic').append(root);
+ const root=document.createElement('section');root.className='journal-shell';root.id='dailyJournal';root.hidden=true;document.querySelector('.toeic-content').append(root);
  const btn=document.createElement('button');btn.className='feature';btn.id='dailyJournalFeature';btn.style.background='#abd79e';btn.hidden=true;btn.innerHTML='<span class="feature-top">DAILY LEARNING <span>↗</span></span><span class="symbol">✎</span><b>Daily Study Journal</b>';document.querySelector('#features').prepend(btn);
  let entries=[],attachments=[],selected=localDate(new Date()),selectedMonth=localDate(new Date()).slice(0,7),busy=false,studentId=null;
  const show=()=>{root.hidden=false;root.scrollIntoView({behavior:'smooth',block:'start'})};
