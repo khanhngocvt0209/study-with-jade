@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "scope": "Study with Jade / TOEIC / My",
+  "visibility": "teacher_only_draft",
+  "status": "catalogued_not_published",
+  "sources": [
+    {
+      "title": "Barron's 600 Essential Words for the TOEIC (3rd ed.)",
+      "kind": "vocabulary_course",
+      "structure": "50 lessons x 12 words; 10 thematic groups; review after every five lessons",
+      "priority": "high",
+      "status": "pdf_inspected",
+      "notes": "Lesson 1 Contracts aligns with My study history"
+    },
+    {
+      "title": "Collins Skills for the TOEIC Test: Listening and Reading",
+      "kind": "skills_course",
+      "structure": "Parts 1-7; Walk Through, Get It Right, Progressive Practice Get Ready/Get Set/Go for TOEIC, tests, keys, audio scripts",
+      "priority": "high",
+      "status": "pdf_inspected"
+    },
+    {
+      "title": "Tactics for TOEIC Listening and Reading",
+      "kind": "skills_course",
+      "structure": "28 units, four cycles of seven parts",
+      "priority": "high",
+      "status": "pdf_inspected"
+    },
+    {
+      "title": "Tactics for TOEIC Practice Test 2",
+      "kind": "mock_test",
+      "structure": "200 items, Parts 1-7, transcripts and keys",
+      "priority": "medium",
+      "status": "pdf_inspected",
+      "notes": "Practice Test 2 standalone audio not supplied; do not block other imports"
+    },
+    {
+      "title": "8 chủ đề từ vựng trong TOEIC Listening Part 3",
+      "kind": "vocabulary_supplement",
+      "structure": "15 pages vocabulary and sample sentences, numbered entries 279-447",
+      "priority": "medium",
+      "status": "pdf_inspected"
+    },
+    {
+      "title": "600 từ vựng TOEIC trọng tâm cập nhật 2025 - Tiếng Anh Thầy Quý",
+      "kind": "vocabulary_supplement",
+      "structure": "115 pages, thematic vocabulary, quiz, gapfill and answer keys",
+      "priority": "medium",
+      "status": "pdf_inspected",
+      "notes": "Verify ambiguous answer keys before use, do not copy errors"
+    },
+    {
+      "title": "ETS 2024 - Book (Drive)",
+      "kind": "mock_test_library",
+      "source_url": "https://drive.google.com/drive/u/0/folders/1newJolGO11DI-uSrBICWwApKiL2q7fSi",
+      "structure": "Audio (4 subfolders); Script (3 PDFs); Đáp án empty",
+      "status": "folder_inspected",
+      "priority": "medium"
+    },
+    {
+      "title": "TOEIC Resource Library (Drive)",
+      "kind": "reference_library",
+      "source_url": "https://drive.google.com/drive/u/0/folders/1wowIzOYGtJmS-oit_1fA9s933GKzXD_k",
+      "structure": "Shortcuts to ABC TOEIC, Sparta, Tomato, Collins Speaking & Writing, YBM, BIG STEP, ETS, Hackers, Very Easy, plus Speaking/Writing folders",
+      "status": "folder_indexed_shortcuts_unverified",
+      "priority": "supplemental"
+    }
+  ],
+  "audio_policy": {
+    "available_uploads": [
+      "Tactics CD1.zip",
+      "Tactics CD2.zip",
+      "Barrons AUDIO.zip",
+      "Collins Audio Skills for TOEIC.rar"
+    ],
+    "missing_files_handling": "skip_and_add_later",
+    "browser_compatibility": "transcode to web playable audio when authorized and test"
+  },
+  "assignment_policy": {
+    "target_student": "My",
+    "teacher_can_assign": true,
+    "do_not_assign_unverified_material": true
+  },
+  "content_policy": "Create original questions and explanations based on learning goals; preserve source attribution and rights; do not redistribute book scans or copyrighted audio without permission."
+}
