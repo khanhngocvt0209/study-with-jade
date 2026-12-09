@@ -76,6 +76,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   const fileInput=root.querySelector('#journalFiles');const files=[...(fileInput.files||[])];
   const prior=entryFor(selected),existing=prior?rowsFor(prior.id):[];
   if(status==='off'&&text('off_reason').length<3){root.querySelector('#journalStatus').textContent='Please enter an Off reason (at least 3 characters).';return}
+  if(status==='off'&&existing.length){root.querySelector('#journalStatus').textContent='Remove existing handwritten notes before changing a study day to Off.';return}
   if(status==='studied'&&(!text('lesson_content')||!text('learning_result'))){root.querySelector('#journalStatus').textContent='Please fill out lesson content and results.';return}
   if(status==='studied'&&files.length===0&&existing.length===0){root.querySelector('#journalStatus').textContent='Please attach a handwritten note (photo or PDF).';return}
   if(files.length>5||files.length+existing.length>5){root.querySelector('#journalStatus').textContent='Maximum 5 files per day.';return}
