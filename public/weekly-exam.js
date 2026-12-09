@@ -17,9 +17,9 @@ const answered=()=>Object.keys(answers).filter(k=>alphabet.includes(answers[k]))
 function renderHeader(){return '<div class="weekly-bar"><div><p class="eyebrow">STUDY WITH JADE / TOEIC</p><h2>Weekly TOEIC Review</h2><p class="muted">Units 11 & 18 · Error Recovery · 42 questions</p></div><button id="weeklyClose" class="outline">Close ×</button></div>';}
 function showList(){
 root.hidden=false;current=null;root.innerHTML=renderHeader()+'<p class="notice">A student can see only assessments assigned to their own account. Teacher previews do not create student attempts.</p><div class="weekly-catalog">'+exams.map(e=>'<button class="weekly-test-card" data-open-exam="'+clean(e.id)+'"><span class="eyebrow">'+(e.status==='published'?'ASSIGNED TEST':'TEACHER DRAFT')+'</span><h3>'+clean(e.title)+'</h3><p>'+clean(e.description)+'</p><span>Open assessment ↗</span></button>').join('')+'</div>';
-root.querySelector('#weeklyClose').onclick=()=>{root.hidden=true};
-root.querySelectorAll('[data-open-exam]').forEach(b=>b.onclick=()=>open(b.dataset.openExam));
-root.scrollIntoView({behavior:'smooth',block:'start'});
+root.querySelector('#weeklyClose').onclick=()=>{location.hash='#/toeic'};
+root.querySelectorAll('[data-open-exam]').forEach(b=>b.onclick=()=>{location.hash='#/toeic/weekly/'+b.dataset.openExam});
+
 }
 async function load(){
 if(!sid()||(getProfile()?.role==='student'&&getProfile()?.approval_status!=='approved')){launcher.hidden=true;exams=[];root.hidden=true;return}
@@ -64,7 +64,7 @@ root.hidden=false;root.innerHTML=renderHeader()+
  '<div class="weekly-exam-info"><strong>'+(feedback?'Result: '+feedback.correct+'/'+feedback.total+' ('+(feedback.correct/feedback.total*100).toFixed(1)+'%)':clean(current.title))+'</strong><span>'+(feedback?'Saved to your private learning history':teacher()?'Teacher preview — no student score will be saved':'Assigned only to your account')+'</span></div>'+
  (teacher()?'<p class="notice">Teacher preview mode. The real student test can be published from Teacher Center after linking My’s verified account.</p>':'')+
  '<div class="weekly-review-progress"><div style="width:'+(answered()/Math.max(1,items.length)*100)+'%"></div></div>'+ (section===3||section===4?'<button id="voiceTrial" type="button" class="outline" '+(playing?'disabled':'')+' style="margin:6px 0 15px">Test audio voice (no test content)</button>':'') +nav()+cards()+controls()+'<p id="weeklyMessage" role="status"></p>';
- root.querySelector('#weeklyClose').onclick=showList;
+ root.querySelector('#weeklyClose').onclick=()=>{location.hash='#/toeic/weekly'};
  root.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{section=Number(b.dataset.part);showExam()});
  root.querySelectorAll('input[type=radio]').forEach(el=>el.onchange=()=>{if(!feedback){answers[Number(el.name.slice(2))]=el.value;persist();showExam()}});
  root.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
@@ -85,7 +85,7 @@ items=r.data;current=e;section=3;teacherKeys=null;feedback=null;
 let saved={};try{saved=JSON.parse(sessionStorage.getItem('jade-weekly-'+sid()+'-'+id)||'{}')}catch{}
 answers=saved.answers||{};plays=saved.plays||{};
 if(!teacher()){const res=await supabase.from('weekly_exam_attempts').select('result,submitted_answers').eq('exam_id',id).eq('student_id',sid()).maybeSingle();if(res.error){root.innerHTML=renderHeader()+'<p class="notice">'+clean(res.error.message)+'</p>';return}if(res.data){feedback=res.data.result;answers=res.data.submitted_answers||{};}}
-showExam();root.scrollIntoView({behavior:'smooth',block:'start'});
+showExam();
 }
 function voiceTrial(){
 if(!window.speechSynthesis||playing)return;const x=new SpeechSynthesisUtterance('Welcome to your TOEIC listening practice.');x.voice=voiceFor('Woman');x.rate=.8;window.speechSynthesis.cancel();window.speechSynthesis.speak(x);
