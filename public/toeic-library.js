@@ -37,7 +37,7 @@ export function setupToeicLibrary(db,{getSession,getProfile}){
   '<div class="library-intro"><h3>Practice journal</h3><p>Every completed mini-quiz adds an attempt to your personal progress. TOEIC weekly reviews assigned specifically to My remain in a separate private area.</p></div>';
  }
  function collection(section,book,part){
-  let rows=modules.filter(m=>m.section===section&&(book?m.book_key===book:true)&&(part?Number(m.part)===Number(part):true));
+  let rows=modules.filter(m=>m.section===section&&(section==='books'&&book?m.book_key===book:true)&&(section==='parts'&&part?Number(m.part)===Number(part):true));
   const base=link(section);
   let nav='';
   if(section==='books'){
