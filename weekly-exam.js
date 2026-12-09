@@ -63,7 +63,7 @@ if(!current)return;
 root.hidden=false;root.innerHTML=renderHeader()+
  '<div class="weekly-exam-info"><strong>'+(feedback?'Result: '+feedback.correct+'/'+feedback.total+' ('+(feedback.correct/feedback.total*100).toFixed(1)+'%)':clean(current.title))+'</strong><span>'+(feedback?'Saved to your private learning history':teacher()?'Teacher preview — no student score will be saved':'Assigned only to your account')+'</span></div>'+
  (teacher()?'<p class="notice">Teacher preview mode. The real student test can be published from Teacher Center after linking My’s verified account.</p>':'')+
- '<div class="weekly-review-progress"><div style="width:'+(answered()/Math.max(1,items.length)*100)+'%"></div></div>'+ (section===3||section===4?'<button id="voiceTrial" type="button" class="outline" style="margin:6px 0 15px">Test audio voice (no test content)</button>':'') +nav()+cards()+controls()+'<p id="weeklyMessage" role="status"></p>';
+ '<div class="weekly-review-progress"><div style="width:'+(answered()/Math.max(1,items.length)*100)+'%"></div></div>'+ (section===3||section===4?'<button id="voiceTrial" type="button" class="outline" '+(playing?'disabled':'')+' style="margin:6px 0 15px">Test audio voice (no test content)</button>':'') +nav()+cards()+controls()+'<p id="weeklyMessage" role="status"></p>';
  root.querySelector('#weeklyClose').onclick=showList;
  root.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{section=Number(b.dataset.part);showExam()});
  root.querySelectorAll('input[type=radio]').forEach(el=>el.onchange=()=>{if(!feedback){answers[Number(el.name.slice(2))]=el.value;persist();showExam()}});
@@ -75,7 +75,8 @@ root.hidden=false;root.innerHTML=renderHeader()+
 }
 function persist(){if(current&&sid()){sessionStorage.setItem('jade-weekly-'+sid()+'-'+current.id,JSON.stringify({answers,plays}));}}
 async function open(id){
-const e=exams.find(x=>x.id===id);if(!e)return;
+let e=exams.find(x=>x.id===id);
+if(!e){const found=await supabase.from('weekly_exams').select('id,title,description,status,student_id').eq('id',id).maybeSingle();if(found.error||!found.data){alert('This assessment is not available for your account.');return}e=found.data;exams.push(e)}
 root.hidden=false;root.innerHTML=renderHeader()+'<div class="notice">Loading assessment...</div>';
 const r=await supabase.from('weekly_exam_items').select('question_number,part,talk_key,talk_text,prompt,options').eq('exam_id',id).order('question_number',{ascending:true});
 if(r.error){root.innerHTML=renderHeader()+'<p class="notice">'+clean(r.error.message)+'</p>';return}
@@ -87,7 +88,7 @@ if(!teacher()){const res=await supabase.from('weekly_exam_attempts').select('res
 showExam();root.scrollIntoView({behavior:'smooth',block:'start'});
 }
 function voiceTrial(){
-if(!window.speechSynthesis)return;const x=new SpeechSynthesisUtterance('Welcome to your TOEIC listening practice.');x.voice=voiceFor('Woman');x.rate=.8;window.speechSynthesis.cancel();window.speechSynthesis.speak(x);
+if(!window.speechSynthesis||playing)return;const x=new SpeechSynthesisUtterance('Welcome to your TOEIC listening practice.');x.voice=voiceFor('Woman');x.rate=.8;window.speechSynthesis.cancel();window.speechSynthesis.speak(x);
 }
 async function say(line,rate){
 return new Promise((resolve,reject)=>{
