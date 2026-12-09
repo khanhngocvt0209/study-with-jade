@@ -18,7 +18,7 @@ assert(html.includes('class="toeic-content"'),'Missing independent page content 
 for(const slug of ['#/toeic/my-practice','#/toeic/library/books','#/toeic/library/vocabulary','#/toeic/library/parts','#/toeic/library/grammar','#/toeic/assignments','#/toeic/journal']){
   assert(html.includes(slug)||read('public/toeic-library.js').includes(slug)||app.includes(slug),'Missing route '+slug);
 }
-for(const token of ['updateFocus()','id=\'focusTitle\'','dataset.studyMode','toeicLibrary.open(path.slice(2))','personalPractice.open()',"$('#moreToolsBtn').addEventListener"]){
+for(const token of ['updateFocus()',"$('#focusTitle')",'dataset.studyMode','toeicLibrary.open(path.slice(2))','personalPractice.open()',"$('#moreToolsBtn').addEventListener"]){
   assert(app.includes(token),'Missing UI behavior '+token);
 }
 for(const name of modules){
