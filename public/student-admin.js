@@ -48,7 +48,7 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
       if (r.error) throw r.error;
       const p = r.data;
       const student = p.linked_student_id;
-      const [pending, tests, mistakes, logs, reports, materials, assignments, weekly, weeklyAttempts, dailyEntries, dailyAttachments] = await Promise.all([
+      const [pending, tests, mistakes, logs, reports, materials, assignments, weekly, weeklyAttempts, dailyEntries, dailyAttachments, pendingDays] = await Promise.all([
         read('pending_test_records',pendingId,'pending_student_id'),
         read('test_records',student),
         read('mistake_records',student),
@@ -59,7 +59,8 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         read('weekly_exams',pendingId,'pending_student_id'),
         read('weekly_exam_attempts',student),
         read('daily_study_entries',student),
-        read('daily_study_attachments',student)
+        read('daily_study_attachments',student),
+        read('pending_daily_history',pendingId,'pending_student_id')
       ]);
       if (current !== pendingId) return;
       const totals = pending.map(x=> x.total>0 ? x.correct/x.total*100 : null).filter(x=>x!==null);
@@ -83,6 +84,8 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         heading('Live test results',realTests.length+weeklyAttempts.length)+block(realTests,x=>'<article class="record"><strong>'+h(x.title)+'</strong> · '+x.correct+'/'+x.total+'</article>')+block(weeklyAttempts,x=>'<article class="record"><strong>Weekly TOEIC Review</strong> · '+x.correct+'/'+x.total+' ('+(100*x.correct/x.total).toFixed(1)+'%) · '+d(x.submitted_at)+'</article>')+
         heading('Error patterns',mistakes.length)+block(mistakes,x=>'<article class="record"><b>'+h(x.category)+'</b><p>'+h(x.question)+'</p><small>'+h(x.explanation)+'</small></article>')+
         heading('Study logs',logs.length)+block(logs,x=>'<article class="record"><strong>'+h(x.activity)+'</strong> · '+x.minutes+' min <small>'+d(x.logged_at)+'</small></article>')+
+        heading('Historical study tracker',pendingDays.length)+
+        block([...pendingDays].sort((a,b)=>b.study_date.localeCompare(a.study_date)),x=>'<article class="record"><strong>'+h(x.study_date)+'</strong> · '+h(x.actual_minutes??'—')+' min <p><b>Goal:</b> '+h(x.objective)+'</p><p><b>Completed:</b> '+h(x.completed_work)+'</p><p><b>Learning:</b> '+h(x.lesson_content)+'</p><p><b>Result:</b> '+h(x.learning_result)+'</p><p><b>Self-reflection:</b> '+h(x.self_reflection)+'</p><p class="muted">'+h(x.source_reference)+'</p></article>')+
         heading('Daily Study Journal',dailyEntries.length)+
         '<p><strong>This month:</strong> '+monthStudied+' studied · '+monthOff+' off · '+(student?monthMissing+' missing':'Not available until account linking')+'</p>'+
         '<p class="muted">Daily submissions and Off reasons. Missing dates are not counted as Off.</p>'+
