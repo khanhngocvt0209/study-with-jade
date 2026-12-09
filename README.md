@@ -108,3 +108,7 @@ Teacher access: **Teacher Center → Student roster → View student as admin �
 The journal is linked to authenticated **student accounts**. Mai Trà My's provisional profile is still unlinked, so her journal remains empty until registration and verified account linking. There is no fabricated history or sample submission.
 
 **Limitations:** Browser UI validation requests at least one handwritten note, but a modified client or interrupted upload could leave a studied entry without a file, and the five-file limit is currently client-enforced. Real upload/download and responsive browser testing still require testing with an actual student account. Last CI run checks JavaScript syntax, not full browser/storage integration.
+
+### Journal attachments (two categories)
+
+The daily form provides separate upload inputs for **handwritten notes** (required for a Studied submission) and **worksheets/lesson materials** (optional). Files are differentiated in the `daily_study_attachments.attachment_kind` column. The same private Storage bucket and teacher-only access controls apply. Students must upload their own notes; no prefilled, copied or example files are stored as real submissions.
