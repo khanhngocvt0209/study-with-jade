@@ -22,7 +22,7 @@ root.querySelectorAll('[data-open-exam]').forEach(b=>b.onclick=()=>open(b.datase
 root.scrollIntoView({behavior:'smooth',block:'start'});
 }
 async function load(){
-if(!sid()){launcher.hidden=true;exams=[];root.hidden=true;return}
+if(!sid()||(getProfile()?.role==='student'&&getProfile()?.approval_status!=='approved')){launcher.hidden=true;exams=[];root.hidden=true;return}
 const r=await supabase.from('weekly_exams').select('id,title,description,status,student_id').order('created_at',{ascending:false});
 if(r.error){launcher.hidden=true;throw r.error}exams=r.data||[];launcher.hidden=!exams.length;
 if(current&&!exams.some(x=>x.id===current.id)){root.hidden=true;current=null}
@@ -138,6 +138,6 @@ const area=root.querySelector('#weeklyMessage');
 area.innerHTML='<h3>Listening transcripts</h3>'+scripts.map(q=>'<details><summary>'+clean(talkTitle(q.talk_key))+'</summary><pre>'+clean(q.talk_text)+'</pre></details>').join('');
 area.scrollIntoView({behavior:'smooth'});
 }
-launcher.onclick=()=>showList();
-return {async sync(){try{await load()}catch(e){console.warn('Weekly review unavailable',e.message)}},open};
+launcher.onclick=()=>{location.hash='#/toeic/weekly'};
+return {async sync(){try{await load()}catch(e){console.warn('Weekly review unavailable',e.message)}},open,showList};
 }
