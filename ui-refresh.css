@@ -1,0 +1,227 @@
+/* Study with Jade | TOEIC experience refresh v1.0
+   Preserve home brand art; upgrade learning pages for clarity, hierarchy and focus. */
+:root{
+ --jade-deep:#304d46;--jade-forest:#24443d;--jade-green:#466f63;--jade-line:#dce7df;
+ --jade-paper:#fffefa;--jade-shadow:0 14px 34px rgba(37,68,56,.075),0 2px 6px rgba(37,68,56,.035);
+ --jade-shadow-hover:0 18px 42px rgba(37,68,56,.14),0 3px 9px rgba(37,68,56,.06);
+ --jade-radius:20px;
+}
+body{background:#fcfaf5}
+button,a,input,select,textarea{transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease,transform .18s ease}
+:where(a,button,input,textarea,select):focus-visible{outline:3px solid #5c8e7d!important;outline-offset:3px!important}
+button:hover:not(:disabled),a:hover{transition-duration:.16s}
+button.cta,.cta,.focus-button{background:var(--jade-deep);color:#fff!important;border-radius:12px;font-family:Arial,sans-serif;font-size:.93rem;letter-spacing:.01em;font-weight:700;box-shadow:0 7px 14px #304d4621}
+.cta:hover,.focus-button:hover{background:#416a5f;filter:none;box-shadow:0 10px 22px #304d4633}
+.outline,.library-filter{font-family:Arial,sans-serif;font-size:.85rem;font-weight:600;border-color:#c5d7c9;color:var(--jade-deep);background:#fffefa}
+.outline:hover{background:#e9f3e6}
+.topbar{position:relative;z-index:50;box-shadow:0 4px 18px rgba(45,64,51,.04);background:rgba(255,254,249,.97);border-bottom:1px solid #e0e8dd}
+.topbar .brand{letter-spacing:-.035em}
+.topbar nav a{font-family:Arial,sans-serif;font-size:.83rem;font-weight:600;letter-spacing:.01em;color:#435b52}
+.topbar nav a:hover{color:#1d5b4a}
+.nav-toggle{display:none;align-items:center;justify-content:center;background:#e6f1e6;border:1px solid #c9dcca;width:40px;height:40px;border-radius:12px;color:var(--jade-deep);font:1.3rem Arial,sans-serif}
+
+/* The TOEIC app is now a real two-column workspace. */
+.toeic-shell{max-width:1580px;padding:23px clamp(18px,3vw,48px) 75px;display:grid;grid-template-columns:233px minmax(0,1fr);align-items:start;gap:clamp(22px,3vw,46px)}
+.toeic-content{min-width:0;width:100%}
+.toeic-side{position:sticky;top:18px;align-self:start;min-height:calc(100vh - 125px);max-height:calc(100vh - 36px);overflow:auto;background:#fffefa;border:1px solid #e1e8dd;border-radius:21px;padding:15px 12px 12px;box-shadow:var(--jade-shadow);display:flex;flex-direction:column;gap:3px;scrollbar-width:thin}
+.side-brand{display:flex;align-items:center;gap:10px;padding:12px 7px 18px;border-bottom:1px solid #edf0e8;margin-bottom:9px}
+.side-mark{font-size:2.4rem;display:flex;align-items:center;justify-content:center;width:48px;height:48px;background:var(--pink);border-radius:15px;color:#9d5f7b;flex-shrink:0}
+.side-brand strong{font:700 1.04rem Arial,sans-serif;color:var(--jade-deep);display:block}
+.side-brand small{font:.75rem Arial,sans-serif;color:#72857d;display:block;margin-top:5px}
+.side-label{font:700 .68rem Arial,sans-serif;letter-spacing:.13em;color:#77867d;margin:19px 10px 7px}
+.side-link{min-height:43px;display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;font:600 .86rem Arial,sans-serif;color:#52645d}
+.side-link:hover{background:#f0f6ee;color:#244a3d}
+.side-link.active,.side-link[aria-current="page"]{background:#d3e5a3;color:#203c30;box-shadow:inset 3px 0 0 #678e73}
+.side-ico{font:1.13rem Georgia,serif;min-width:20px;text-align:center;line-height:1}
+.side-profile{display:flex;align-items:center;gap:9px;padding:12px 9px;border-top:1px solid #e5ebe1;margin-top:auto;font:700 .84rem Arial,sans-serif;color:var(--jade-deep)}
+.profile-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#e4d3db;color:#885574}
+.side-profile span:nth-child(2){flex:1}
+.side-profile small{display:block;margin-top:4px;font:.73rem Arial,sans-serif;color:#70837a}
+body[data-page="home"] .toeic-side{display:none}
+
+/* Section hierarchy: large main action, measured visual rhythm. */
+.program-banner{background:#d1e6ef;border:1px solid #a9cfda;box-shadow:var(--jade-shadow);min-height:200px;padding:32px 36px;border-radius:22px;margin-bottom:18px}
+.program-banner .eyebrow{color:#315d61;margin-bottom:12px}
+.program-banner h2{font-size:clamp(2.15rem,3.3vw,3.4rem)}
+.program-banner p:not(.eyebrow){font-size:1.02rem;max-width:510px}
+.banner-flower{right:15px;top:-62px;font-size:260px;color:#f8feff8a}
+.member-info{padding:12px 16px;background:#fffdf6;border:1px solid #e6e6d7;border-radius:11px;margin:14px 0 20px;font-size:.96rem;color:#455b50}
+.member-info span{font-size:1.1rem}
+.focus-dashboard{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(235px,.8fr);gap:14px;min-height:260px;margin:20px 0 36px}
+.focus-main{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;position:relative;padding:32px 36px;border-radius:20px;background:#304d46;color:#fff;overflow:hidden;box-shadow:0 16px 34px rgba(29,63,47,.18)}
+.focus-main:after{content:"✿";position:absolute;right:-25px;bottom:-135px;font-size:270px;line-height:1;font-family:Georgia,serif;color:#d3e5a31a;pointer-events:none}
+.focus-main>*{position:relative;z-index:1}
+.focus-kicker{display:flex;align-items:center;gap:9px;font:700 .7rem Arial,sans-serif;letter-spacing:.15em;color:#d3e5a3;margin-bottom:15px}
+.focus-dot{height:8px;width:8px;background:#bfe08c;border-radius:50%;box-shadow:0 0 0 4px #bfe08c22}
+.focus-main h3{font-size:clamp(2rem,3vw,3rem);line-height:1.02;max-width:560px;margin-bottom:10px}
+.focus-main p{font-size:1.05rem;line-height:1.43;color:#eff7f0;max-width:480px;margin-bottom:20px}
+.focus-button{display:inline-flex;align-items:center;gap:22px;padding:12px 17px;background:#d3e5a3;color:#24443d!important;border-radius:12px}
+.focus-button:hover{background:#e4f3bd;color:#24443d!important}
+.focus-side{background:#fcf8c5;border:1px solid #e8e4a7;border-radius:20px;box-shadow:var(--jade-shadow);padding:26px;display:flex;flex-direction:column}
+.focus-side-label{font:700 .7rem Arial,sans-serif;letter-spacing:.14em;color:#586f5b}
+.focus-stat{display:flex;flex-direction:column;gap:6px;justify-content:center;flex:1;margin:18px 0}
+.focus-stat strong{font:600 clamp(2.7rem,4vw,4.6rem)/1 'Cormorant Garamond',serif;color:#29473a}
+.focus-stat small{font:.88rem/1.45 Arial,sans-serif;color:#526957}
+.focus-quick{display:grid;gap:8px}
+.focus-quick a{font:700 .83rem Arial,sans-serif;background:#fffefa;border:1px solid #e9e6ce;border-radius:10px;padding:12px 13px;color:#395a46}
+.focus-quick a:hover{background:#e6f3de}
+.studio-heading{margin:32px 0 17px}
+.studio-heading h2{font-size:clamp(2rem,3vw,3rem)}
+.section-description{color:#708177;font-size:.98rem;margin-top:7px}
+.features{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.feature{position:relative;overflow:hidden;border:1px solid #345a451c;min-height:160px;border-radius:17px;padding:20px 21px;box-shadow:0 6px 15px #33463809;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}
+.feature:hover{box-shadow:var(--jade-shadow-hover);transform:translateY(-3px)}
+.feature:after{content:"";width:82px;height:82px;border:1px solid #304d4620;border-radius:50%;position:absolute;right:-30px;bottom:-25px;pointer-events:none}
+.feature .feature-top{font-size:.63rem;letter-spacing:.11em;color:#3b534d}
+.feature .symbol{font-size:2.2rem;color:#527a69;margin:12px 0 auto}
+.feature b{font-size:clamp(1.45rem,2vw,1.95rem);line-height:1.05;color:#263f38}
+.feature.library-feature{color:#273d38}
+.dash-grid{gap:12px}
+.metric{border:1px solid #e4e9df;background:#fffefa;box-shadow:var(--jade-shadow);border-radius:16px;min-height:145px;padding:22px}
+.metric small{color:#566c60}
+.metric strong{font-size:2.8rem;margin-top:10px}
+#journal{margin-top:46px}
+#dashboard .empty-card{border-radius:17px}
+#subpageBack{font:700 .84rem Arial,sans-serif;margin-bottom:12px}
+#subpageTrail{color:#526f62}
+
+/* On genuine subpages, remove landing-page decorations. */
+body[data-page="toeic-subpage"] .toeic-content > .program-banner,
+body[data-page="toeic-subpage"] .toeic-content > #memberInfo,
+body[data-page="toeic-subpage"] .toeic-content > .section-head,
+body[data-page="toeic-subpage"] .toeic-content > #features,
+body[data-page="toeic-subpage"] .toeic-content > #dashboard,
+body[data-page="toeic-subpage"] .toeic-content > #focusDashboard{display:none!important}
+body[data-page="toeic-subpage"] .toeic-content{padding-top:13px}
+body[data-page="toeic-subpage"] .toeic-content > #detail,
+body[data-page="toeic-subpage"] .toeic-content > #dailyJournal,
+body[data-page="toeic-subpage"] .toeic-content > #toeicLearningLibrary,
+body[data-page="toeic-subpage"] .toeic-content > #weeklyExamStudio,
+body[data-page="toeic-subpage"] .toeic-content > #personalPractice,
+body[data-page="toeic-subpage"] .toeic-content > #assignmentCenter,
+body[data-page="toeic-subpage"] .toeic-content > #teacherStudio{margin:0 0 32px;width:100%;min-width:0;max-width:100%}
+.library-category-tile,.library-module,.assignment-card{box-shadow:var(--jade-shadow)}
+.library-category-tile:hover,.library-module:hover{box-shadow:var(--jade-shadow-hover)}
+.library-main-categories{gap:14px}
+.library-category-tile{min-height:238px}
+.library-module-grid{gap:13px}
+.library-module{min-height:200px}
+.library-module h3{font-size:clamp(1.5rem,2.5vw,2.1rem)}
+.library-filter{transition:background .2s}
+.library-heading{padding:14px 0 18px}
+.library-heading h2{font-size:clamp(2.45rem,4vw,3.7rem)}
+
+/* Focus Mode: practice questions become the priority, without decorative surfaces. */
+body[data-study-mode="focus"] .toeic-shell{grid-template-columns:minmax(0,1fr);max-width:990px}
+body[data-study-mode="focus"] .toeic-side{display:none}
+body[data-study-mode="focus"] .toeic-content{max-width:890px;width:100%;margin-inline:auto}
+body[data-study-mode="focus"] .toeic-content > #subpageBack{margin-bottom:18px}
+body[data-study-mode="focus"] .weekly-exam-shell,
+body[data-study-mode="focus"] .library-page,
+body[data-study-mode="focus"] .personal-practice{background:transparent;border:0;box-shadow:none;padding:0}
+body[data-study-mode="focus"] .weekly-bar h2{font-size:clamp(2rem,4vw,3.3rem)}
+body[data-study-mode="focus"] .weekly-question,
+body[data-study-mode="focus"] .library-question{box-shadow:0 4px 14px #2a453b0c;border:1px solid #dbe6df;background:#fff}
+.weekly-question h4,.library-question legend{font-family:Arial,sans-serif!important;font-size:1.13rem!important;line-height:1.5!important;color:#273a36}
+.weekly-options,.library-choices{gap:12px}
+.weekly-option,.library-choices label{font:500 .96rem/1.5 Arial,sans-serif;background:#fdfefb;border:1px solid #dfe7df;padding:15px 16px}
+.weekly-option:hover,.library-choices label:hover{border-color:#8bb3a2;background:#f2f8f1}
+.weekly-option.is-selected,.library-choices label:has(input:checked){border:2px solid #4e8676;background:#e9f4e6;box-shadow:0 0 0 2px #4e867610}
+.weekly-part-nav{position:sticky;top:7px;padding:10px 12px;background:#fffffff0;border:1px solid #e0e7e0;box-shadow:0 7px 18px #2d56411a;border-radius:14px;z-index:10;backdrop-filter:blur(8px)}
+.weekly-part-nav button.active{background:#304d46;border-color:#304d46;color:#fff}
+.weekly-part-nav button.active span{color:#e6eee5}
+.weekly-review-progress{height:10px;overflow:hidden;border-radius:99px;background:#e6eee7;margin:10px 0}
+.weekly-review-progress>div{background:#5e947b;height:100%;border-radius:99px;transition:width .2s}
+.weekly-footer{position:sticky;bottom:0;background:#fffefa;border:1px solid #d9e6dc;border-radius:15px;padding:14px 20px;box-shadow:0 -8px 26px #304d4612;z-index:12}
+.weekly-footer>div{font-family:Arial,sans-serif}
+.weekly-exam-info{background:#e9f3f0;border:1px solid #cddfd9;border-radius:13px;padding:15px 18px;margin-bottom:12px}
+.library-lesson-meta span{background:#f1f6f1;font:600 .78rem Arial,sans-serif}
+.library-quiz .cta{padding:14px 21px}
+.library-results,.personal-result{box-shadow:var(--jade-shadow)}
+#personalQuizForm .library-question{max-width:100%}
+
+/* Upload workflow: large clear file targets with calm section grouping. */
+.journal-shell{background:transparent;border:0;box-shadow:none;padding:0}
+.journal-editor,.journal-history{box-shadow:var(--jade-shadow)}
+.journal-editor{border:1px solid #dfe8dd}
+.journal-form-title{border-bottom:1px solid #ebf0e9;padding-bottom:14px}
+.journal-status-row{padding:8px 0 12px}
+.journal-form-grid{gap:14px}
+#dailyJournalForm label{font:700 .88rem Arial,sans-serif;color:#344d43}
+#dailyJournalForm textarea,#dailyJournalForm input:not([type=radio]):not([type=file]){font:1rem/1.55 Arial,sans-serif!important;background:#fffefa!important}
+.journal-upload{border:2px dashed #87b6a5;background:#f0f8f2;padding:24px;border-radius:17px;margin-top:22px}
+.journal-upload>strong{display:block;font:700 1.16rem Arial,sans-serif;margin-bottom:7px}
+.journal-upload input[type=file]{display:block;width:100%;background:#fff;padding:13px;border-radius:10px;border:1px solid #d0e4d9;margin:12px 0}
+.journal-upload input[type=file]::file-selector-button{background:#304d46;color:white;border:0;border-radius:8px;padding:9px 12px;margin-right:14px;font:700 .84rem Arial;cursor:pointer}
+.journal-form-actions{border-top:1px solid #e7eee8;padding-top:18px}
+.journal-form-actions .cta{min-height:48px}
+.journal-day.selected{outline:2px solid #304d46}
+.journal-month-switch{background:#fcf8c5}
+.journal-attachments{font-family:Arial,sans-serif;font-size:.85rem}
+.journal-editor details.journal-step{border:1px solid #dde8df;border-radius:13px;background:#fffdf9;overflow:hidden}
+.journal-editor details.journal-step summary{padding:15px 18px;background:#eef6ed;font:700 .97rem Arial,sans-serif;cursor:pointer;list-style:none}
+.journal-editor details.journal-step summary::-webkit-details-marker{display:none}
+.journal-editor details.journal-step summary:after{content:"⌄";float:right;color:#527b6a}
+.journal-editor details.journal-step[open] summary:after{content:"⌃"}
+.journal-editor details.journal-step .journal-form-grid,.journal-editor details.journal-step .journal-upload{margin:17px}
+.journal-editor details.journal-step .journal-upload{margin-top:0}
+
+/* Reduce ornamental noise where users enter or read content. */
+.personal-practice .detail-head h2,.teacher-studio .detail-head h2,.assignment-center .detail-head h2{font-size:clamp(2.15rem,3.8vw,3.3rem)}
+.assignment-panel h3,.practice-creator h3{font-size:clamp(1.65rem,2.6vw,2.35rem)}
+.assignment-panel,.practice-creator{box-shadow:var(--jade-shadow)}
+#assignmentCenter .assignment-card{border-left:4px solid #9acabb}
+#journalSave,#personalPracticeForm .cta,.library-quiz .cta{min-height:44px}
+.notice{border:1px solid #e7e5ae;background:#fbf7ce;color:#4b513f}
+.muted{color:#63766d}
+
+/* Laptop and touch navigation. */
+@media(max-width:1190px){
+ .toeic-shell{grid-template-columns:200px minmax(0,1fr);gap:18px;padding-left:18px;padding-right:18px}
+ .toeic-side{padding:11px 9px}
+ .side-brand{gap:7px}.side-brand strong{font-size:.92rem}.side-mark{width:39px;height:39px;font-size:1.9rem}
+ .features{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .focus-dashboard{grid-template-columns:minmax(0,1fr) 240px}
+ .focus-main{padding:25px}.focus-side{padding:20px}
+}
+@media(max-width:910px){
+ .toeic-shell{display:block;padding:20px 18px 60px}
+ .toeic-content{width:100%}
+ .toeic-side{position:fixed;top:0;left:0;bottom:0;max-height:none;min-height:0;width:min(286px,86vw);z-index:250;border-radius:0 18px 18px 0;overflow:auto;transform:translateX(-110%);visibility:hidden;transition:transform .23s ease,visibility .23s ease;box-shadow:0 20px 80px #24443d33}
+ body.nav-open .toeic-side{transform:translateX(0);visibility:visible}
+ body.nav-open:before{content:"";position:fixed;inset:0;background:#152d2878;z-index:240}
+ .nav-toggle{display:flex!important}
+ .topbar nav{display:none}
+ .topbar{gap:10px}
+ .focus-dashboard{grid-template-columns:minmax(0,1.4fr) minmax(230px,.8fr)}
+ body[data-study-mode="focus"] .toeic-shell{max-width:990px}
+}
+@media(max-width:680px){
+ .focus-dashboard{grid-template-columns:1fr}
+ .focus-main{min-height:260px;padding:25px}
+ .focus-side{min-height:160px;padding:20px}
+ .focus-stat{margin:10px 0}
+ .focus-stat strong{font-size:3.2rem}
+ .features,.dash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feature{padding:17px;min-height:149px}.feature b{font-size:1.65rem}
+ .focus-main h3{font-size:2.35rem}
+ .program-banner{padding:26px 23px;min-height:180px}.banner-flower{opacity:.28}
+ .weekly-options,.library-choices{grid-template-columns:1fr}
+ .weekly-footer{gap:12px;flex-wrap:wrap}
+}
+@media(max-width:470px){
+ .features{grid-template-columns:1fr 1fr;gap:9px}
+ .feature{padding:14px;min-height:142px;border-radius:14px}
+ .feature .feature-top{font-size:.57rem}.feature .symbol{font-size:1.9rem}
+ .feature b{font-size:1.42rem}
+ .metric{padding:17px;min-height:125px}
+ .metric small{font-size:.64rem}.metric strong{font-size:2.35rem}
+ .journal-form-grid{grid-template-columns:1fr}
+ .journal-editor,.journal-history{padding:15px}
+ .journal-calendar{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .weekly-part-nav{top:0}
+ .weekly-part-nav button{padding:8px 9px}
+ .topbar .brand{font-size:1.5rem}
+ .focus-main h3{font-size:2.15rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
