@@ -34,10 +34,10 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   textarea('extension_sources','Extra resources / Nguồn mở rộng',e.extension_sources,'Video, podcast, website URLs')+
   textarea('extension_check','Resources completed / Check',e.extension_check,'What did you watch or listen to?')+
   textarea('note','Additional note / Note',e.note,'Thoughts about supplementary materials')+
-  '</div><div class="journal-upload"><strong>Handwritten notes / Ảnh ghi chép</strong><p class="muted">Upload at least one handwritten note for a new studied day. Up to 5 JPG, PNG, WEBP or PDF files, 10 MB each. Files are private to you and your teacher.</p><input type="file" id="journalFiles" name="files" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><div id="journalExistingFiles">'+attachmentList(a)+'</div></div></div>'+
+  '</div><div class="journal-upload"><strong>Handwritten notes / Ảnh ghi chép</strong><p class="muted">At least one handwritten note is required for each studied day. You may add worksheets and lesson materials separately. Up to 5 files in total (JPG/PNG/WEBP/PDF, 10 MB each). Files are private to you and your teacher.</p><input type="file" id="journalFiles" name="files" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><p><strong>Additional materials / Bài tập & học liệu</strong></p><input type="file" id="journalMaterials" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><div id="journalExistingFiles">'+attachmentList(a)+'</div></div></div>'+
   '<div class="journal-form-actions"><button class="cta" id="journalSave" type="submit">Save daily journal</button><span id="journalStatus" role="status"></span></div></form></div>';
  }
- function attachmentList(items){return items.length?'<div class="journal-attachments">'+items.map(a=>'<div class="journal-attachment"><span>📎 '+esc(a.display_name)+' ('+(a.file_size/1048576).toFixed(1)+' MB)</span><div><button type="button" class="outline" data-preview-attachment="'+esc(a.storage_path)+'">View</button><button type="button" class="outline" data-delete-attachment="'+esc(a.id)+'">Remove</button></div></div>').join('')+'</div>':'<p class="muted">No handwritten notes uploaded for this day yet.</p>'}
+ function attachmentList(items){return items.length?'<div class="journal-attachments">'+items.map(a=>'<div class="journal-attachment"><span>📎 '+(a.attachment_kind==='study_material'?'Study material: ':'Handwritten note: ')+esc(a.display_name)+' ('+(a.file_size/1048576).toFixed(1)+' MB)</span><div><button type="button" class="outline" data-preview-attachment="'+esc(a.storage_path)+'">View</button><button type="button" class="outline" data-delete-attachment="'+esc(a.id)+'">Remove</button></div></div>').join('')+'</div>':'<p class="muted">No handwritten notes or study materials uploaded yet.</p>'}
  function history(){
   return '<div class="journal-history"><h3>Submission history</h3>'+ (entries.length?entries.map(e=>'<button type="button" data-day="'+e.study_date+'" class="journal-history-row"><span>'+esc(displayDate(e.study_date))+'</span><b>'+(e.status==='studied'?'Studied':'Off')+'</b><span>'+ (e.status==='off'?esc(e.off_reason):esc((e.completed_work||e.lesson_content).slice(0,95)))+'</span><small>'+(e.status==='studied'?(rowsFor(e.id).length+' files'):'Reason submitted')+'</small></button>').join(''):'<p class="muted">No daily journal submissions yet.</p>')+'</div>';
  }
@@ -73,14 +73,14 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   if(busy)return;
   const form=event.currentTarget,f=new FormData(form),status=String(f.get('status')||'studied');
   const text=k=>String(f.get(k)||'').trim();
-  const fileInput=root.querySelector('#journalFiles');const files=[...(fileInput.files||[])];
+  const notes=root.querySelector('#journalFiles'),materials=root.querySelector('#journalMaterials');const files=[...(notes.files||[])].map(file=>({file,kind:'handwritten_note'})).concat([...(materials.files||[])].map(file=>({file,kind:'study_material'})));
   const prior=entryFor(selected),existing=prior?rowsFor(prior.id):[];
   if(status==='off'&&text('off_reason').length<3){root.querySelector('#journalStatus').textContent='Please enter an Off reason (at least 3 characters).';return}
-  if(status==='off'&&existing.length){root.querySelector('#journalStatus').textContent='Remove existing handwritten notes before changing a study day to Off.';return}
+  if(status==='off'&&existing.length){root.querySelector('#journalStatus').textContent='Remove all existing attachments before changing a study day to Off.';return}
   if(status==='studied'&&(!text('lesson_content')||!text('learning_result'))){root.querySelector('#journalStatus').textContent='Please fill out lesson content and results.';return}
-  if(status==='studied'&&files.length===0&&existing.length===0){root.querySelector('#journalStatus').textContent='Please attach a handwritten note (photo or PDF).';return}
+  if(status==='studied'&&!files.some(x=>x.kind==='handwritten_note')&&!existing.some(x=>x.attachment_kind==='handwritten_note')){root.querySelector('#journalStatus').textContent='Please attach a handwritten note (photo or PDF).';return}
   if(files.length>5||files.length+existing.length>5){root.querySelector('#journalStatus').textContent='Maximum 5 files per day.';return}
-  if(files.some(file=>!extTypes[file.type]||file.size>10485760||file.size===0)){root.querySelector('#journalStatus').textContent='Only JPG/PNG/WEBP/PDF up to 10 MB each are accepted.';return}
+  if(files.some(({file})=>!extTypes[file.type]||file.size>10485760||file.size===0)){root.querySelector('#journalStatus').textContent='Only JPG/PNG/WEBP/PDF up to 10 MB each are accepted.';return}
   if(status==='off'&&files.length){root.querySelector('#journalStatus').textContent='Off days do not accept handwritten notes.';return}
   const numeric=k=>text(k)===''?null:Number(text(k));
   const payload={student_id:studentId,study_date:selected,status,off_reason:status==='off'?text('off_reason'):'',
@@ -105,11 +105,11 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
     if(a.error)throw a.error;record=a.data;
    }
    const errors=[];
-   for(const file of files){
+   for(const {file,kind} of files){
      const ext=extTypes[file.type];const path=studentId+'/'+selected+'/'+crypto.randomUUID()+'.'+ext;
      const a=await supabase.storage.from(bucket).upload(path,file,{contentType:file.type,upsert:false});
      if(a.error){errors.push(file.name+': '+a.error.message);continue}
-     const db=await supabase.from('daily_study_attachments').insert({entry_id:record.id,student_id:studentId,storage_path:path,display_name:file.name.slice(0,180),file_type:file.type,file_size:file.size});
+     const db=await supabase.from('daily_study_attachments').insert({entry_id:record.id,student_id:studentId,storage_path:path,display_name:file.name.slice(0,180),file_type:file.type,file_size:file.size,attachment_kind:kind});
      if(db.error){errors.push(file.name+': '+db.error.message);await supabase.storage.from(bucket).remove([path])}
    }
    await load();render();
