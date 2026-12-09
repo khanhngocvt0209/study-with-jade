@@ -252,3 +252,20 @@ body[data-page="toeic-subpage"] #assignmentCenter{margin-top:12px}
 .vocabulary-flashcard>div{margin-top:14px;padding-top:12px;border-top:1px solid #e3e8de}
 .vocabulary-flashcard>div p{margin-top:7px;color:#526961}
 @media(max-width:680px){.vocabulary-flashcards{grid-template-columns:1fr}}
+
+
+/* Five TOEIC destinations remain usable on mobile without overflowing the header. */
+.topbar{height:auto;min-height:86px;flex-wrap:wrap;column-gap:18px;row-gap:10px;padding-top:12px;padding-bottom:12px}
+.topbar nav{display:flex;gap:17px;align-items:center;flex-wrap:wrap;margin-left:auto}
+.topbar nav a{white-space:nowrap;font-size:1rem}
+@media(max-width:1090px){
+ .topbar nav{order:5;width:100%;margin:0;justify-content:flex-start;gap:16px}
+ .topbar .brand{margin-right:auto}
+}
+@media(max-width:600px){
+ .topbar{padding:12px 17px;gap:9px}
+ .topbar .brand{font-size:1.65rem}
+ .topbar nav{gap:13px;font-size:.9rem}
+ .topbar nav a{font-size:.9rem}
+ .topbar .outline{font-size:.88rem;padding:7px 11px}
+}
