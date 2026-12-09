@@ -61,13 +61,14 @@ return '<div class="weekly-footer"><div><strong>'+answered()+'/'+items.length+'<
 function showExam(){
 if(!current)return;
 root.hidden=false;root.innerHTML=renderHeader()+
- '<div class="weekly-exam-info"><strong>'+clean(current.title)+'</strong><span>'+(teacher()?'Teacher preview — no student score will be saved':'Assigned only to your account')+'</span></div>'+
+ '<div class="weekly-exam-info"><strong>'+(feedback?'Result: '+feedback.correct+'/'+feedback.total+' ('+(feedback.correct/feedback.total*100).toFixed(1)+'%)':clean(current.title))+'</strong><span>'+(feedback?'Saved to your private learning history':teacher()?'Teacher preview — no student score will be saved':'Assigned only to your account')+'</span></div>'+
  (teacher()?'<p class="notice">Teacher preview mode. The real student test can be published from Teacher Center after linking My’s verified account.</p>':'')+
- '<div class="weekly-review-progress"><div style="width:'+(answered()/Math.max(1,items.length)*100)+'%"></div></div>'+nav()+cards()+controls()+'<p id="weeklyMessage" role="status"></p>';
+ '<div class="weekly-review-progress"><div style="width:'+(answered()/Math.max(1,items.length)*100)+'%"></div></div>'+ (section===3||section===4?'<button id="voiceTrial" type="button" class="outline" style="margin:6px 0 15px">Test audio voice (no test content)</button>':'') +nav()+cards()+controls()+'<p id="weeklyMessage" role="status"></p>';
  root.querySelector('#weeklyClose').onclick=showList;
  root.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>{section=Number(b.dataset.part);showExam()});
  root.querySelectorAll('input[type=radio]').forEach(el=>el.onchange=()=>{if(!feedback){answers[Number(el.name.slice(2))]=el.value;persist();showExam()}});
  root.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>play(b.dataset.play));
+ root.querySelector('#voiceTrial')?.addEventListener('click',voiceTrial);
  root.querySelector('#submitWeekly')?.addEventListener('click',submit);
  root.querySelector('#teacherPreview')?.addEventListener('click',previewKeys);
  root.querySelector('#reviewListening')?.addEventListener('click',reviewScripts);
@@ -120,7 +121,7 @@ const out=root.querySelector('#weeklyMessage');out.textContent='Submitting and g
 const r=await supabase.rpc('submit_weekly_exam',{p_exam_id:current.id,p_answers:answers});
 if(r.error){out.textContent='Could not submit: '+r.error.message;btn.disabled=false;return}
 feedback=r.data;section=3;showExam();window.speechSynthesis?.cancel();
-root.querySelector('.weekly-exam-info').innerHTML='<strong>Result: '+feedback.correct+'/'+feedback.total+' ('+(feedback.correct/feedback.total*100).toFixed(1)+'%)</strong><span>Saved to your personal TOEIC history</span>';
+
 }
 async function previewKeys(){
 if(!teacher()||!current)return;
