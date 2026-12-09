@@ -48,7 +48,7 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
       if (r.error) throw r.error;
       const p = r.data;
       const student = p.linked_student_id;
-      const [pending, tests, mistakes, logs, reports, materials, assignments, weekly, weeklyAttempts, dailyEntries, dailyAttachments, pendingDays] = await Promise.all([
+      const [pending, tests, mistakes, logs, reports, materials, assignments, weekly, weeklyAttempts, dailyEntries, dailyAttachments, pendingDays, personalPractice] = await Promise.all([
         read('pending_test_records',pendingId,'pending_student_id'),
         read('test_records',student),
         read('mistake_records',student),
@@ -60,7 +60,8 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         read('weekly_exam_attempts',student),
         read('daily_study_entries',student),
         read('daily_study_attachments',student),
-        read('pending_daily_history',pendingId,'pending_student_id')
+        read('pending_daily_history',pendingId,'pending_student_id'),
+        read('toeic_personal_practice_sessions',student)
       ]);
       if (current !== pendingId) return;
       const totals = pending.map(x=> x.total>0 ? x.correct/x.total*100 : null).filter(x=>x!==null);
@@ -82,6 +83,7 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         '<div class="teacher-columns"><section>'+heading('Legacy test archive',pending.length)+
         block(pending,x=>'<article class="record"><strong>'+h(x.title)+'</strong> · '+x.correct+'/'+x.total+' ('+(100*x.correct/x.total).toFixed(1)+'%)<p class="muted">'+h(x.source)+' · '+d(x.taken_at)+'</p>'+(uniqueBySource.has(x.id)?'<small>Synced to linked learner</small>':'<small>Pending learner sync</small>')+'</article>')+
         heading('Live test results',realTests.length+weeklyAttempts.length)+block(realTests,x=>'<article class="record"><strong>'+h(x.title)+'</strong> · '+x.correct+'/'+x.total+'</article>')+block(weeklyAttempts,x=>'<article class="record"><strong>Weekly TOEIC Review</strong> · '+x.correct+'/'+x.total+' ('+(100*x.correct/x.total).toFixed(1)+'%) · '+d(x.submitted_at)+'</article>')+
+        heading('Student-created practice',personalPractice.length)+block(personalPractice,x=>'<article class="record"><strong>'+(x.focus==='parts'?'TOEIC Part '+h(x.part):h(x.focus))+'</strong> · '+(x.submitted_at?h(x.correct)+'/'+h(x.total)+' correct':'In progress')+'<p class="muted">'+d(x.created_at)+' · Focus: '+h(x.topic||'General practice')+'</p><p>'+h(x.selection_note)+'</p></article>')+
         heading('Error patterns',mistakes.length)+block(mistakes,x=>'<article class="record"><b>'+h(x.category)+'</b><p>'+h(x.question)+'</p><small>'+h(x.explanation)+'</small></article>')+
         heading('Study logs',logs.length)+block(logs,x=>'<article class="record"><strong>'+h(x.activity)+'</strong> · '+x.minutes+' min <small>'+d(x.logged_at)+'</small></article>')+
         heading('Historical study tracker',pendingDays.length)+
