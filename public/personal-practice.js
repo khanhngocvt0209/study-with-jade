@@ -1,7 +1,7 @@
 const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const partNames={1:'Photographs',2:'Question–Response',3:'Conversations',4:'Short Talks',5:'Incomplete Sentences',6:'Text Completion',7:'Reading Comprehension'};
 export function setupPersonalPractice(db,{getSession,getProfile}){
- const root=document.createElement('section');root.id='personalPractice';root.className='personal-practice';root.hidden=true;document.querySelector('#toeic').append(root);
+ const root=document.createElement('section');root.id='personalPractice';root.className='personal-practice';root.hidden=true;document.querySelector('.toeic-content').append(root);
  const tile=document.createElement('a');tile.href='#/toeic/my-practice';tile.className='feature';tile.id='personalPracticeTile';tile.style.background='#d3e5a3';
  tile.innerHTML='<span class="feature-top">PERSONALISED PRACTICE <span>↗</span></span><span class="symbol">✎</span><b>Create My Practice</b>';
  document.querySelector('#features').prepend(tile);
