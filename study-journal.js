@@ -4,10 +4,10 @@ const displayDate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-GB',{weekday
 const bucket='jade-student-notes';
 const extTypes={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'docx'};
 export function setupDailyJournal(supabase,{getSession,getProfile}){
- const root=document.createElement('section');root.className='journal-shell';root.id='dailyJournal';root.hidden=true;document.querySelector('#toeic').append(root);
+ const root=document.createElement('section');root.className='journal-shell';root.id='dailyJournal';root.hidden=true;document.querySelector('.toeic-content').append(root);
  const btn=document.createElement('button');btn.className='feature';btn.id='dailyJournalFeature';btn.style.background='#abd79e';btn.hidden=true;btn.innerHTML='<span class="feature-top">DAILY LEARNING <span>↗</span></span><span class="symbol">✎</span><b>Daily Study Journal</b>';document.querySelector('#features').prepend(btn);
  let entries=[],attachments=[],selected=localDate(new Date()),selectedMonth=localDate(new Date()).slice(0,7),busy=false,studentId=null;
- const show=()=>{root.hidden=false;root.scrollIntoView({behavior:'smooth',block:'start'})};
+ const show=()=>{root.hidden=false};
  const rowsFor=(id)=>attachments.filter(a=>a.entry_id===id);
  const monthDays=()=>{const [year,month]=selectedMonth.split('-').map(Number);return Array.from({length:new Date(year,month,0).getDate()},(_,i)=>selectedMonth+'-'+String(i+1).padStart(2,'0'))};
  const entryFor=(d)=>entries.find(e=>e.study_date===d);
@@ -23,7 +23,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   return '<div class="journal-editor"><div class="journal-form-title"><h3>'+esc(displayDate(selected))+'</h3><p class="muted">One record per day · Edit and save anytime</p></div><div class="journal-teacher-comment" '+(!e.teacher_feedback?'hidden':'')+'><strong>Teacher feedback:</strong> '+esc(e.teacher_feedback||'')+'</div><form id="dailyJournalForm">'+
   '<label class="journal-field-wide">Study date<input type="date" name="study_date" value="'+selected+'" required></label>'+optionsStatus(e.status)+
   '<div id="journalOffFields" '+(!isOff?'hidden':'')+'>'+textarea('off_reason','Reason for your off day *',e.off_reason,'Why were you unable to study today?')+'</div>'+
-  '<div id="journalStudyFields" '+(isOff?'hidden':'')+'><div class="journal-form-grid">'+
+  '<div id="journalStudyFields" '+(isOff?'hidden':'')+'><details class="journal-step" open><summary>01 · Learning goals, completed work and results</summary><div class="journal-form-grid">'+
   textarea('objective','Learning goals / Mục tiêu',e.objective,'e.g. Tactics Part 4, Unit 11 and 18')+
   input('plan_minutes','Planned minutes',e.plan_minutes,{type:'number',min:0,max:1440})+
   input('actual_minutes','Actual minutes',e.actual_minutes,{type:'number',min:0,max:1440})+
@@ -34,7 +34,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   textarea('extension_sources','Extra resources / Nguồn mở rộng',e.extension_sources,'Video, podcast, website URLs')+
   textarea('extension_check','Resources completed / Check',e.extension_check,'What did you watch or listen to?')+
   textarea('note','Additional note / Note',e.note,'Thoughts about supplementary materials')+
-  '</div><div class="journal-upload"><strong>Handwritten notes / Ảnh ghi chép</strong><p class="muted">At least one handwritten note is required for each studied day. You may add worksheets and lesson materials separately. Up to 5 files in total (JPG/PNG/WEBP/PDF/DOCX, 10 MB each). Files are private to you and your teacher.</p><input type="file" id="journalFiles" name="files" accept=".pdf,.docx,image/jpeg,image/png,image/webp" multiple><p><strong>Additional materials / Bài tập & học liệu</strong></p><input type="file" id="journalMaterials" accept=".pdf,.docx,image/jpeg,image/png,image/webp" multiple><div id="journalExistingFiles">'+attachmentList(a)+'</div></div></div>'+
+  '</div></details><details class="journal-step" open><summary>02 · Upload handwritten notes and worksheets</summary><div class="journal-upload"><strong>Handwritten notes / Ảnh ghi chép</strong><p class="muted">At least one handwritten note is required for each studied day. You may add worksheets and lesson materials separately. Up to 5 files in total (JPG/PNG/WEBP/PDF/DOCX, 10 MB each). Files are private to you and your teacher.</p><input type="file" id="journalFiles" name="files" accept=".pdf,.docx,image/jpeg,image/png,image/webp" multiple><p><strong>Additional materials / Bài tập & học liệu</strong></p><input type="file" id="journalMaterials" accept=".pdf,.docx,image/jpeg,image/png,image/webp" multiple><div id="journalExistingFiles">'+attachmentList(a)+'</div></div></details></div>'+
   '<div class="journal-form-actions"><button class="cta" id="journalSave" type="submit">Save daily journal</button><span id="journalStatus" role="status"></span></div></form></div>';
  }
  function attachmentList(items){return items.length?'<div class="journal-attachments">'+items.map(a=>'<div class="journal-attachment"><span>📎 '+(a.attachment_kind==='study_material'?'Study material: ':'Handwritten note: ')+esc(a.display_name)+' ('+(a.file_size/1048576).toFixed(1)+' MB)</span><div><button type="button" class="outline" data-preview-attachment="'+esc(a.storage_path)+'">View</button><button type="button" class="outline" data-delete-attachment="'+esc(a.id)+'">Remove</button></div></div>').join('')+'</div>':'<p class="muted">No handwritten notes or study materials uploaded yet.</p>'}
@@ -44,7 +44,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
  function render(){
   if(!studentId){root.hidden=true;return}
   root.innerHTML='<div class="detail-head"><div><p class="eyebrow">MY LEARNING RECORD</p><h2>Daily Study Journal ✿</h2><p class="muted">Log each study day, or mark Off and explain why.</p><p class="muted">Write down the vocabulary and mistakes you learned. These notes inform your next personal practice set; uploaded scans are not read automatically.</p><a class="outline" href="#/toeic/my-practice">Create My Practice ↗</a></div><button class="outline" id="journalClose">Close ×</button></div>'+overview()+form()+history();
-  root.querySelector('#journalClose').onclick=()=>{root.hidden=true};
+  root.querySelector('#journalClose').onclick=()=>{location.hash='#/toeic'};
   root.querySelector('#journalMonth').onchange=ev=>{selectedMonth=ev.target.value;selected=selectedMonth+'-01';render()};
   root.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=b.dataset.day;render()});
   root.querySelectorAll('[name=status]').forEach(r=>r.onchange=()=>toggleStatus());
