@@ -5,7 +5,7 @@ const bucket='jade-student-notes';
 const extTypes={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf'};
 export function setupDailyJournal(supabase,{getSession,getProfile}){
  const root=document.createElement('section');root.className='journal-shell';root.id='dailyJournal';root.hidden=true;document.querySelector('#toeic').append(root);
- const btn=document.createElement('button');btn.className='feature';btn.id='dailyJournalFeature';btn.style.background='#abd79e';btn.hidden=true;btn.innerHTML='<span class="feature-top">DAILY LEARNING <span>↗</span></span><span class="symbol">✎</span><b>Daily Study Journal</b>';document.querySelector('#features').append(btn);
+ const btn=document.createElement('button');btn.className='feature';btn.id='dailyJournalFeature';btn.style.background='#abd79e';btn.hidden=true;btn.innerHTML='<span class="feature-top">DAILY LEARNING <span>↗</span></span><span class="symbol">✎</span><b>Daily Study Journal</b>';document.querySelector('#features').prepend(btn);
  let entries=[],attachments=[],selected=localDate(new Date()),selectedMonth=localDate(new Date()).slice(0,7),busy=false,studentId=null;
  const show=()=>{root.hidden=false;root.scrollIntoView({behavior:'smooth',block:'start'})};
  const rowsFor=(id)=>attachments.filter(a=>a.entry_id===id);
@@ -67,7 +67,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   if(a.error||b.error)throw (a.error||b.error);
   entries=a.data||[];attachments=b.data||[];
  }
- async function open(){if(!studentId){root.hidden=false;root.innerHTML='<p class="notice">The Daily Study Journal opens after your teacher approves and links your student account.</p>';return}root.hidden=false;root.innerHTML='<p class="notice">Loading journal...</p>';show();try{await load();render()}catch(e){root.innerHTML='<p class="notice">Cannot load journal: '+esc(e.message)+'</p>'}}
+ async function open(){if(!studentId){root.hidden=false;root.innerHTML=getProfile()?.role==='teacher'?'<p class="notice">To review uploaded notes, go to Teacher Center → choose a student → View student as admin → Daily Study Journal. A read-only preview of the learner submission form is available in Teacher Center.</p><a class="outline" href="#/toeic/teacher">Open Teacher Center</a>':'<p class="notice">The Daily Study Journal opens after your teacher approves and links your student account.</p>';return}root.hidden=false;root.innerHTML='<p class="notice">Loading journal...</p>';show();try{await load();render()}catch(e){root.innerHTML='<p class="notice">Cannot load journal: '+esc(e.message)+'</p>'}}
  async function save(event){
   event.preventDefault();
   if(busy)return;
