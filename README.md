@@ -179,3 +179,23 @@ Student daily submissions remain separately available at **Upload notes → Dail
 The notification is an **in-site badge and inbox**, not an email, SMS, browser push notification or background delivery when the site is closed. No external notification provider is connected yet. Task assignments cannot be accessed by learners who were not assigned or whose accounts are Pending/Suspended. All teacher test files and student answer files use short-lived private signed URLs.
 
 **Validation:** Static GitHub checks cover the assignment module, and SQL transaction-only tests confirmed teacher task creation and that a student can see exactly their assigned task and related file metadata; simulated data was rolled back. A real student account is still needed to verify browser-based file upload/download and notification display in Cloudflare.
+
+## Common TOEIC Learning Library (December 10, 2026)
+
+The public-to-approved-learners curriculum is now separate from My's private 42-question weekly checkpoint. The checkpoint remains **teacher draft**, not assigned or published. Only the teacher can publish My's review.
+
+**Real URL-addressable pages** (hash-router; each page replaces, rather than appends beneath, the TOEIC dashboard):
+- `#/toeic/library` — four content collections
+- `#/toeic/library/books` and `#/toeic/library/books/barrons|tactics|collins`
+- `#/toeic/library/vocabulary` — five thematic decks with 40 Vietnamese/English flashcards
+- `#/toeic/library/parts` and `#/toeic/library/parts/1` through `7`
+- `#/toeic/library/grammar`
+- `#/toeic/library/lesson/<slug>` — full-page micro-quiz with results saved per learner.
+- `#/toeic/weekly` — individually assigned weekly test (separate/private)
+- `#/toeic/assignments` — teacher-uploaded assignments and submissions.
+
+Seeded **22 published micro-lessons with 71 new multiple-choice questions**: 7 by book (Barron's, Tactics, Collins), 7 by Part, 5 by vocabulary topic, and 3 grammar modules. These are **original derived practice prompts**, not copied textbook question banks. Imported curriculum metadata references books and topical material; the full books remain neither public nor redistributed. No third-party copyrighted audio or illustrations were uploaded.
+
+**Technical security:** Data tables `toeic_library_modules`, `toeic_library_questions`, `toeic_library_attempts`, `toeic_topic_words` all have RLS. Original answer keys are not directly selectable by learners; `toeic_get_practice_questions` supplies only prompt/options/IDs. The `toeic_submit_practice` server-side RPC grades against protected answers, records an individual attempt for the signed-in approved learner, and returns feedback only after submission. Learners cannot insert arbitrary grades themselves. Teachers may inspect progress without counting their preview as a learner attempt.
+
+**Current development status:** GitHub source and Supabase live database updated; static GitHub Action succeeds. Browser testing on the public Cloudflare Workers URL was unavailable from this environment, and whether Cloudflare automatically deployed the latest Git commit must be checked on its Deployments page. Do not represent the production deploy as verified.
