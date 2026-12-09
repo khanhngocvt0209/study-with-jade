@@ -96,3 +96,15 @@ The new **Weekly TOEIC Test** module is backed by Supabase, not public hard-code
 **Student use:** Sign in as linked learner → TOEIC → Weekly TOEIC Test → complete and submit. Browser Speech Synthesis at 0.8× is used for the eight new listening transcripts, with two listens per clip tracked per browser session, no seek control, and no deduction on playback failure. A voice test button reads an unrelated sample sentence. Review appears after submission, including correct answers, explanations and listening scripts. One scored attempt per linked student is saved server-side. Wrong answers are recorded for revision.
 
 **Important limitations:** Speech Synthesis quality depends on available voices; browser-based limits can be reset by manipulating local storage and are not proctored. The client needs the narration text to synthesize audio, so technically adept users can inspect transcripts in browser developer tools even though the regular UI hides them before submission. For securely hidden listening transcripts and hard-enforced play limits, replace with server-generated audio and an authenticated playback endpoint later.
+
+## Daily Study Journal / Monthly learning tracker
+
+Students now have a **Daily Study Journal** tile in TOEIC. The form follows the teacher's shared Google Sheets tracker: date, goals, planned time, completed work, actual time, learning content, results, study reflections, expansion resources, check and notes. It has two statuses: Studied and Off. An Off day requires a reason; Studied requires lesson content, results and at least one photo/PDF of handwritten notes (front-end validation). The month selector shows Studied / Off / Missing / Upcoming, with totals for days and hours. Previously saved records can be edited by the student. Teacher feedback is visible on the student's day record.
+
+Handwritten notes upload as **private** objects to the `jade-student-notes` Supabase Storage bucket (JPG, PNG, WebP, PDF; maximum 10 MiB per file; up to five per day in UI). The object prefix includes the authenticated student's UUID and study date. Bucket is non-public with RLS; teacher and owner can open a short-lived signed URL. Uploaded files are *not* copied into the public GitHub repo or Cloudflare deployment.
+
+Teacher access: **Teacher Center → Student roster → View student as admin → Daily Study Journal**. Teacher sees complete learning/off records, attachments and can leave feedback, including monthly submitted/off/missing counts.
+
+The journal is linked to authenticated **student accounts**. Mai Trà My's provisional profile is still unlinked, so her journal remains empty until registration and verified account linking. There is no fabricated history or sample submission.
+
+**Limitations:** Browser UI validation requests at least one handwritten note, but a modified client or interrupted upload could leave a studied entry without a file, and the five-file limit is currently client-enforced. Real upload/download and responsive browser testing still require testing with an actual student account. Last CI run checks JavaScript syntax, not full browser/storage integration.
