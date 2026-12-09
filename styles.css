@@ -237,3 +237,18 @@ body[data-page="toeic-subpage"] #assignmentCenter{margin-top:12px}
 .library-result-row{background:white;border:1px solid #d9e9dc;border-radius:12px;padding:16px;margin:15px 0}
 .library-result-row p{margin:6px 0}
 @media(max-width:670px){.library-main-categories,.library-module-grid,.library-choices{grid-template-columns:1fr}.library-category-tile{min-height:230px}.library-question{padding:15px}}
+
+
+.vocabulary-study{background:#f7faf4;padding:22px;border-radius:18px;border:1px solid #dde8d9;margin:20px 0 28px}
+.vocabulary-study h3{font-size:2.3rem;margin-bottom:9px}
+.vocabulary-study>p{color:#53786e;margin-bottom:19px}
+.vocabulary-flashcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vocabulary-flashcard{background:white;border:1px solid #d4e2d8;border-radius:13px;padding:16px}
+.vocabulary-flashcard summary{display:flex;gap:12px;align-items:baseline;cursor:pointer;list-style:none}
+.vocabulary-flashcard summary::-webkit-details-marker{display:none}
+.vocabulary-flashcard summary b{font-size:1.28rem}
+.vocabulary-flashcard summary small{color:#52776a}
+.vocabulary-flashcard summary span{margin-left:auto;font-size:.83rem;color:#577f70;white-space:nowrap}
+.vocabulary-flashcard>div{margin-top:14px;padding-top:12px;border-top:1px solid #e3e8de}
+.vocabulary-flashcard>div p{margin-top:7px;color:#526961}
+@media(max-width:680px){.vocabulary-flashcards{grid-template-columns:1fr}}
