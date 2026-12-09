@@ -67,7 +67,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   if(a.error||b.error)throw (a.error||b.error);
   entries=a.data||[];attachments=b.data||[];
  }
- async function open(){if(!studentId)return;root.hidden=false;root.innerHTML='<p class="notice">Loading journal...</p>';show();try{await load();render()}catch(e){root.innerHTML='<p class="notice">Cannot load journal: '+esc(e.message)+'</p>'}}
+ async function open(){if(!studentId){root.hidden=false;root.innerHTML='<p class="notice">The Daily Study Journal opens after your teacher approves and links your student account.</p>';return}root.hidden=false;root.innerHTML='<p class="notice">Loading journal...</p>';show();try{await load();render()}catch(e){root.innerHTML='<p class="notice">Cannot load journal: '+esc(e.message)+'</p>'}}
  async function save(event){
   event.preventDefault();
   if(busy)return;
@@ -131,6 +131,6 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   if(db.error){alert('File removed but record deletion failed: '+db.error.message);return}
   await load();render();
  }
- btn.onclick=open;
- return {async sync(){studentId=getProfile()?.role==='student'?(getSession()?.user?.id||null):null;btn.hidden=!studentId;if(!studentId){root.hidden=true;entries=[];attachments=[]}},open};
+ btn.onclick=()=>{location.hash='#/toeic/journal'};
+ return {async sync(){studentId=getProfile()?.role==='student'&&getProfile()?.approval_status==='approved'?(getSession()?.user?.id||null):null;btn.hidden=!studentId;if(!studentId){root.hidden=true;entries=[];attachments=[]}},open};
 }
