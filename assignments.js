@@ -14,7 +14,7 @@ export function setupAssignmentCenter(db,{getSession,getProfile}){
  const uid=()=>getSession()?.user?.id;
  const message=(text,kind='')=>{const element=root.querySelector('#assignmentStatus');if(element){element.textContent=text;element.dataset.kind=kind}};
  const notice=()=>state.assignments.filter(x=>!x.seen_at&&!state.submissions.some(s=>s.assignment_id===x.id)).length;
- const setBadge=()=>{const n=teacher()?state.assignments.filter(a=>!state.submissions.some(s=>s.assignment_id===a.id)).length:notice();state.unread=n;
+ const setBadge=()=>{const n=teacher()?state.submissions.filter(s=>!s.reviewed_at).length:notice();state.unread=n;
   const span=bell.querySelector('.assignment-count');span.textContent=n;span.hidden=!n;
   const tile=document.querySelector('#assignmentFeatureCount');if(tile)tile.textContent=n?'· '+n+' new':'';
   bell.setAttribute('aria-label',n?n+' assignments awaiting attention':'My assignments');
@@ -34,7 +34,7 @@ export function setupAssignmentCenter(db,{getSession,getProfile}){
   ]);
   state={tasks,assignments,files,submissions,students:students.filter(s=>s.role==='student'&&s.approval_status==='approved'),unread:0};setBadge();
  }
- async function sync(){try{await load();if(routeOpen)render()}catch(e){console.warn('Assignments sync failed:',e.message);if(routeOpen)root.innerHTML=header()+'<p class="notice">Unable to load assignments: '+esc(e.message)+'</p>'}}
+ async function sync(){try{await load();if(routeOpen&&!teacher()&&!currentTask&&!loading)render()}catch(e){console.warn('Assignments sync failed:',e.message);if(routeOpen)root.innerHTML=header()+'<p class="notice">Unable to load assignments: '+esc(e.message)+'</p>'}}
  const header=()=>'<div class="detail-head"><div><p class="eyebrow">STUDY WITH JADE / TOEIC</p><h2>'+(teacher()?'Assignment Studio':'My Assignments')+'</h2><p class="muted">'+(teacher()?'Upload new questions and assign them to approved students.':'Your teacher’s assignments and feedback appear here.')+'</p></div><a href="#/toeic" class="outline">Close ×</a></div>';
  function fileLinks(files){
    return files.length?'<div class="assignment-file-list">'+files.map(f=>'<button class="outline" data-file="'+esc(f.storage_path)+'" type="button">'+(f.file_role==='question'?'File: ':'Answer: ')+esc(f.filename)+'</button>').join('')+'</div>':'<p class="muted">No file attached.</p>';
@@ -99,9 +99,12 @@ export function setupAssignmentCenter(db,{getSession,getProfile}){
   if(q.error){await db.storage.from(bucket).remove([path]);throw q.error}
  }
  async function openFile(path){
+  const tab=window.open('about:blank','_blank');
+  if(tab){tab.opener=null;tab.document.title='Opening file…';tab.document.body.textContent='Opening private attachment…'}
   const url=await db.storage.from(bucket).createSignedUrl(path,90);
-  if(url.error){message('Could not open file: '+url.error.message,'error');return}
-  window.open(url.data.signedUrl,'_blank','noopener,noreferrer');
+  if(url.error){if(tab)tab.close();message('Could not open file: '+url.error.message,'error');return}
+  if(tab){tab.location.replace(url.data.signedUrl)}
+  else {const a=document.createElement('a');a.href=url.data.signedUrl;a.target='_blank';a.rel='noopener noreferrer';a.click()}
  }
  async function createTask(event){
   event.preventDefault();if(loading||!teacher())return;
