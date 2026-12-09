@@ -157,3 +157,25 @@ Teacher Center contains a read-only preview of the journal upload form, so the t
 ### Quality status
 
 RLS was checked by temporarily simulating a pending learner: pending learners saw zero specialized notes, weekly tests and daily entries. Teacher can inspect all 14 private archive entries and the historical tracker. JavaScript static CI passes. Cloudflare Workers site/browser tests, actual student enrollment, real upload and invitation emails still require end-to-end verification.
+
+## Teacher-assigned tests, student file submissions, in-app notifications (December 2026)
+
+A new **Assignments** page is available via the header and at `#/toeic/assignments`. The TOEIC dashboard also shows a **My Assignments** tile. Teacher Center has a direct **Upload test & assign to students** link.
+
+**Teacher workflow**
+1. Sign in to a verified teacher account; open Assignments or Teacher Center → Upload test & assign.
+2. Enter title, instructions (can include the complete question text), optional due date, and attach PDF, Word DOCX or JPG/PNG/WEBP test files (up to 6 files, 20 MiB each).
+3. Select one or more approved and verified student accounts. Click **Publish & notify students**.
+4. Each selected account receives an independent assignment record with an unread timestamp. Teacher can review who opened/submitted work and view the student's files and written answers. Teacher can grade 0–100% and leave feedback.
+5. This is the **file/response assignment system**: students respond in a text field and/or attach completed work. The pre-existing My-only 42-question interactive TOEIC quiz remains separate.
+
+**Student workflow**
+1. After sign-in and teacher approval, the header shows a compact **Assignments** icon with the number of newly assigned/unopened tasks. The count updates upon sign-in, when the window becomes active, and approximately every 60 seconds while the website is open.
+2. Open the assigned question file(s), type answers or upload photos/PDF/DOCX of completed work, and submit.
+3. After submission, view the saved answers, attached work, teacher grade and feedback.
+
+Student daily submissions remain separately available at **Upload notes → Daily Study Journal** (`#/toeic/journal`), including date, study goal, self-assessment, compulsory handwritten notes for studied days, optional worksheet uploads and Off-day reasons. JPG, PNG, WEBP, PDF and DOCX uploads are supported. The **jade-student-notes** and **jade-assessments** buckets are private.
+
+The notification is an **in-site badge and inbox**, not an email, SMS, browser push notification or background delivery when the site is closed. No external notification provider is connected yet. Task assignments cannot be accessed by learners who were not assigned or whose accounts are Pending/Suspended. All teacher test files and student answer files use short-lived private signed URLs.
+
+**Validation:** Static GitHub checks cover the assignment module, and SQL transaction-only tests confirmed teacher task creation and that a student can see exactly their assigned task and related file metadata; simulated data was rolled back. A real student account is still needed to verify browser-based file upload/download and notification display in Cloudflare.
