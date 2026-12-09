@@ -36,7 +36,7 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
       if (r.error) throw r.error;
       const p = r.data;
       const student = p.linked_student_id;
-      const [pending, tests, mistakes, logs, reports, materials, assignments, weekly, weeklyAttempts] = await Promise.all([
+      const [pending, tests, mistakes, logs, reports, materials, assignments, weekly, weeklyAttempts, dailyEntries, dailyAttachments] = await Promise.all([
         read('pending_test_records',pendingId,'pending_student_id'),
         read('test_records',student),
         read('mistake_records',student),
@@ -45,7 +45,9 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         read('private_learning_assets',pendingId,'pending_student_id'),
         student ? supabase.from('lesson_assignments').select('lesson_id,lessons(title,lesson_number)').eq('student_id',student).then(x=>{if(x.error)throw x.error;return x.data??[]}) : Promise.resolve([]),
         read('weekly_exams',pendingId,'pending_student_id'),
-        read('weekly_exam_attempts',student)
+        read('weekly_exam_attempts',student),
+        read('daily_study_entries',student),
+        read('daily_study_attachments',student)
       ]);
       if (current !== pendingId) return;
       const totals = pending.map(x=> x.total>0 ? x.correct/x.total*100 : null).filter(x=>x!==null);
@@ -62,7 +64,21 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         block(pending,x=>'<article class="record"><strong>'+h(x.title)+'</strong> · '+x.correct+'/'+x.total+' ('+(100*x.correct/x.total).toFixed(1)+'%)<p class="muted">'+h(x.source)+' · '+d(x.taken_at)+'</p>'+(uniqueBySource.has(x.id)?'<small>Synced to linked learner</small>':'<small>Pending learner sync</small>')+'</article>')+
         heading('Live test results',realTests.length+weeklyAttempts.length)+block(realTests,x=>'<article class="record"><strong>'+h(x.title)+'</strong> · '+x.correct+'/'+x.total+'</article>')+block(weeklyAttempts,x=>'<article class="record"><strong>Weekly TOEIC Review</strong> · '+x.correct+'/'+x.total+' ('+(100*x.correct/x.total).toFixed(1)+'%) · '+d(x.submitted_at)+'</article>')+
         heading('Error patterns',mistakes.length)+block(mistakes,x=>'<article class="record"><b>'+h(x.category)+'</b><p>'+h(x.question)+'</p><small>'+h(x.explanation)+'</small></article>')+
-        heading('Study logs',logs.length)+block(logs,x=>'<article class="record"><strong>'+h(x.activity)+'</strong> · '+x.minutes+' min <small>'+d(x.logged_at)+'</small></article>')+'</section>'+
+        heading('Study logs',logs.length)+block(logs,x=>'<article class="record"><strong>'+h(x.activity)+'</strong> · '+x.minutes+' min <small>'+d(x.logged_at)+'</small></article>')+
+        heading('Daily Study Journal',dailyEntries.length)+
+        '<p class="muted">Daily submissions and Off reasons. Missing dates are not counted as Off.</p>'+
+        block([...dailyEntries].sort((a,b)=>b.study_date.localeCompare(a.study_date)),x=>{
+          const docs=dailyAttachments.filter(a=>a.entry_id===x.id);
+          return '<article class="record"><div class="statrow"><strong>'+h(x.study_date)+'</strong><span>'+(x.status==='off'?'OFF':'STUDIED')+'</span><span>'+(x.status==='studied'?h(x.actual_minutes??'—')+' min':'Reason submitted')+'</span></div>'+
+          (x.status==='off'?'<p><strong>Off reason: </strong>'+h(x.off_reason)+'</p>':
+            '<p><strong>Goals:</strong> '+h(x.objective)+'</p><p><strong>Plan / actual:</strong> '+h(x.plan_minutes??'—')+' / '+h(x.actual_minutes??'—')+' min</p>'+
+            '<p><strong>Completed:</strong> '+h(x.completed_work)+'</p><p><strong>Learning content:</strong> '+h(x.lesson_content)+'</p><p><strong>Results:</strong> '+h(x.learning_result)+'</p>'+
+            '<p><strong>Reflections:</strong> '+h(x.self_reflection)+'</p><p><strong>Extra sources:</strong> '+h(x.extension_sources)+'</p>'+
+            '<p><strong>Check:</strong> '+h(x.extension_check)+'</p><p><strong>Note:</strong> '+h(x.note)+'</p>'+
+            '<p><strong>Handwritten notes:</strong> '+docs.length+'</p>'+
+            docs.map(a=>'<button type="button" class="outline" data-admin-note="'+h(a.storage_path)+'">View '+h(a.display_name)+'</button>').join(''))+
+          '<details><summary>Teacher feedback'+(x.teacher_feedback?' · reviewed':'')+'</summary><form class="daily-feedback" data-daily-id="'+h(x.id)+'"><textarea name="feedback" rows="3" placeholder="Feedback on learning progress">'+h(x.teacher_feedback)+'</textarea><button type="submit" class="outline">Save feedback</button></form></details></article>'
+        })+'</section>'+
         '<section>'+heading('Assigned lessons',assignments.length)+block(assignments,x=>'<article class="record">'+h(x.lessons?.title||'Lesson')+'</article>')+
         heading('Teacher reports',reports.length)+block(reports,x=>'<article class="record"><strong>'+h(x.title)+'</strong><p>'+h(x.body)+'</p></article>')+
         heading('My personalised weekly tests',weekly.length)+block(weekly,x=>'<article class="record"><strong>'+h(x.title)+'</strong><p>'+h(x.status==='published'?'Published exclusively to learner':'Teacher draft')+'</p><button class="outline" type="button" data-weekly-preview="'+h(x.id)+'">Preview 42-question test</button> '+(student&&x.status==='draft'?'<button type="button" class="cta" data-weekly-publish="'+h(x.id)+'">Publish only for this learner</button>':'')+'</article>')+
@@ -71,6 +87,19 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         '<details><summary>Add private learning material for this learner only</summary><form id="privateMaterialForm" class="form-inline"><label>Title<input name="title" required maxlength="180"></label><label>Material type<select name="type"><option value="review">Review</option><option value="lesson">Lesson</option><option value="exercise">Exercise</option><option value="test">Test</option><option value="vocabulary">Vocabulary</option><option value="transcript">Transcript</option><option value="report">Report</option></select></label><label class="full">Source reference<input name="source" required placeholder="Exact test/lesson name and date"></label><label class="full">Content from verified source<textarea name="text" rows="6" required placeholder="Paste source text, questions or transcript here"></textarea></label><label class="full"><input type="checkbox" name="verified"> I checked this text against the original source</label><label class="full"><input type="checkbox" name="publish" '+(!student?'disabled':'')+'> Publish exclusively to linked learner</label><button class="cta">Save private material</button></form><p id="materialStatus" role="status"></p></details>'+
         '</section></div>';
       host.querySelector('#inspectorClose').onclick=()=>{host.hidden=true;current=null};
+      host.querySelectorAll('[data-admin-note]').forEach(b=>b.onclick=async()=>{
+        const resp=await supabase.storage.from('jade-student-notes').createSignedUrl(b.dataset.adminNote,60);
+        if(resp.error){alert('Unable to open private note: '+resp.error.message);return}
+        window.open(resp.data.signedUrl,'_blank','noopener,noreferrer');
+      });
+      host.querySelectorAll('.daily-feedback').forEach(form=>form.onsubmit=async ev=>{
+        ev.preventDefault();
+        if(!isTeacher())return;
+        const button=form.querySelector('button');button.disabled=true;
+        const resp=await supabase.rpc('set_daily_teacher_feedback',{p_entry_id:form.dataset.dailyId,p_feedback:form.elements.feedback.value});
+        if(resp.error){alert('Unable to save teacher feedback: '+resp.error.message);button.disabled=false;return}
+        await open(pendingId);
+      });
       host.querySelectorAll('[data-weekly-preview]').forEach(btn=>btn.onclick=()=>document.dispatchEvent(new CustomEvent('jade:openWeekly',{detail:{examId:btn.dataset.weeklyPreview}})));
       host.querySelectorAll('[data-weekly-publish]').forEach(btn=>btn.onclick=async()=>{
         if(!student || !isTeacher())return;
