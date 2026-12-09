@@ -1,3 +1,4 @@
+import {setupWeeklyExam} from './weekly-exam.js';
 import {setupTeacherStudio} from './teacher.js';
 import {createClient} from 'https://esm.sh/@supabase/supabase-js@2.95.3';
 const supabase=createClient('https://eapgdtxwbmuahhxcxdvf.supabase.co','sb_publishable_KG-q9WRPnfA4C4Ze_q5MaQ_-U8ykekS');
@@ -8,6 +9,8 @@ const showStatus=(text)=>{$('#authStatus').textContent=text};
 $('#features').innerHTML=features.map(([name,symbol,color,key],i)=>'<button class="feature" style="background:'+color+'" data-view="'+key+'"><span class="feature-top">COLLECTION '+String(i+1).padStart(2,'0')+' <span>↗</span></span><span class="symbol">'+symbol+'</span><b>'+name+'</b></button>').join('');
 const pf=document.createElement('button');pf.id='privateFeature';pf.dataset.view='private';pf.className='feature';pf.hidden=true;pf.style.background='#f8d5df';pf.innerHTML='<span class="feature-top">JUST FOR YOU <span>↗</span></span><span class="symbol">✧</span><b>My TOEIC Archive</b>';$('#features').append(pf);
 const teacherStudio=setupTeacherStudio(supabase,{getSession:()=>session,getProfile:()=>profile});
+const weeklyExam=setupWeeklyExam(supabase,{getSession:()=>session,getProfile:()=>profile});
+document.addEventListener('jade:openWeekly',e=>weeklyExam.open(e.detail.examId));
 function authOpen(){mode='login';$('#authTitle').textContent='Your learning space awaits';$('#authSubmit').textContent='Sign in';$('#switchAuth').textContent='Need an account? Sign up';showStatus('');$('#authDialog').showModal()}
 $('#accountBtn').onclick=()=>session?supabase.auth.signOut():authOpen();
 $('#profileBtn').onclick=()=>render('profile');
@@ -18,8 +21,8 @@ function empty(text){return '<div class="empty-card">'+escapeHtml(text)+'</div>'
 function date(s){return s?new Date(s+'T12:00:00').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}):'Date not recorded'}
 const isTeacher=()=>profile?.role==='teacher';
 async function query(table,columns='*',opts={}){let q=supabase.from(table).select(columns);if(opts.order)q=q.order(opts.order,{ascending:false});if(opts.limit)q=q.limit(opts.limit);const {data,error}=await q;if(error)throw error;return data||[]}
-async function refresh(){if(!session){profile=null;data={};$('#accountBtn').textContent='Sign in';$('#profileBtn').hidden=true;$('#memberInfo').innerHTML='<span>✧</span> Sign in to see your personal lessons, test history and learning journal.';$('#dashboard').innerHTML=empty('Sign in to load your private progress.');$('#detail').hidden=true;const privateFeature=$('#privateFeature');if(privateFeature)privateFeature.hidden=true;teacherStudio.sync();return}
-try{const p=await supabase.from('profiles').select('*').eq('id',session.user.id).single();if(p.error)throw p.error;profile=p.data;$('#accountBtn').textContent='Sign out';$('#profileBtn').hidden=false;teacherStudio.sync();$('#memberInfo').textContent='✿ Welcome, '+profile.display_name+' · '+(isTeacher()?'Teacher Studio':'Personal TOEIC Studio');await Promise.all([['lessons','lessons'],['knowledge_items','knowledge'],['test_records','tests'],['mistake_records','mistakes'],['study_logs','logs'],['learning_reports','reports']].map(async([t,k])=>{data[k]=await query(t,'*',{limit:500})}));data.assignments=await query('lesson_assignments','*',{limit:500});
+async function refresh(){if(!session){profile=null;data={};$('#accountBtn').textContent='Sign in';$('#profileBtn').hidden=true;$('#memberInfo').innerHTML='<span>✧</span> Sign in to see your personal lessons, test history and learning journal.';$('#dashboard').innerHTML=empty('Sign in to load your private progress.');$('#detail').hidden=true;const privateFeature=$('#privateFeature');if(privateFeature)privateFeature.hidden=true;teacherStudio.sync();weeklyExam.sync();return}
+try{const p=await supabase.from('profiles').select('*').eq('id',session.user.id).single();if(p.error)throw p.error;profile=p.data;$('#accountBtn').textContent='Sign out';$('#profileBtn').hidden=false;teacherStudio.sync();weeklyExam.sync();$('#memberInfo').textContent='✿ Welcome, '+profile.display_name+' · '+(isTeacher()?'Teacher Studio':'Personal TOEIC Studio');await Promise.all([['lessons','lessons'],['knowledge_items','knowledge'],['test_records','tests'],['mistake_records','mistakes'],['study_logs','logs'],['learning_reports','reports']].map(async([t,k])=>{data[k]=await query(t,'*',{limit:500})}));data.assignments=await query('lesson_assignments','*',{limit:500});
 data.privateAssets=await query('private_learning_assets','*',{limit:500});
 const privateFeature=$('#privateFeature');if(privateFeature)privateFeature.hidden=isTeacher()||!data.privateAssets.length;
 if(isTeacher()){
