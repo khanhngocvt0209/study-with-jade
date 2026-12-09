@@ -54,6 +54,12 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
       const avg = totals.length ? (totals.reduce((a,b)=>a+b,0)/totals.length).toFixed(1)+'%' : '—';
       const uniqueBySource = new Set(tests.map(x=>x.source_pending_test_id).filter(Boolean));
       const realTests = tests.filter(x=>!x.source_pending_test_id);
+      const now=new Date();
+      const currentMonth=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+      const monthlyDays=dailyEntries.filter(x=>x.study_date?.startsWith(currentMonth)&&Number(x.study_date.slice(-2))<=now.getDate());
+      const monthStudied=monthlyDays.filter(x=>x.status==='studied').length;
+      const monthOff=monthlyDays.filter(x=>x.status==='off').length;
+      const monthMissing=Math.max(0,now.getDate()-monthlyDays.length);
       host.innerHTML =
         '<div class="detail-head"><div><p class="eyebrow">ADMIN READ-ONLY STUDENT VIEW</p><h2>'+h(p.display_name)+'</h2></div><button id="inspectorClose" class="outline">Close ×</button></div>'+
         '<p class="notice">You are viewing student records as an administrator, not signing in as the learner. No learner password or session is accessible. This area is never shown to other students.</p>'+
@@ -66,6 +72,7 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         heading('Error patterns',mistakes.length)+block(mistakes,x=>'<article class="record"><b>'+h(x.category)+'</b><p>'+h(x.question)+'</p><small>'+h(x.explanation)+'</small></article>')+
         heading('Study logs',logs.length)+block(logs,x=>'<article class="record"><strong>'+h(x.activity)+'</strong> · '+x.minutes+' min <small>'+d(x.logged_at)+'</small></article>')+
         heading('Daily Study Journal',dailyEntries.length)+
+        '<p><strong>This month:</strong> '+monthStudied+' studied · '+monthOff+' off · '+(student?monthMissing+' missing':'Not available until account linking')+'</p>'+
         '<p class="muted">Daily submissions and Off reasons. Missing dates are not counted as Off.</p>'+
         block([...dailyEntries].sort((a,b)=>b.study_date.localeCompare(a.study_date)),x=>{
           const docs=dailyAttachments.filter(a=>a.entry_id===x.id);
