@@ -112,3 +112,15 @@ The journal is linked to authenticated **student accounts**. Mai Trà My's provi
 ### Journal attachments (two categories)
 
 The daily form provides separate upload inputs for **handwritten notes** (required for a Studied submission) and **worksheets/lesson materials** (optional). Files are differentiated in the `daily_study_attachments.attachment_kind` column. The same private Storage bucket and teacher-only access controls apply. Students must upload their own notes; no prefilled, copied or example files are stored as real submissions.
+
+## Teacher-issued student accounts (December 2026)
+
+Teacher Center → Create student profile (name + optional placement score) → **Issue account & send invitation** using the learner's verified email address. This sends a Supabase Auth invitation through a teacher-restricted Edge Function (`jade-invite-student`), links the invited student's Auth ID to their pending student profile, transfers eligible historical test records and keeps personal TOEIC assignments as drafts until the teacher publishes them. Teacher does **not** handle, view, or choose the learner's password.
+
+The student opens the invitation email and signs in on Study with Jade, then chooses **My Profile → Set or change password** (minimum 8 characters). The learner sets their own TOEIC target independently. The former Sign up screen is removed from the frontend.
+
+**Admin setup action required:** In Supabase Authentication → General Configuration, turn off **Allow new users to sign up** to block direct API signups, not merely hide the button. Under Authentication → URL Configuration, add the Cloudflare Workers production URL to the Site URL and Redirect URLs. Invites use the Supabase default mail service until custom SMTP is configured, which may have email rate limits.
+
+Never put a service-role key in frontend JavaScript, GitHub source or browser. The invitation Edge Function reads it only from Supabase's server-side environment. Its endpoint requires an authenticated teacher role.
+
+**Not yet verified:** end-to-end invitation delivery, invitation landing flow and new student password establishment (no student email has been provided; sending test invitations would create real accounts). Changes in GitHub are syntax-checked; Cloudflare and Supabase email configuration require confirmation.
