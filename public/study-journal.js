@@ -7,7 +7,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
  const root=document.createElement('section');root.className='journal-shell';root.id='dailyJournal';root.hidden=true;document.querySelector('.toeic-content').append(root);
  const btn=document.createElement('button');btn.className='feature';btn.id='dailyJournalFeature';btn.style.background='#abd79e';btn.hidden=true;btn.innerHTML='<span class="feature-top">DAILY LEARNING <span>↗</span></span><span class="symbol">✎</span><b>Daily Study Journal</b>';document.querySelector('#features').prepend(btn);
  let entries=[],attachments=[],selected=localDate(new Date()),selectedMonth=localDate(new Date()).slice(0,7),busy=false,studentId=null;
- const show=()=>{root.hidden=false;root.scrollIntoView({behavior:'smooth',block:'start'})};
+ const show=()=>{root.hidden=false};
  const rowsFor=(id)=>attachments.filter(a=>a.entry_id===id);
  const monthDays=()=>{const [year,month]=selectedMonth.split('-').map(Number);return Array.from({length:new Date(year,month,0).getDate()},(_,i)=>selectedMonth+'-'+String(i+1).padStart(2,'0'))};
  const entryFor=(d)=>entries.find(e=>e.study_date===d);
@@ -44,7 +44,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
  function render(){
   if(!studentId){root.hidden=true;return}
   root.innerHTML='<div class="detail-head"><div><p class="eyebrow">MY LEARNING RECORD</p><h2>Daily Study Journal ✿</h2><p class="muted">Log each study day, or mark Off and explain why.</p><p class="muted">Write down the vocabulary and mistakes you learned. These notes inform your next personal practice set; uploaded scans are not read automatically.</p><a class="outline" href="#/toeic/my-practice">Create My Practice ↗</a></div><button class="outline" id="journalClose">Close ×</button></div>'+overview()+form()+history();
-  root.querySelector('#journalClose').onclick=()=>{root.hidden=true};
+  root.querySelector('#journalClose').onclick=()=>{location.hash='#/toeic'};
   root.querySelector('#journalMonth').onchange=ev=>{selectedMonth=ev.target.value;selected=selectedMonth+'-01';render()};
   root.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=b.dataset.day;render()});
   root.querySelectorAll('[name=status]').forEach(r=>r.onchange=()=>toggleStatus());
