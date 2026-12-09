@@ -1,5 +1,5 @@
 export function setupWeeklyExam(supabase,{getSession,getProfile}){
-const root=document.createElement('section');root.id='weeklyExamStudio';root.className='weekly-exam-shell';root.hidden=true;document.querySelector('#toeic').append(root);
+const root=document.createElement('section');root.id='weeklyExamStudio';root.className='weekly-exam-shell';root.hidden=true;document.querySelector('.toeic-content').append(root);
 const launcher=document.createElement('button');launcher.id='weeklyExamLauncher';launcher.className='feature';launcher.style.background='#fcf8c5';launcher.hidden=true;launcher.innerHTML='<span class="feature-top">PERSONALISED REVIEW <span>↗</span></span><span class="symbol">✺</span><b>Weekly TOEIC Test</b>';document.querySelector('#features').append(launcher);
 const clean=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const alphabet=['A','B','C','D'];const labels={3:'Conversations',4:'Short Talks',5:'Incomplete Sentences',6:'Text Completion'};
