@@ -22,6 +22,7 @@ jobs:
           test -f public/study-journal.js
           test -f public/assignments.js
           test -f public/toeic-library.js
+          test -f public/personal-practice.js
           cp public/app.js /tmp/jade-app.mjs
           cp public/teacher.js /tmp/jade-teacher.mjs
           cp public/student-admin.js /tmp/jade-admin.mjs
@@ -29,6 +30,7 @@ jobs:
           cp public/study-journal.js /tmp/jade-journal.mjs
           cp public/assignments.js /tmp/jade-assignments.mjs
           cp public/toeic-library.js /tmp/jade-toeic-library.mjs
+          cp public/personal-practice.js /tmp/jade-personal-practice.mjs
           node --check /tmp/jade-app.mjs
           node --check /tmp/jade-teacher.mjs
           node --check /tmp/jade-admin.mjs
@@ -36,3 +38,4 @@ jobs:
           node --check /tmp/jade-journal.mjs
           node --check /tmp/jade-assignments.mjs
           node --check /tmp/jade-toeic-library.mjs
+          node --check /tmp/jade-personal-practice.mjs
