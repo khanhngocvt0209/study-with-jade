@@ -1,0 +1,332 @@
+{
+  "book": "Tactics for TOEIC Listening and Reading Test",
+  "publisher": "Oxford University Press",
+  "author": "Grant Trew",
+  "source": "user-supplied Book, Tapescripts and Answer Key, Practice Test 2, Class Audio CD1 and CD2",
+  "privacy": "teacher_draft",
+  "copyright": "Metadata and original derived activity prompts only. Do not publish scanned textbook pages or redistribute audio without permission.",
+  "book_units": 28,
+  "practice_test_2": {
+    "questions": 200,
+    "parts": 7,
+    "answers_and_transcripts": true,
+    "audio": "NOT_SUPPLIED_for_Practice_Test_2"
+  },
+  "audio": {
+    "format": "WMA",
+    "cd1_files": 38,
+    "cd2_files": 37,
+    "unit_10_minittest_audio": "not_present_CD1_track_35",
+    "note": "Check audio playback compatibility and upload rights before use"
+  },
+  "units": [
+    {
+      "unit": 1,
+      "book_page": 9,
+      "part": 1,
+      "section": "Listening",
+      "test_type": "Photographs",
+      "focus": "Using the photo to predict what you will hear",
+      "student_status": "reported_studied_verify_specific_exercise",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD1"
+    },
+    {
+      "unit": 2,
+      "book_page": 13,
+      "part": 2,
+      "section": "Listening",
+      "test_type": "Question-Response",
+      "focus": "Thinking about the meaning of factual questions",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD1"
+    },
+    {
+      "unit": 3,
+      "book_page": 16,
+      "part": 3,
+      "section": "Listening",
+      "test_type": "Conversations",
+      "focus": "Skimming to predict the context before listening",
+      "student_status": "reported_studied_verify_specific_exercise",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD1"
+    },
+    {
+      "unit": 4,
+      "book_page": 20,
+      "part": 4,
+      "section": "Listening",
+      "test_type": "Talks",
+      "focus": "Skimming to predict the context before listening",
+      "student_status": "reported_studied_verify_specific_exercise",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD1"
+    },
+    {
+      "unit": 5,
+      "book_page": 24,
+      "part": 5,
+      "section": "Reading",
+      "test_type": "Incomplete Sentences",
+      "focus": "Identifying the part of speech; Using your time wisely",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 6,
+      "book_page": 28,
+      "part": 6,
+      "section": "Reading",
+      "test_type": "Text Completion",
+      "focus": "Using context to choose the correct verb form and meaning",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 7,
+      "book_page": 36,
+      "part": 7,
+      "section": "Reading",
+      "test_type": "Reading Comprehension",
+      "focus": "Scanning questions to decide which ones to answer first",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 8,
+      "book_page": 45,
+      "part": 1,
+      "section": "Listening",
+      "test_type": "Photographs",
+      "focus": "Listening for the correct verb",
+      "student_status": "reported_studied_verify_specific_exercise",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD1"
+    },
+    {
+      "unit": 9,
+      "book_page": 49,
+      "part": 2,
+      "section": "Listening",
+      "test_type": "Question-Response",
+      "focus": "Answering direct questions; Recognizing similar-sounding words",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD1"
+    },
+    {
+      "unit": 10,
+      "book_page": 52,
+      "part": 3,
+      "section": "Listening",
+      "test_type": "Conversations",
+      "focus": "Being aware of same-word distractors",
+      "student_status": "reported_studied_verify_specific_exercise",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD1"
+    },
+    {
+      "unit": 11,
+      "book_page": 57,
+      "part": 4,
+      "section": "Listening",
+      "test_type": "Talks",
+      "focus": "Recognizing different kinds of what questions",
+      "student_status": "reported_studied_verify_specific_exercise",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD1"
+    },
+    {
+      "unit": 12,
+      "book_page": 61,
+      "part": 5,
+      "section": "Reading",
+      "test_type": "Incomplete Sentences",
+      "focus": "Choosing gerunds and infinitives; Phrasal verbs",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 13,
+      "book_page": 66,
+      "part": 6,
+      "section": "Reading",
+      "test_type": "Text Completion",
+      "focus": "Choosing adjectives and adverbs",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 14,
+      "book_page": 74,
+      "part": 7,
+      "section": "Reading",
+      "test_type": "Reading Comprehension",
+      "focus": "Using context to answer vocabulary questions; Using what you have learnt",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 15,
+      "book_page": 84,
+      "part": 1,
+      "section": "Listening",
+      "test_type": "Photographs",
+      "focus": "Listening carefully to every detail",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD2"
+    },
+    {
+      "unit": 16,
+      "book_page": 88,
+      "part": 2,
+      "section": "Listening",
+      "test_type": "Question-Response",
+      "focus": "Time and location structures",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD2"
+    },
+    {
+      "unit": 17,
+      "book_page": 91,
+      "part": 3,
+      "section": "Listening",
+      "test_type": "Conversations",
+      "focus": "Using vocabulary clues to infer meaning",
+      "student_status": "reported_studied_verify_specific_exercise",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD2"
+    },
+    {
+      "unit": 18,
+      "book_page": 95,
+      "part": 4,
+      "section": "Listening",
+      "test_type": "Talks",
+      "focus": "Numerical answers and quantities",
+      "student_status": "reported_studied_verify_specific_exercise",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD2"
+    },
+    {
+      "unit": 19,
+      "book_page": 99,
+      "part": 5,
+      "section": "Reading",
+      "test_type": "Incomplete Sentences",
+      "focus": "Developing your knowledge of suffixes and prefixes",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 20,
+      "book_page": 104,
+      "part": 6,
+      "section": "Reading",
+      "test_type": "Text Completion",
+      "focus": "Choosing verb forms: future and perfect",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 21,
+      "book_page": 112,
+      "part": 7,
+      "section": "Reading",
+      "test_type": "Reading Comprehension",
+      "focus": "NOT questions, names, numbers, dates, times",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 22,
+      "book_page": 121,
+      "part": 1,
+      "section": "Listening",
+      "test_type": "Photographs",
+      "focus": "Listening for correct prepositions; Avoiding similar sounding words",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD2"
+    },
+    {
+      "unit": 23,
+      "book_page": 127,
+      "part": 2,
+      "section": "Listening",
+      "test_type": "Question-Response",
+      "focus": "Offers, requests and opinions",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD2"
+    },
+    {
+      "unit": 24,
+      "book_page": 130,
+      "part": 3,
+      "section": "Listening",
+      "test_type": "Conversations",
+      "focus": "Replying to negative questions and questions with no; first exchange",
+      "student_status": "reported_studied_verify_specific_exercise",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD2"
+    },
+    {
+      "unit": 25,
+      "book_page": 134,
+      "part": 4,
+      "section": "Listening",
+      "test_type": "Talks",
+      "focus": "How and which questions; Same word distractors",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": "CD2"
+    },
+    {
+      "unit": 26,
+      "book_page": 138,
+      "part": 5,
+      "section": "Reading",
+      "test_type": "Incomplete Sentences",
+      "focus": "Improving your knowledge of pronouns",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 27,
+      "book_page": 142,
+      "part": 6,
+      "section": "Reading",
+      "test_type": "Text Completion",
+      "focus": "Prepositions and conjunctions",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    },
+    {
+      "unit": 28,
+      "book_page": 150,
+      "part": 7,
+      "section": "Reading",
+      "test_type": "Reading Comprehension",
+      "focus": "Charts, tables, forms and double passages",
+      "student_status": "not_confirmed",
+      "learning_material_status": "source_available_teacher_draft",
+      "audio_set": null
+    }
+  ]
+}
