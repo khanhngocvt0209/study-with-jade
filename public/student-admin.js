@@ -1,6 +1,18 @@
 
 const h = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const d = v => v ? new Date(v).toLocaleDateString('en-GB') : 'Not dated';
+const contentHtml=(v)=>{
+ const c=v||{};
+ let out=c.text?'<p>'+h(c.text)+'</p>':'';
+ if(c.unit)out+='<p><strong>Unit:</strong> '+h(c.unit)+'</p>';
+ if(c.focus)out+='<p><strong>Focus:</strong> '+h(c.focus)+'</p>';
+ if(c.score)out+='<p><strong>Historical score:</strong> '+h(c.score)+'</p>';
+ if(Array.isArray(c.items))out+='<div class="archive-items">'+c.items.map(x=>'<div><strong>'+h(x.term)+'</strong> — '+h(x.meaning||'')+(x.example?'<p><em>'+h(x.example)+'</em></p>':'')+'</div>').join('')+'</div>';
+ if(Array.isArray(c.notes))out+='<ul>'+c.notes.map(t=>'<li>'+h(t)+'</li>').join('')+'</ul>';
+ if(Array.isArray(c.missed_items))out+='<div class="archive-items">'+c.missed_items.map(x=>'<p>Q'+h(x.question)+': '+h(x.issue||'')+(x.correct?' → '+h(x.correct):'')+'</p>').join('')+'</div>';
+ return out||'<p class="muted">No transcribed content yet.</p>';
+};
+
 export function createAdminInspector(supabase, {getSession, isTeacher, refreshTeacher}) {
   let host = null;
   let current = null;
@@ -90,7 +102,7 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         heading('Teacher reports',reports.length)+block(reports,x=>'<article class="record"><strong>'+h(x.title)+'</strong><p>'+h(x.body)+'</p></article>')+
         heading('My personalised weekly tests',weekly.length)+block(weekly,x=>'<article class="record"><strong>'+h(x.title)+'</strong><p>'+h(x.status==='published'?'Published exclusively to learner':'Teacher draft')+'</p><button class="outline" type="button" data-weekly-preview="'+h(x.id)+'">Preview 42-question test</button> '+(student&&x.status==='draft'?'<button type="button" class="cta" data-weekly-publish="'+h(x.id)+'">Publish only for this learner</button>':'')+'</article>')+
         heading('Private TOEIC material',materials.length)+
-        block(materials,x=>'<article class="record"><strong>'+h(x.title)+'</strong><p>'+h(x.content_type)+' · '+h(x.source_status)+' · '+(x.published?'Published to one learner':'Teacher draft')+'</p><small>'+h(x.source_name)+'</small></article>')+
+        block(materials,x=>'<article class="record"><details><summary><strong>'+h(x.title)+'</strong> · '+h(x.content_type)+'</summary><p class="muted">'+h(x.source_name)+'</p>'+contentHtml(x.content)+'</details><p>'+h(x.source_status)+' · '+(x.published?'Published to learner':'Teacher draft')+'</p>'+(student&&x.source_status==='verified'&&!x.published?'<button class="outline" data-publish-archive="'+h(x.id)+'">Publish to this learner</button>':'')+'</article>')+
         '<details><summary>Add private learning material for this learner only</summary><form id="privateMaterialForm" class="form-inline"><label>Title<input name="title" required maxlength="180"></label><label>Material type<select name="type"><option value="review">Review</option><option value="lesson">Lesson</option><option value="exercise">Exercise</option><option value="test">Test</option><option value="vocabulary">Vocabulary</option><option value="transcript">Transcript</option><option value="report">Report</option></select></label><label class="full">Source reference<input name="source" required placeholder="Exact test/lesson name and date"></label><label class="full">Content from verified source<textarea name="text" rows="6" required placeholder="Paste source text, questions or transcript here"></textarea></label><label class="full"><input type="checkbox" name="verified"> I checked this text against the original source</label><label class="full"><input type="checkbox" name="publish" '+(!student?'disabled':'')+'> Publish exclusively to linked learner</label><button class="cta">Save private material</button></form><p id="materialStatus" role="status"></p></details>'+
         '</section></div>';
       host.querySelector('#inspectorClose').onclick=()=>{host.hidden=true;current=null};
@@ -105,6 +117,15 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
         const button=form.querySelector('button');button.disabled=true;
         const resp=await supabase.rpc('set_daily_teacher_feedback',{p_entry_id:form.dataset.dailyId,p_feedback:form.elements.feedback.value});
         if(resp.error){alert('Unable to save teacher feedback: '+resp.error.message);button.disabled=false;return}
+        await open(pendingId);
+      });
+      host.querySelectorAll('[data-publish-archive]').forEach(button=>button.onclick=async()=>{
+        if(!student||!isTeacher())return;
+        if(!confirm('Publish these verified notes only to '+p.display_name+'?'))return;
+        button.disabled=true;
+        const res=await supabase.from('private_learning_assets').update({student_id:student,published:true})
+          .eq('id',button.dataset.publishArchive).eq('pending_student_id',pendingId).eq('source_status','verified').select('id');
+        if(res.error||!res.data?.length){alert(res.error?.message||'Unable to publish');button.disabled=false;return}
         await open(pendingId);
       });
       host.querySelectorAll('[data-weekly-preview]').forEach(btn=>btn.onclick=()=>document.dispatchEvent(new CustomEvent('jade:openWeekly',{detail:{examId:btn.dataset.weeklyPreview}})));
