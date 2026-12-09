@@ -83,7 +83,7 @@ export function createAdminInspector(supabase, {getSession, isTeacher, refreshTe
             '<p><strong>Reflections:</strong> '+h(x.self_reflection)+'</p><p><strong>Extra sources:</strong> '+h(x.extension_sources)+'</p>'+
             '<p><strong>Check:</strong> '+h(x.extension_check)+'</p><p><strong>Note:</strong> '+h(x.note)+'</p>'+
             '<p><strong>Handwritten notes:</strong> '+docs.length+'</p>'+
-            docs.map(a=>'<button type="button" class="outline" data-admin-note="'+h(a.storage_path)+'">View '+h(a.display_name)+'</button>').join(''))+
+            docs.map(a=>'<button type="button" class="outline" data-admin-note="'+h(a.storage_path)+'">View '+(a.attachment_kind==='study_material'?'material':'handwritten note')+': '+h(a.display_name)+'</button>').join(''))+
           '<details><summary>Teacher feedback'+(x.teacher_feedback?' · reviewed':'')+'</summary><form class="daily-feedback" data-daily-id="'+h(x.id)+'"><textarea name="feedback" rows="3" placeholder="Feedback on learning progress">'+h(x.teacher_feedback)+'</textarea><button type="submit" class="outline">Save feedback</button></form></details></article>'
         })+'</section>'+
         '<section>'+heading('Assigned lessons',assignments.length)+block(assignments,x=>'<article class="record">'+h(x.lessons?.title||'Lesson')+'</article>')+
