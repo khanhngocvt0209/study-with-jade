@@ -3,7 +3,7 @@ const h=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const labels={books:'Books & Courses',vocabulary:'Vocabulary by Topic',parts:'Practice by TOEIC Part',grammar:'Grammar Review'};
 const icons={books:'▤',vocabulary:'✿',parts:'✧',grammar:'❀'};
 export function setupToeicLibrary(db,{getSession,getProfile}){
- const root=document.createElement('section');root.id='toeicLearningLibrary';root.className='library-page';root.hidden=true;document.querySelector('#toeic').append(root);
+ const root=document.createElement('section');root.id='toeicLearningLibrary';root.className='library-page';root.hidden=true;document.querySelector('.toeic-content').append(root);
  let modules=[],attempts=[],loaded=false,activeModule=null,currentQuestions=[],words=[],answers={},result=null,busy=false;
 
  const feature=document.createElement('div');feature.className='library-entry-tiles';feature.innerHTML=[
