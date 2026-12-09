@@ -23,6 +23,8 @@ jobs:
           test -f public/assignments.js
           test -f public/toeic-library.js
           test -f public/personal-practice.js
+          test -f public/ui-refresh.css
+          test -f scripts/check-ui.mjs
           cp public/app.js /tmp/jade-app.mjs
           cp public/teacher.js /tmp/jade-teacher.mjs
           cp public/student-admin.js /tmp/jade-admin.mjs
@@ -39,3 +41,4 @@ jobs:
           node --check /tmp/jade-assignments.mjs
           node --check /tmp/jade-toeic-library.mjs
           node --check /tmp/jade-personal-practice.mjs
+          node scripts/check-ui.mjs
