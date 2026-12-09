@@ -76,9 +76,10 @@ async function applyRoute(){
   $('#subpageTrail').textContent=' / '+(subpageLabels[slug]||'My learning');
   if(!onToeic)return;
   if(!slug){$('#detail').hidden=true;$('#teacherStudio')?.setAttribute('hidden','');$('#dailyJournal')?.setAttribute('hidden','');$('#weeklyExamStudio')?.setAttribute('hidden','');return}
+  for(const id of ['detail','teacherStudio','dailyJournal','weeklyExamStudio']){const node=document.getElementById(id);if(node)node.hidden=true}
   if(slug==='teacher'){if(isTeacher())await teacherStudio.open();else $('#memberInfo').textContent='Only your teacher can open Teacher Center.';return}
   if(slug==='journal'){await dailyJournal.open();return}
-  if(slug==='weekly'){if(path[2])await weeklyExam.open(path[2]);else weeklyExam.showList();return}
+  if(slug==='weekly'){await weeklyExam.sync();if(path[2])await weeklyExam.open(path[2]);else weeklyExam.showList();return}
   render(slug);
 }
 window.addEventListener('hashchange',()=>{void applyRoute()});
