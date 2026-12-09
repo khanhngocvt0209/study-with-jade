@@ -2,7 +2,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const localDate=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
 const displayDate=s=>new Date(s+'T12:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short'});
 const bucket='jade-student-notes';
-const extTypes={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf'};
+const extTypes={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','application/pdf':'pdf','application/vnd.openxmlformats-officedocument.wordprocessingml.document':'docx'};
 export function setupDailyJournal(supabase,{getSession,getProfile}){
  const root=document.createElement('section');root.className='journal-shell';root.id='dailyJournal';root.hidden=true;document.querySelector('#toeic').append(root);
  const btn=document.createElement('button');btn.className='feature';btn.id='dailyJournalFeature';btn.style.background='#abd79e';btn.hidden=true;btn.innerHTML='<span class="feature-top">DAILY LEARNING <span>↗</span></span><span class="symbol">✎</span><b>Daily Study Journal</b>';document.querySelector('#features').prepend(btn);
@@ -34,7 +34,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   textarea('extension_sources','Extra resources / Nguồn mở rộng',e.extension_sources,'Video, podcast, website URLs')+
   textarea('extension_check','Resources completed / Check',e.extension_check,'What did you watch or listen to?')+
   textarea('note','Additional note / Note',e.note,'Thoughts about supplementary materials')+
-  '</div><div class="journal-upload"><strong>Handwritten notes / Ảnh ghi chép</strong><p class="muted">At least one handwritten note is required for each studied day. You may add worksheets and lesson materials separately. Up to 5 files in total (JPG/PNG/WEBP/PDF, 10 MB each). Files are private to you and your teacher.</p><input type="file" id="journalFiles" name="files" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><p><strong>Additional materials / Bài tập & học liệu</strong></p><input type="file" id="journalMaterials" accept="image/jpeg,image/png,image/webp,application/pdf" multiple><div id="journalExistingFiles">'+attachmentList(a)+'</div></div></div>'+
+  '</div><div class="journal-upload"><strong>Handwritten notes / Ảnh ghi chép</strong><p class="muted">At least one handwritten note is required for each studied day. You may add worksheets and lesson materials separately. Up to 5 files in total (JPG/PNG/WEBP/PDF/DOCX, 10 MB each). Files are private to you and your teacher.</p><input type="file" id="journalFiles" name="files" accept=".pdf,.docx,image/jpeg,image/png,image/webp" multiple><p><strong>Additional materials / Bài tập & học liệu</strong></p><input type="file" id="journalMaterials" accept=".pdf,.docx,image/jpeg,image/png,image/webp" multiple><div id="journalExistingFiles">'+attachmentList(a)+'</div></div></div>'+
   '<div class="journal-form-actions"><button class="cta" id="journalSave" type="submit">Save daily journal</button><span id="journalStatus" role="status"></span></div></form></div>';
  }
  function attachmentList(items){return items.length?'<div class="journal-attachments">'+items.map(a=>'<div class="journal-attachment"><span>📎 '+(a.attachment_kind==='study_material'?'Study material: ':'Handwritten note: ')+esc(a.display_name)+' ('+(a.file_size/1048576).toFixed(1)+' MB)</span><div><button type="button" class="outline" data-preview-attachment="'+esc(a.storage_path)+'">View</button><button type="button" class="outline" data-delete-attachment="'+esc(a.id)+'">Remove</button></div></div>').join('')+'</div>':'<p class="muted">No handwritten notes or study materials uploaded yet.</p>'}
@@ -80,7 +80,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
   if(status==='studied'&&(!text('lesson_content')||!text('learning_result'))){root.querySelector('#journalStatus').textContent='Please fill out lesson content and results.';return}
   if(status==='studied'&&!files.some(x=>x.kind==='handwritten_note')&&!existing.some(x=>x.attachment_kind==='handwritten_note')){root.querySelector('#journalStatus').textContent='Please attach a handwritten note (photo or PDF).';return}
   if(files.length>5||files.length+existing.length>5){root.querySelector('#journalStatus').textContent='Maximum 5 files per day.';return}
-  if(files.some(({file})=>!extTypes[file.type]||file.size>10485760||file.size===0)){root.querySelector('#journalStatus').textContent='Only JPG/PNG/WEBP/PDF up to 10 MB each are accepted.';return}
+  if(files.some(({file})=>!extTypes[file.type]||file.size>10485760||file.size===0)){root.querySelector('#journalStatus').textContent='Only JPG/PNG/WEBP/PDF/DOCX/DOCX up to 10 MB each are accepted.';return}
   if(status==='off'&&files.length){root.querySelector('#journalStatus').textContent='Off days do not accept handwritten notes.';return}
   const numeric=k=>text(k)===''?null:Number(text(k));
   const payload={student_id:studentId,study_date:selected,status,off_reason:status==='off'?text('off_reason'):'',
