@@ -189,3 +189,51 @@ body[data-page="toeic-subpage"] #weeklyExamStudio {margin-top:12px}
 body[data-page="toeic-subpage"] #assignmentCenter{margin-top:12px}
 @media(max-width:850px){.topbar nav{gap:10px;flex-wrap:wrap}.assignment-form-grid{grid-template-columns:1fr}}
 @media(max-width:620px){.assignment-center{padding:14px}.assignment-panel{padding:15px}.assignment-card-top,.assignment-center .detail-head{display:block}.assignment-card-top button{margin-top:12px}.assignment-learner-list{grid-template-columns:1fr}}
+
+
+/* Standalone TOEIC curriculum library pages: URL-based view, not an accordion at page bottom. */
+.library-entry-tiles{display:contents}
+.library-feature{text-decoration:none;color:inherit}
+.library-feature .symbol{align-self:center}
+.library-page{padding:10px 4px 45px;min-height:65vh}
+.library-heading{max-width:800px;padding:12px 0 25px}
+.library-heading .eyebrow{margin-bottom:12px}
+.library-heading h2{font-size:clamp(2.4rem,5vw,4rem)}
+.library-heading>p:not(.eyebrow){margin:12px 0;color:#5c746d}
+.library-main-categories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
+.library-category-tile{display:flex;flex-direction:column;border-radius:22px;border:1px solid #243b341a;background:var(--tile-bg,#f8d5df);padding:24px;min-height:258px;transition:transform .2s}
+.library-category-tile:hover,.library-module:hover{transform:translateY(-3px)}
+.library-category-tile>span{font:bold .72rem Arial,sans-serif;letter-spacing:.11em;display:flex;justify-content:space-between}
+.library-category-tile strong{align-self:end;font:75px/1 Georgia,serif;margin:10px}
+.library-category-tile h3{font-size:clamp(2rem,3.2vw,3rem)}
+.library-category-tile p{margin:8px 0}
+.library-intro{border:1px solid #dce6df;border-radius:16px;padding:23px;margin-top:20px;background:#f8fbf6}
+.library-intro h3{font-size:2rem;margin-bottom:8px}
+.library-back{display:inline-block;margin:0 0 16px}
+.library-filter-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 25px}
+.library-filter{background:#fff;border:1px solid #c9d8d0;border-radius:99px;padding:8px 16px;font-size:1rem}
+.library-filter:hover,.library-filter.selected{background:#d3e5a3;border-color:#769f89}
+.library-module-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.library-module{border:1px solid #dae4dd;border-radius:17px;padding:24px;background:#fffdf8;display:flex;flex-direction:column;gap:10px;transition:transform .2s;min-height:210px}
+.library-module:nth-child(4n+2){background:#f7fbf2}
+.library-module:nth-child(4n+3){background:#f9f4f7}
+.library-module .library-category{font:bold .68rem Arial,sans-serif;letter-spacing:.13em;color:#557e74;text-transform:uppercase}
+.library-module h3{font-size:clamp(1.8rem,2.5vw,2.4rem)}
+.library-module-footer{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.library-progress{font-size:.92rem;color:#5c746d}
+.library-lesson-meta{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 17px}
+.library-lesson-meta span{border:1px solid #cbdcd1;border-radius:60px;padding:6px 13px;background:#f7f9f3}
+.library-lesson-summary{color:#526f65;margin:12px 0 26px}
+.library-question{border:1px solid #d9e2d8;background:white;border-radius:16px;padding:22px;margin:0 0 19px;min-width:0}
+.library-question legend{float:left;width:100%;font-size:1.14rem;font-weight:600;padding:0;margin-bottom:16px}
+.library-question legend span{font:700 .79rem Arial;background:#c8eef1;padding:6px 11px;border-radius:99px;display:inline-block;margin-right:8px}
+.library-choices{clear:both;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.library-choices label{display:flex;gap:10px;align-items:center;padding:12px 13px;background:#fbfbf4;border:1px solid #dfe6d8;border-radius:10px;cursor:pointer}
+.library-choices label:has(input:checked){background:#e4f1d7;border-color:#80a989}
+.library-choices input{accent-color:#669b80;flex-shrink:0}
+.library-quiz button.cta{margin:10px 0}
+.library-results{margin-top:25px;padding:24px;border:2px solid #b0d3bd;border-radius:17px;background:#f7fcf7}
+.library-results h3{font-size:2.2rem;margin:0 0 10px}
+.library-result-row{background:white;border:1px solid #d9e9dc;border-radius:12px;padding:16px;margin:15px 0}
+.library-result-row p{margin:6px 0}
+@media(max-width:670px){.library-main-categories,.library-module-grid,.library-choices{grid-template-columns:1fr}.library-category-tile{min-height:230px}.library-question{padding:15px}}
