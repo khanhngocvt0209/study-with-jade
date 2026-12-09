@@ -38,16 +38,60 @@ function formatArchiveContent(c){
  if(Array.isArray(c.missed_items))r+='<div class="archive-items">'+c.missed_items.map(x=>'<p><b>Q'+escapeHtml(x.question)+'</b> '+escapeHtml(x.issue||'')+(x.correct?' → '+escapeHtml(x.correct):'')+'</p>').join('')+'</div>';
  return r;
 }
+
+function updateFocus(){
+ const title=$('#focusTitle'),desc=$('#focusDescription'),action=$('#focusCta'),stat=$('#focusStat');
+ if(!title||!desc||!action||!stat)return;
+ if(!session||!profile){
+  title.textContent='A little progress, every day.';
+  desc.textContent='Explore the TOEIC Learning Library and sign in to save your learning journey.';
+  action.href='#/toeic/library';action.innerHTML='Explore TOEIC library <span>↗</span>';
+  stat.innerHTML='<strong>✿</strong><small>Your personal progress starts after sign in.</small>';
+  return;
+ }
+ if(isTeacher()){
+  title.textContent='Your teaching studio, organised.';
+  desc.textContent='Review student submissions, publish assignments and follow each learner’s progress.';
+  action.href='#/toeic/teacher';action.innerHTML='Open Teacher Center <span>↗</span>';
+  stat.innerHTML='<strong>Teacher</strong><small>Student records and assignments are managed in Teacher Center.</small>';
+  return;
+ }
+ if(profile.approval_status!=='approved'){
+  title.textContent='Your learning space is almost ready.';
+  desc.textContent='Your teacher needs to verify and link your account before personal study tools unlock.';
+  action.href='#/toeic/profile';action.innerHTML='View my profile <span>↗</span>';
+  stat.innerHTML='<strong>Pending</strong><small>Awaiting teacher approval.</small>';return;
+ }
+ const assigned=(data.lessons||[]).filter(x=>(data.assignments||[]).some(a=>a.lesson_id===x.id));
+ const completed=new Set((data.logs||[]).filter(x=>x.activity==='Lesson completed'&&x.lesson_id).map(x=>x.lesson_id));
+ const outstanding=assigned.filter(x=>!completed.has(x.id));
+ if(outstanding.length){
+  title.textContent='Continue with your assigned lessons.';
+  desc.textContent=outstanding.length+' lesson'+(outstanding.length===1?'':'s')+' remaining. Pick up your next lesson or review recent mistakes.';
+  action.href='#/toeic/lessons';action.innerHTML='View my lessons <span>↗</span>';
+ }else{
+  title.textContent='Build a little more confidence today.';
+  desc.textContent='Create a short practice set in Vocabulary, Grammar or your chosen TOEIC Part.';
+  action.href='#/toeic/my-practice';action.innerHTML='Create My Practice <span>↗</span>';
+ }
+ const tries=[...(data.personalAttempts||[]).filter(x=>x.submitted_at),...(data.weeklyAttempts||[])];
+ const latest=tries.filter(x=>x.correct!=null&&x.total>0).sort((a,b)=>String(b.submitted_at||'').localeCompare(String(a.submitted_at||'')))[0];
+ if(latest){
+  stat.innerHTML='<strong>'+Math.round(100*latest.correct/latest.total)+'%</strong><small>Latest completed online practice: '+latest.correct+'/'+latest.total+' correct.</small>';
+ }else{
+  stat.innerHTML='<strong>'+completed.size+' / '+assigned.length+'</strong><small>Assigned lessons marked complete.</small>';
+ }
+}
 const isTeacher=()=>profile?.role==='teacher';
 async function query(table,columns='*',opts={}){let q=supabase.from(table).select(columns);if(opts.order)q=q.order(opts.order,{ascending:false});if(opts.limit)q=q.limit(opts.limit);const {data,error}=await q;if(error)throw error;return data||[]}
-async function refresh(){if(!session){profile=null;data={};$('#accountBtn').textContent='Sign in';$('#profileBtn').hidden=true;$('#memberInfo').innerHTML='<span>✧</span> Sign in to see your personal lessons, test history and learning journal.';$('#dashboard').innerHTML=empty('Sign in to load your private progress.');$('#detail').hidden=true;const privateFeature=$('#privateFeature');if(privateFeature)privateFeature.hidden=true;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();assignmentCenter.sync();toeicLibrary.sync();personalPractice.sync();return}
+async function refresh(){if(!session){profile=null;data={};$('#accountBtn').textContent='Sign in';$('#profileBtn').hidden=true;$('#memberInfo').innerHTML='<span>✧</span> Sign in to see your personal lessons, test history and learning journal.';$('#dashboard').innerHTML=empty('Sign in to load your private progress.');$('#detail').hidden=true;updateFocus();const privateFeature=$('#privateFeature');if(privateFeature)privateFeature.hidden=true;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();assignmentCenter.sync();toeicLibrary.sync();personalPractice.sync();return}
 try{const p=await supabase.from('profiles').select('*').eq('id',session.user.id).single();if(p.error)throw p.error;profile=p.data;$('#accountBtn').textContent='Sign out';$('#profileBtn').hidden=false;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();assignmentCenter.sync();toeicLibrary.sync();personalPractice.sync();$('#memberInfo').textContent='✿ Welcome, '+profile.display_name+' · '+(isTeacher()?'Teacher Studio':'Personal TOEIC Studio');
 if(!isTeacher()&&profile.approval_status!=='approved'){
   $('#memberInfo').textContent='Account awaiting teacher approval · '+profile.display_name;
   $('#dashboard').innerHTML=empty('Your account is '+(profile.approval_status==='suspended'?'suspended':'pending approval')+'. The teacher must approve and link your profile before lessons, journals and tests unlock.');
   $('#privateFeature').hidden=true;teacherStudio.sync();weeklyExam.sync();dailyJournal.sync();assignmentCenter.sync();toeicLibrary.sync();personalPractice.sync();
   if(location.hash.includes('/profile'))render('profile');
-  return;
+  updateFocus();return;
 }await Promise.all([['lessons','lessons'],['knowledge_items','knowledge'],['test_records','tests'],['mistake_records','mistakes'],['study_logs','logs'],['learning_reports','reports'],['weekly_exam_attempts','weeklyAttempts'],['toeic_personal_practice_sessions','personalAttempts']].map(async([t,k])=>{data[k]=await query(t,'*',{limit:500})}));data.assignments=await query('lesson_assignments','*',{limit:500});
 data.privateAssets=await query('private_learning_assets','*',{limit:500});
 const privateFeature=$('#privateFeature');if(privateFeature)privateFeature.hidden=isTeacher()||!data.privateAssets.length;
@@ -59,7 +103,8 @@ if(isTeacher()){
 }
 const lessons=data.lessons.filter(x=>isTeacher()||data.assignments.some(a=>a.lesson_id===x.id));const records=[...data.tests,...data.weeklyAttempts];const complete=new Set(data.logs.filter(x=>x.activity==='Lesson completed'&&x.lesson_id).map(x=>x.lesson_id));
 $('#dashboard').innerHTML='<div class="metric"><small>STARTING SCORE</small><strong>'+(profile.baseline_score??'—')+'</strong><p class="muted">Official placement score / 990</p></div><div class="metric"><small>MY GOAL</small><strong>'+(profile.target_score===null?'—':profile.target_score+'+')+'</strong><p class="muted">Target TOEIC score</p></div><div class="metric"><small>MY LESSONS</small><strong>'+complete.size+' / '+lessons.length+'</strong><p class="muted">Completed / assigned</p></div><div class="metric"><small>RECORDED TESTS</small><strong>'+records.length+'</strong><p class="muted">Do not compare different test formats directly.</p></div><div class="metric"><small>KNOWLEDGE ENTRIES</small><strong>'+data.knowledge.length+'</strong><p class="muted">Available reference items</p></div><div class="metric"><small>MISTAKES TO REVIEW</small><strong>'+data.mistakes.filter(x=>!x.resolved).length+'</strong><p class="muted">Open review items</p></div>';
-}catch(err){$('#memberInfo').textContent='Unable to load your learning data: '+err.message;$('#dashboard').innerHTML=empty('Unable to load learning history; check your connection and permissions.')}}
+updateFocus();
+}catch(err){$('#memberInfo').textContent='Unable to load your learning data: '+err.message;$('#dashboard').innerHTML=empty('Unable to load learning history; check your connection and permissions.');updateFocus()}}
 function render(key){const title=key==='profile'?'My Profile':features.find(x=>x[3]===key)?.[0]||key;$('#detailTitle').textContent=title;$('#detail').hidden=false;let html='';
 if(!session){html=empty('Please sign in to access your private learning content.');setDetail(html);return}
 if(key==='profile'){const tests=data.tests||[];const lessons=data.lessons||[];const completed=new Set((data.logs||[]).filter(x=>x.activity==='Lesson completed'&&x.lesson_id).map(x=>x.lesson_id));html='<p class="notice">Your personal account information. Set your own TOEIC goal below. Placement scores and teacher roles are verified by the teacher.</p><div class="dash-grid"><div class="metric"><small>NAME</small><h3>'+escapeHtml(profile.display_name)+'</h3></div><div class="metric"><small>ACCOUNT ROLE</small><h3>'+escapeHtml(profile.role==='teacher'?'Teacher':'Student')+'</h3></div><div class="metric"><small>EMAIL</small><p style="overflow-wrap:anywhere">'+escapeHtml(session.user.email||'')+'</p></div><div class="metric"><small>BASELINE TOEIC</small><strong>'+(profile.baseline_score??'—')+'</strong></div><div class="metric"><small>TARGET TOEIC</small><strong>'+(profile.target_score??'—')+'</strong></div><div class="metric"><small>MY PROGRESS</small><strong>'+completed.size+' / '+lessons.length+'</strong><p>'+tests.length+' recorded tests</p></div></div><p class="muted" style="margin-top:18px">Profile created: '+date(profile.created_at?.slice(0,10))+'</p><form id="passwordSetupForm" class="form-inline" style="margin-top:20px"><label>Set or change password <input type="password" name="new_password" minlength="8" autocomplete="new-password" placeholder="At least 8 characters" required></label><label>Confirm password <input type="password" name="confirm_password" minlength="8" autocomplete="new-password" required></label><button class="cta">Save password</button></form><p id="passwordSetupStatus" role="status"></p><form id="targetForm" class="form-inline" style="margin-top:20px"><label>Set my TOEIC target (10–990, step 5)<input name="target" type="number" min="10" max="990" step="5" value="'+(profile.target_score??'')+'" placeholder="Your goal" required></label><button class="cta">Save my target</button></form><p id="targetStatus" role="status"></p>';}else if(key==='lessons'){const items=data.lessons.filter(x=>isTeacher()||data.assignments.some(a=>a.lesson_id===x.id)).sort((a,b)=>(a.lesson_number||0)-(b.lesson_number||0));html=items.length?items.map(x=>recordCard('Lesson '+(x.lesson_number||'—')+': '+x.title,'<span class="muted">'+escapeHtml(x.skill)+'</span><p>'+escapeHtml(x.summary)+'</p>',date(x.lesson_date))).join(''):empty('No assigned lessons yet. Your teacher will add them.');}
@@ -88,10 +133,22 @@ async function applyRoute(){
   const path=(decodeURIComponent(location.hash.replace(/^#\/?/,'')||'home')).split('/').filter(Boolean);
   const section=path[0]||'home',slug=path[1]||'';
   const onToeic=section==='toeic';
+  document.body.classList.remove('nav-open');
+  const toggle=$('#navToggle');if(toggle){toggle.hidden=!onToeic;toggle.setAttribute('aria-expanded','false')}
+  const focus=onToeic&&((slug==='weekly'&&!!path[2])||(slug==='library'&&path[2]==='lesson')||slug==='my-practice');
+  document.body.dataset.studyMode=focus?'focus':'normal';
+  const active=slug==='library'?path[2]==='lesson'?'books':path[2]||'books':slug||'dashboard';
+  document.querySelectorAll('#toeicSidebar .side-link').forEach(a=>{
+    const yes=a.dataset.nav===active;
+    a.classList.toggle('active',yes);
+    if(yes)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+
   document.body.dataset.page=onToeic?(slug?'toeic-subpage':'toeic'):'home';
   $('#home').hidden=onToeic;$('#toeic').hidden=!onToeic;
   $('#subpageBack').hidden=!slug;
-  $('#subpageTrail').textContent=' / '+(subpageLabels[slug]||'My learning');
+  $('#subpageTrail').textContent=' / '+(slug==='library'?(path[2]==='lesson'?'Practice lesson':path[2]||'Learning Library'):(subpageLabels[slug]||'My learning'));
+  const teacherSide=document.querySelector('#toeicSidebar .teacher-nav');if(teacherSide)teacherSide.hidden=!isTeacher();
   if(!onToeic){toeicLibrary.hide();personalPractice.hide();return}
   if(!slug){$('#detail').hidden=true;$('#teacherStudio')?.setAttribute('hidden','');$('#dailyJournal')?.setAttribute('hidden','');$('#weeklyExamStudio')?.setAttribute('hidden','');assignmentCenter.hide();toeicLibrary.hide();personalPractice.hide();window.scrollTo(0,0);return}
   assignmentCenter.hide();toeicLibrary.hide();personalPractice.hide();window.scrollTo(0,0);for(const id of ['detail','teacherStudio','dailyJournal','weeklyExamStudio','assignmentCenter','toeicLearningLibrary','personalPractice']){const node=document.getElementById(id);if(node)node.hidden=true}
@@ -103,6 +160,12 @@ async function applyRoute(){
   if(slug==='weekly'){await weeklyExam.sync();if(path[2])await weeklyExam.open(path[2]);else weeklyExam.showList();return}
   render(slug);
 }
+$('#navToggle').addEventListener('click',()=>{
+ const open=document.body.classList.toggle('nav-open');
+ $('#navToggle').setAttribute('aria-expanded',String(open));
+ $('#navToggle').setAttribute('aria-label',open?'Close TOEIC menu':'Open TOEIC menu');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('nav-open')){document.body.classList.remove('nav-open');$('#navToggle').setAttribute('aria-expanded','false')}});
 window.addEventListener('hashchange',()=>{void applyRoute()});
 document.addEventListener('jade:openWeekly',e=>{location.hash='#/toeic/weekly/'+e.detail.examId;void weeklyExam.open(e.detail.examId)});
 supabase.auth.onAuthStateChange((_event,s)=>{session=s;setTimeout(async()=>{await refresh();await applyRoute()},0)});
