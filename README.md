@@ -84,3 +84,15 @@ The private material form saves content to `private_learning_assets` with a sing
 **My migration status:** one provisional roster entry with placement 570; eight legacy assessment scores; two unpublished source-check drafts containing only learning index and diagnostics, not complete exams. Full original exercise/test content, audio and answer explanations have **not** yet been recovered from files. Do not claim old exercises are uploaded in full. Pending drafts cannot appear on another student's dashboard.
 
 **Checks required before accepting real student use:** confirm Cloudflare's new deployment, verify Student A vs Student B authorization in browser, inspect teacher account profile and selected learner, and validate source content before publishing. Supabase security advisor still reports leaked-password protection configuration and a teacher-guarded history-sync privileged RPC; review these before production-scale use.
+
+## My-only Weekly TOEIC Review (42 questions)
+
+The new **Weekly TOEIC Test** module is backed by Supabase, not public hard-coded question files. One draft assessment is assigned to the provisional roster entry `Mai Trà My`. It includes Part 3 (6 questions / 2 dialogues), Part 4 (18 / 6 talks), Part 5 (15) and Part 6 (3), based on the teacher-authored weekly review of Tactics Unit 11/18 and recent test errors. It is currently a **teacher-only draft**, not yet available to a learner without a verified linked account.
+
+**Teacher preview:** Teacher Center → Mai Trà My → View student as admin → My personalised weekly tests → Preview 42-question test. The answer key is stored in the private database schema, accessed by teacher-only RPC. The user can inspect question text and play the recordings without submitting a learner attempt.
+
+**Assign to My:** My registers with her own email, the teacher confirms the account and links it under Student roster. The system copies the target ID but **keeps the test in draft**. Teacher then explicitly publishes only this exam for the linked My account. Other users have no access through database RLS.
+
+**Student use:** Sign in as linked learner → TOEIC → Weekly TOEIC Test → complete and submit. Browser Speech Synthesis at 0.8× is used for the eight new listening transcripts, with two listens per clip tracked per browser session, no seek control, and no deduction on playback failure. A voice test button reads an unrelated sample sentence. Review appears after submission, including correct answers, explanations and listening scripts. One scored attempt per linked student is saved server-side. Wrong answers are recorded for revision.
+
+**Important limitations:** Speech Synthesis quality depends on available voices; browser-based limits can be reset by manipulating local storage and are not proctored. The client needs the narration text to synthesize audio, so technically adept users can inspect transcripts in browser developer tools even though the regular UI hides them before submission. For securely hidden listening transcripts and hard-enforced play limits, replace with server-generated audio and an authenticated playback endpoint later.
