@@ -3,7 +3,7 @@ const safe=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'
 const day=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-GB'):'Date not recorded';
 export function setupTeacherStudio(supabase,{getSession,getProfile}){
   const root=document.createElement('section');root.id='teacherStudio';root.className='teacher-studio';root.hidden=true;
-  const toeic=document.querySelector('#toeic');toeic.appendChild(root);
+  const toeic=document.querySelector('#toeic');document.querySelector('.toeic-content').appendChild(root);
   const nav=document.createElement('button');nav.id='teacherBtn';nav.className='outline';nav.textContent='Teacher Center';nav.hidden=true;document.querySelector('#profileBtn').before(nav);
   const feature=document.createElement('button');feature.id='teacherFeature';feature.className='feature';feature.style.background='#d3e5a3';feature.innerHTML='<span class="feature-top">TEACHER ONLY <span>↗</span></span><span class="symbol">✎</span><b>Teacher Center</b>';feature.hidden=true;document.querySelector('#features').append(feature);
   const permit=()=>!!getSession()&&getProfile()?.role==='teacher';
