@@ -43,7 +43,7 @@ export function setupDailyJournal(supabase,{getSession,getProfile}){
  }
  function render(){
   if(!studentId){root.hidden=true;return}
-  root.innerHTML='<div class="detail-head"><div><p class="eyebrow">MY LEARNING RECORD</p><h2>Daily Study Journal ✿</h2><p class="muted">Log each study day, or mark Off and explain why.</p></div><button class="outline" id="journalClose">Close ×</button></div>'+overview()+form()+history();
+  root.innerHTML='<div class="detail-head"><div><p class="eyebrow">MY LEARNING RECORD</p><h2>Daily Study Journal ✿</h2><p class="muted">Log each study day, or mark Off and explain why.</p><p class="muted">Write down the vocabulary and mistakes you learned. These notes inform your next personal practice set; uploaded scans are not read automatically.</p><a class="outline" href="#/toeic/my-practice">Create My Practice ↗</a></div><button class="outline" id="journalClose">Close ×</button></div>'+overview()+form()+history();
   root.querySelector('#journalClose').onclick=()=>{root.hidden=true};
   root.querySelector('#journalMonth').onchange=ev=>{selectedMonth=ev.target.value;selected=selectedMonth+'-01';render()};
   root.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selected=b.dataset.day;render()});
