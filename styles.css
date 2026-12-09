@@ -119,3 +119,34 @@
 .journal-teacher-comment{padding:15px;background:#d3e5a3;border-radius:12px;margin:12px 0}
 
 .teacher-invite-form{display:flex;align-items:end;gap:10px;flex-wrap:wrap;width:100%}.teacher-invite-form label{flex:1;min-width:220px;display:grid;gap:7px;font-weight:600}.teacher-invite-form input{width:100%;padding:11px;border:1px solid #b9c9bd;border-radius:9px;background:white;color:var(--ink)}.teacher-invite-form button{white-space:nowrap}.teacher-invite-form .cta{padding:12px 16px}@media(max-width:580px){.teacher-invite-form{display:grid}.teacher-invite-form label{min-width:0}}
+
+/* Page navigation: each TOEIC tool becomes a distinct navigable route. */
+body[data-page="home"] #toeic{display:none}
+body[data-page="toeic"],body[data-page="toeic-subpage"]{background:var(--cream)}
+body[data-page="toeic"] #home,body[data-page="toeic-subpage"] #home{display:none}
+body[data-page="toeic-subpage"] #toeic>.program-banner,
+body[data-page="toeic-subpage"] #toeic>.member-info,
+body[data-page="toeic-subpage"] #toeic>.section-head,
+body[data-page="toeic-subpage"] #toeic>.features,
+body[data-page="toeic-subpage"] #toeic>.dash-grid {display:none!important}
+body[data-page="toeic-subpage"] #toeic{padding-top:30px}
+#subpageBack{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 0 22px}
+#subpageBack .outline{display:inline-block;background:#fcf8c5}
+#subpageTrail{font-style:italic;color:#6f867e}
+#detail,#teacherStudio,#dailyJournal,#weeklyExamStudio{scroll-margin-top:32px}
+body[data-page="toeic-subpage"] #detail,
+body[data-page="toeic-subpage"] #teacherStudio,
+body[data-page="toeic-subpage"] #dailyJournal,
+body[data-page="toeic-subpage"] #weeklyExamStudio {margin-top:12px}
+.teacher-account-review{background:#f6f8f3;border:1px solid #dbe4d6;padding:22px;border-radius:17px;margin:25px 0}
+.teacher-account-review>.record{margin:13px 0}
+.status-pill{font:700 .73rem Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:6px 10px;border-radius:30px;background:#fcf8c5}
+.teacher-account-review label{display:grid;gap:7px;flex:1;min-width:200px}
+.teacher-account-review select{width:100%;border:1px solid #b9c9bd;padding:11px;border-radius:9px;background:white}
+.archive-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:12px 0}
+.archive-items>div{border:1px solid #dfe7dd;background:#fffefa;border-radius:10px;padding:12px}
+.archive-items p{margin-top:7px}
+.record details{margin:8px 0}
+.record summary{cursor:pointer;line-height:1.4}
+.topbar a:focus-visible,.tile:focus-visible,button:focus-visible{outline:3px solid #6f9e92;outline-offset:2px}
+@media(max-width:680px){.teacher-account-review{padding:14px}.archive-items{grid-template-columns:1fr}}
