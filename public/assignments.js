@@ -4,7 +4,7 @@ const allowed={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','applica
 const formatDate=s=>s?new Date(s).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}):'No deadline';
 const allFiles=files=>[...(files||[])];
 export function setupAssignmentCenter(db,{getSession,getProfile}){
- const root=document.createElement('section');root.id='assignmentCenter';root.className='assignment-center';root.hidden=true;document.querySelector('#toeic').append(root);
+ const root=document.createElement('section');root.id='assignmentCenter';root.className='assignment-center';root.hidden=true;document.querySelector('.toeic-content').append(root);
  const feature=document.createElement('button');feature.id='assignmentsFeature';feature.className='feature';feature.style.background='#b7d9f0';feature.hidden=true;feature.innerHTML='<span class="feature-top">ASSIGNMENTS <span>↗</span></span><span class="symbol">✉</span><b>My Assignments <small id="assignmentFeatureCount"></small></b>';document.querySelector('#features').prepend(feature);
  const bell=document.createElement('button');bell.id='assignmentBell';bell.className='outline assignment-bell';bell.hidden=true;bell.innerHTML='✉ Assignments <span class="assignment-count" hidden>0</span>';document.querySelector('#accountBtn').before(bell);
  let state={tasks:[],assignments:[],files:[],submissions:[],students:[],unread:0};
