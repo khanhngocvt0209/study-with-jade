@@ -131,7 +131,7 @@ $('#moreToolsBtn').addEventListener('click',()=>{
  const grid=$('#features'),more=grid.classList.toggle('expanded');
  $('#moreToolsBtn').setAttribute('aria-expanded',String(more));
  $('#moreToolsBtn').innerHTML=more?'Show fewer tools <span>⌃</span>':'See more learning tools <span>⌄</span>';
-});$('#closeDetail').onclick=()=>{$('#detail').hidden=true};
+});$('#closeDetail').onclick=()=>{location.hash='#/toeic'};
 
 const subpageLabels={profile:'My Profile',lessons:'My Lessons',knowledge:'Knowledge Library',review:'Smart Review',skills:'Skills Practice',tests:'Test Center',mistakes:'Mistake Notebook',planner:'Study Planner',reports:'Growth Journal',performance:'My Performance',private:'My TOEIC Archive',journal:'Daily Study Journal',weekly:'Weekly TOEIC Test',assignments:'My Assignments',library:'TOEIC Learning Library','my-practice':'Create My Practice',teacher:'Teacher Center'};
 async function applyRoute(){
@@ -165,6 +165,16 @@ async function applyRoute(){
   if(slug==='weekly'){await weeklyExam.sync();if(path[2])await weeklyExam.open(path[2]);else weeklyExam.showList();return}
   render(slug);
 }
+$('#sidebarClose').addEventListener('click',()=>{
+ document.body.classList.remove('nav-open');
+ $('#navToggle').setAttribute('aria-expanded','false');
+});
+document.addEventListener('click',e=>{
+ if(document.body.classList.contains('nav-open')&&!e.target.closest('#toeicSidebar')&&!e.target.closest('#navToggle')){
+  document.body.classList.remove('nav-open');
+  $('#navToggle').setAttribute('aria-expanded','false');
+ }
+});
 $('#navToggle').addEventListener('click',()=>{
  const open=document.body.classList.toggle('nav-open');
  $('#navToggle').setAttribute('aria-expanded',String(open));
