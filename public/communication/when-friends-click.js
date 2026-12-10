@@ -1,3 +1,6 @@
+import { decks, starterVocabulary, vocabulary } from './friends-vocabulary.js?v=3';
+import { mountVocabularyPractice } from './friends-vocabulary-practice.js?v=3';
+
 const byId = id => document.getElementById(id);
 const storageKey = 'jade-communication-friends-v1';
 let progress = {};
@@ -11,6 +14,7 @@ progress.answers ??= {};
 progress.drafts ??= {};
 progress.plays ??= 0;
 progress.home ??= { words: 0, sentences: 0, selfCheck: {} };
+progress.vocabularyPractice ??= { missed: [] };
 
 function save() {
   try {
@@ -20,24 +24,9 @@ function save() {
   }
 }
 
-const vocabulary = [
-  ['sitcom', '/ˈsɪtkɒm/', 'phim hài tình huống', 'We watch a sitcom after dinner.'],
-  ['catchphrase', '/ˈkætʃfreɪz/', 'câu nói đặc trưng dễ nhớ', 'The character says the same catchphrase in every episode.'],
-  ['episode', '/ˈepɪsəʊd/', 'tập phim', 'I watched the first episode last night.'],
-  ['character', '/ˈkærəktə/', 'nhân vật', 'My favourite character is the woman who runs the café.'],
-  ['TV series', '/ˌtiː ˈviː ˈsɪəriːz/', 'phim hoặc chương trình truyền hình nhiều tập', 'What TV series are you watching?'],
-  ['funny', '/ˈfʌni/', 'hài hước, buồn cười', 'I like funny stories about everyday life.'],
-  ['friendship', '/ˈfrendʃɪp/', 'tình bạn', 'Their friendship started at school.'],
-  ['coffee shop', '/ˈkɒfi ʃɒp/', 'quán cà phê', 'Let’s meet at the coffee shop next to the station.'],
-  ['flat', '/flæt/', 'căn hộ', 'She shares a flat with her best friend.'],
-  ['joke', '/dʒəʊk/', 'câu nói đùa', 'He told a joke and everyone laughed.'],
-  ['old-fashioned', '/ˌəʊld ˈfæʃənd/', 'lỗi thời, kiểu cũ', 'Some jokes in that show sound old-fashioned today.'],
-  ['strike a chord', '/straɪk ə kɔːd/', 'tạo sự đồng cảm, chạm đến cảm xúc', 'That story struck a chord with me.'],
-  ['stand the test of time', '/stænd ðə test əv taɪm/', 'vẫn hay hoặc có giá trị theo thời gian', 'A good story can stand the test of time.'],
-  ['show its age', '/ʃəʊ ɪts eɪdʒ/', 'bắt đầu lộ vẻ lỗi thời', 'The old special effects are starting to show their age.']
-];
-const decks = { core: vocabulary.slice(0, 11), expressions: vocabulary.slice(11), all: vocabulary };
-let cards = [...decks.core];
+const deckSelect = byId('deck');
+deckSelect.replaceChildren(...Object.entries(decks).map(([id, deck]) => new Option(`${deck.label} · ${deck.cards.length}`, id)));
+let cards = [...decks.all.cards];
 let cardIndex = 0;
 let flipped = false;
 
@@ -72,14 +61,39 @@ function shuffleItems(items) {
 }
 
 function updateDeck(shuffle = false) {
-  cards = decks[byId('deck').value].filter(([word]) => !byId('review-only').checked || !progress.known[word]);
+  cards = decks[deckSelect.value].cards.filter(([word]) => !byId('review-only').checked || !progress.known[word]);
   if (shuffle) shuffleItems(cards);
   cardIndex = 0;
   flipped = false;
   showCard();
 }
 
-byId('deck').onchange = byId('review-only').onchange = () => updateDeck();
+function searchKey(value) {
+  return value.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/g, 'd').trim();
+}
+
+const wordList = byId('word-list');
+for (const [word, ipa, meaning, example] of vocabulary) {
+  const row = wordList.insertRow();
+  for (const [index, value] of [word, ipa, meaning, example].entries()) {
+    const cell = row.insertCell();
+    cell.textContent = value;
+    if (index === 2) cell.lang = 'vi';
+  }
+}
+byId('word-search').oninput = event => {
+  const query = searchKey(event.target.value);
+  let count = 0;
+  for (const [index, row] of [...wordList.rows].entries()) {
+    const [word, , meaning] = vocabulary[index];
+    row.hidden = !searchKey(word + ' ' + meaning).includes(query);
+    if (!row.hidden) count++;
+  }
+  byId('word-search-status').textContent = `${count} of ${vocabulary.length} entries`;
+};
+byId('word-search-status').textContent = `${vocabulary.length} entries`;
+
+deckSelect.onchange = byId('review-only').onchange = () => updateDeck();
 byId('shuffle').onclick = () => updateDeck(true);
 byId('flip').onclick = () => { flipped = !flipped; showCard(); };
 byId('previous').onclick = () => { cardIndex--; flipped = false; showCard(); };
@@ -269,6 +283,20 @@ byId('pronounce').onclick = () => {
 };
 updateAudio();
 
+mountVocabularyPractice(byId('vocabulary-practice'), {
+  progress: progress.vocabularyPractice,
+  save,
+  shuffle: shuffleItems,
+  playWord: synth ? (term, onError) => {
+    stopAudio();
+    const request = ++voiceRequest;
+    synth.cancel();
+    speak(term, 0.8, null, () => {
+      if (request === voiceRequest) onError();
+    });
+  } : null
+});
+
 const prompts = {
   sentence: [
     ['Talk about a show you watch.', 'I watch … because …', 'I watch cooking shows because I like trying new recipes.'],
@@ -319,10 +347,10 @@ const challenge = {
 
 function showChallenge(focus = false) {
   const current = home.words;
-  const finished = current === vocabulary.length;
+  const finished = current === starterVocabulary.length;
   challenge.count.textContent = finished
-    ? `${current} / ${vocabulary.length} words completed`
-    : `Word ${current + 1} of ${vocabulary.length}`;
+    ? `${current} / ${starterVocabulary.length} words completed`
+    : `Word ${current + 1} of ${starterVocabulary.length}`;
   challenge.round.hidden = finished;
   challenge.next.hidden = true;
   challenge.restart.hidden = !finished;
@@ -332,8 +360,8 @@ function showChallenge(focus = false) {
     return;
   }
 
-  const [word, , meaning, example] = vocabulary[current];
-  const distractors = shuffleItems(vocabulary.map(([term]) => term).filter(term => term !== word)).slice(0, 3);
+  const [word, , meaning, example] = starterVocabulary[current];
+  const distractors = shuffleItems(starterVocabulary.map(([term]) => term).filter(term => term !== word)).slice(0, 3);
   challenge.clue.textContent = meaning;
   challenge.options.replaceChildren(...shuffleItems([word, ...distractors]).map(term => {
     const button = document.createElement('button');
@@ -351,7 +379,7 @@ function showChallenge(focus = false) {
       for (const choice of challenge.options.children) choice.disabled = true;
       button.classList.add('chosen');
       challenge.feedback.textContent = `Correct! ${example}`;
-      challenge.next.textContent = home.words === vocabulary.length ? 'Finish challenge' : 'Next word →';
+      challenge.next.textContent = home.words === starterVocabulary.length ? 'Finish challenge' : 'Next word →';
       challenge.next.hidden = false;
       challenge.next.focus();
     };

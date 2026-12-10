@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>When ‘Friends’ Click | Study with Jade</title>
-  <link rel="stylesheet" href="communication.css?v=2">
-  <script src="when-friends-click.js?v=2" type="module"></script>
+  <link rel="stylesheet" href="communication.css?v=3">
+  <script src="when-friends-click.js?v=3" type="module"></script>
 </head>
 <body>
   <header class="site-header"><a class="brand" href="../">Study with Jade ✿</a><a href="./">Communication</a></header>
@@ -15,6 +15,7 @@
     <p class="resume-note">Last lesson: you reached page 3 of 7. Start with Listening, or flip through the vocabulary cards first.</p>
     <nav class="steps" aria-label="Lesson sections">
       <a class="action" href="#vocabulary">Flashcards</a>
+      <a class="action" href="#vocabulary-practice">Vocabulary practice</a>
       <a class="action" href="#listening" aria-current="page">Listening · pp. 3–4</a>
       <a class="action" href="#reading">Reading · p. 5</a>
       <a class="action" href="#sentences">Build sentences · p. 6</a>
@@ -27,11 +28,7 @@
       <p>Say the word aloud. Flip to check the meaning, then mark words you know.</p>
       <div class="card">
         <div class="row spread">
-          <label>Deck <select id="deck">
-            <option value="core">Core vocabulary · 11</option>
-            <option value="expressions">Useful expressions · 3</option>
-            <option value="all">All cards · 14</option>
-          </select></label>
+          <label>Deck <select id="deck"></select></label>
           <label><input id="review-only" type="checkbox"> Still learning only</label>
           <button id="shuffle" type="button">Shuffle</button>
         </div>
@@ -50,6 +47,58 @@
         </div>
         <p id="voice-status" role="status"></p>
       </div>
+      <p><a class="action primary" href="#vocabulary-practice">Practise these words →</a></p>
+      <details class="card">
+        <summary>View the full word list</summary>
+        <p>Words and expressions from the worksheet and listening transcript. Each entry has a Vietnamese meaning, British pronunciation and an example.</p>
+        <label>Find a word or meaning <input type="search" id="word-search" placeholder="e.g. sitcom or tình bạn"></label>
+        <p id="word-search-status" role="status"></p>
+        <div class="word-list-scroll" tabindex="0" role="region" aria-label="Vocabulary table">
+          <table class="word-list">
+            <thead><tr><th scope="col">Word or phrase</th><th scope="col">IPA</th><th scope="col">Vietnamese</th><th scope="col">Example</th></tr></thead>
+            <tbody id="word-list"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="vocabulary-practice" aria-labelledby="vocabulary-practice-title" hidden>
+      <h2 id="vocabulary-practice-title" tabindex="-1">Vocabulary practice</h2>
+      <p>Match meanings, recall spellings and use the words in context. Missed words are saved in this browser.</p>
+      <div class="card">
+        <form id="vocab-settings" class="row controls">
+          <label>Activity
+            <select id="vocab-mode">
+              <option value="match">Match words and meanings</option>
+              <option value="write">Read and type</option>
+              <option value="listen">Listen and type</option>
+              <option value="context">Complete sentences</option>
+            </select>
+          </label>
+          <label>Word group <select id="vocab-deck"></select></label>
+          <button class="primary" type="submit">Start round</button>
+        </form>
+        <p id="vocab-review-count" class="muted"></p>
+        <p id="vocab-round" tabindex="-1"></p>
+        <div id="vocab-match" class="match-grid" hidden>
+          <div><h3>English</h3><div id="match-words"></div></div>
+          <div><h3>Vietnamese</h3><div id="match-meanings" lang="vi"></div></div>
+        </div>
+        <p id="vocab-clue" class="practice-clue" tabindex="-1" hidden></p>
+        <div id="vocab-options" class="row controls" hidden></div>
+        <form id="vocab-type" hidden>
+          <button type="button" id="vocab-hear" hidden>🔊 Play word</button>
+          <label for="vocab-answer">Type in English</label>
+          <div class="row controls">
+            <input id="vocab-answer" required maxlength="80" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <button type="submit">Check</button>
+            <button type="button" id="vocab-reveal">Show answer</button>
+          </div>
+        </form>
+        <p id="vocab-feedback" class="status" role="status"></p>
+        <button class="primary" id="vocab-next" hidden type="button">Next →</button>
+      </div>
+      <p><a href="#vocabulary">Review the flashcards</a></p>
     </section>
 
     <section id="listening" aria-labelledby="listening-title">
@@ -117,6 +166,7 @@
     <section id="home-practice" aria-labelledby="home-practice-title" hidden>
       <h2 id="home-practice-title" tabindex="-1">Home practice</h2>
       <p>Study the examples, play two quick games, then talk about a show you know.</p>
+      <p><a class="action primary" href="#vocabulary-practice">Open vocabulary practice →</a></p>
 
       <article class="card">
         <h3>1. Learn the patterns</h3>

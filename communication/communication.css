@@ -153,3 +153,32 @@ footer { margin-top: 2rem; padding-top: .7rem; border-top: 1px solid var(--line)
 .self-check label { display: block; padding: .2rem 0; }
 #speaking-time { font-variant-numeric: tabular-nums; }
 #challenge-options .chosen { background: var(--green); opacity: 1; }
+
+.word-list-scroll { overflow-x: auto; }
+.word-list { width: 100%; border-collapse: collapse; }
+.word-list th, .word-list td { text-align: left; padding: .5rem .65rem; border-bottom: 1px solid var(--line); }
+.word-list th { background: var(--green); }
+.word-list td:first-child { font-weight: 700; }
+.word-list [lang=vi], #vocab-clue:lang(vi), #match-meanings button {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  font-weight: 700;
+}
+#vocab-settings label { display: grid; gap: .2rem; max-width: 100%; }
+#vocab-settings select { max-width: 100%; }
+#vocab-settings { align-items: end; }
+#word-search, #vocab-answer {
+  border: 1px solid var(--line);
+  border-radius: .5rem;
+  padding: .5rem .65rem;
+  max-width: 100%;
+}
+#vocab-hear { margin-bottom: .6rem; }
+.match-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.match-grid button {
+  width: 100%;
+  margin-bottom: .4rem;
+  padding: .55rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.match-grid button.matched { background: var(--green); opacity: 1; }
