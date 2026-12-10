@@ -159,7 +159,7 @@ footer { margin-top: 2rem; padding-top: .7rem; border-top: 1px solid var(--line)
 .word-list th, .word-list td { text-align: left; padding: .5rem .65rem; border-bottom: 1px solid var(--line); }
 .word-list th { background: var(--green); }
 .word-list td:first-child { font-weight: 700; }
-.word-list [lang=vi], #vocab-clue:lang(vi), #match-meanings button {
+.word-list [lang=vi], #vocab-clue:lang(vi), #match-meanings button, .example-translation {
   font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
   font-weight: 700;
 }
@@ -182,3 +182,10 @@ footer { margin-top: 2rem; padding-top: .7rem; border-top: 1px solid var(--line)
   overflow-wrap: anywhere;
 }
 .match-grid button.matched { background: var(--green); opacity: 1; }
+
+.example-translation {
+  display: block;
+  color: var(--muted);
+  font-size: .95rem;
+  line-height: 1.55;
+}

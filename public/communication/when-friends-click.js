@@ -1,5 +1,5 @@
-import { decks, starterVocabulary, vocabulary } from './friends-vocabulary.js?v=3';
-import { mountVocabularyPractice } from './friends-vocabulary-practice.js?v=3';
+import { decks, starterVocabulary, vocabulary } from './friends-vocabulary.js?v=4';
+import { makeExampleTranslation, mountVocabularyPractice } from './friends-vocabulary-practice.js?v=4';
 
 const byId = id => document.getElementById(id);
 const storageKey = 'jade-communication-friends-v1';
@@ -42,10 +42,10 @@ function showCard() {
   byId('known').disabled = !card;
   if (!card) return;
 
-  const [word, ipa, meaning, example] = card;
+  const [word, ipa, meaning, example, exampleVi] = card;
   flip.dataset.back = String(flipped);
   flip.innerHTML = flipped
-    ? `<strong lang="vi">${meaning}</strong><span>${word} · ${ipa}</span><span>${example}</span><small>Flip to word</small>`
+    ? `<strong lang="vi">${meaning}</strong><span>${word} · ${ipa}</span><span>${example}</span><span class="example-translation" lang="vi">${exampleVi}</span><small>Flip to word</small>`
     : `<strong>${word}</strong><small>Flip to meaning</small>`;
   const known = Boolean(progress.known[word]);
   byId('known').setAttribute('aria-pressed', String(known));
@@ -73,12 +73,13 @@ function searchKey(value) {
 }
 
 const wordList = byId('word-list');
-for (const [word, ipa, meaning, example] of vocabulary) {
+for (const [word, ipa, meaning, example, exampleVi] of vocabulary) {
   const row = wordList.insertRow();
   for (const [index, value] of [word, ipa, meaning, example].entries()) {
     const cell = row.insertCell();
     cell.textContent = value;
     if (index === 2) cell.lang = 'vi';
+    if (index === 3) cell.append(makeExampleTranslation(exampleVi));
   }
 }
 byId('word-search').oninput = event => {
@@ -360,7 +361,7 @@ function showChallenge(focus = false) {
     return;
   }
 
-  const [word, , meaning, example] = starterVocabulary[current];
+  const [word, , meaning, example, exampleVi] = starterVocabulary[current];
   const distractors = shuffleItems(starterVocabulary.map(([term]) => term).filter(term => term !== word)).slice(0, 3);
   challenge.clue.textContent = meaning;
   challenge.options.replaceChildren(...shuffleItems([word, ...distractors]).map(term => {
@@ -378,7 +379,7 @@ function showChallenge(focus = false) {
       save();
       for (const choice of challenge.options.children) choice.disabled = true;
       button.classList.add('chosen');
-      challenge.feedback.textContent = `Correct! ${example}`;
+      challenge.feedback.replaceChildren(`Correct! ${example}`, makeExampleTranslation(exampleVi));
       challenge.next.textContent = home.words === starterVocabulary.length ? 'Finish challenge' : 'Next word →';
       challenge.next.hidden = false;
       challenge.next.focus();

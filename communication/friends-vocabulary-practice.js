@@ -1,4 +1,4 @@
-import { contextItems, decks, vocabulary } from './friends-vocabulary.js?v=3';
+import { contextItems, decks, vocabulary } from './friends-vocabulary.js?v=4';
 
 const spellingAlternatives = {
   organised: ['organized'],
@@ -11,6 +11,14 @@ const spellingAlternatives = {
 
 function spellingKey(text) {
   return text.trim().toLowerCase().normalize('NFC').replace(/[‐‑–-]/g, ' ').replace(/\s+/g, ' ').replace(/[.!?]$/, '');
+}
+
+export function makeExampleTranslation(text) {
+  const translation = document.createElement('span');
+  translation.className = 'example-translation';
+  translation.lang = 'vi';
+  translation.textContent = text;
+  return translation;
 }
 
 export function mountVocabularyPractice(section, { progress, save, shuffle, playWord }) {
@@ -165,7 +173,7 @@ export function mountVocabularyPractice(section, { progress, save, shuffle, play
     (listening ? hear : clue).focus();
   }
 
-  function accept(term, correct, message) {
+  function accept(term, correct, message, exampleVi) {
     if (correct && !missedThisItem) {
       firstTry++;
       if (session.deck === 'missed') changeMissed(term, false);
@@ -174,6 +182,7 @@ export function mountVocabularyPractice(section, { progress, save, shuffle, play
     }
     for (const control of typeForm.elements) control.disabled = true;
     feedback.textContent = message;
+    if (exampleVi) feedback.append(makeExampleTranslation(exampleVi));
     next.textContent = index + 1 === session.items.length ? 'Finish round' : 'Next →';
     next.hidden = false;
     next.focus();
@@ -203,7 +212,7 @@ export function mountVocabularyPractice(section, { progress, save, shuffle, play
   };
   typeForm.onsubmit = event => {
     event.preventDefault();
-    const [term, , , example] = session.items[index];
+    const [term, , , example, exampleVi] = session.items[index];
     const expected = [term, ...(spellingAlternatives[term] || [])].map(spellingKey);
     if (!expected.includes(spellingKey(answer.value))) {
       missedThisItem = true;
@@ -212,11 +221,11 @@ export function mountVocabularyPractice(section, { progress, save, shuffle, play
       answer.select();
       return;
     }
-    accept(term, true, `Correct! ${example}`);
+    accept(term, true, `Correct! ${example}`, exampleVi);
   };
   reveal.onclick = () => {
-    const [term, , , example] = session.items[index];
-    accept(term, false, `Answer: ${term}. ${example}`);
+    const [term, , , example, exampleVi] = session.items[index];
+    accept(term, false, `Answer: ${term}. ${example}`, exampleVi);
   };
   hear.onclick = () => {
     const item = session.items[index];
