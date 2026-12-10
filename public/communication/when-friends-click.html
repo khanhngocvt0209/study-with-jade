@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>When ‘Friends’ Click | Study with Jade</title>
+  <link rel="stylesheet" href="communication.css">
+  <script src="when-friends-click.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header"><a class="brand" href="../">Study with Jade ✿</a><a href="./">Communication</a></header>
+  <main class="shell">
+    <span class="level">A2–B1 · Communication</span>
+    <h1>When ‘Friends’ Click</h1>
+    <p class="resume-note">Last lesson: you reached page 3 of 7. Start with Listening, or flip through the vocabulary cards first.</p>
+    <nav class="steps" aria-label="Lesson sections">
+      <a class="action" href="#vocabulary">Flashcards</a>
+      <a class="action" href="#listening" aria-current="page">Listening · pp. 3–4</a>
+      <a class="action" href="#reading">Reading · p. 5</a>
+      <a class="action" href="#sentences">Build sentences · p. 6</a>
+      <a class="action" href="#speaking">Speaking · pp. 5, 7</a>
+    </nav>
+
+    <section id="vocabulary" aria-labelledby="vocabulary-title" hidden>
+      <h2 id="vocabulary-title" tabindex="-1">Vocabulary flashcards</h2>
+      <p>Say the word aloud. Flip to check the meaning, then mark words you know.</p>
+      <div class="card">
+        <div class="row spread">
+          <label>Deck <select id="deck">
+            <option value="core">Core vocabulary · 11</option>
+            <option value="expressions">Useful expressions · 3</option>
+            <option value="all">All cards · 14</option>
+          </select></label>
+          <label><input id="review-only" type="checkbox"> Still learning only</label>
+          <button id="shuffle" type="button">Shuffle</button>
+        </div>
+        <p id="card-count" aria-live="polite"></p>
+        <button id="flip" class="card-flip" type="button"></button>
+        <p id="deck-empty" hidden>You've marked every card in this deck as known. Clear the filter to review them.</p>
+        <div class="row controls">
+          <button id="previous" type="button">← Previous</button>
+          <button id="next" type="button">Next →</button>
+          <button id="pronounce" type="button">Hear the word</button>
+          <button id="known" type="button" aria-pressed="false">Mark as known</button>
+        </div>
+        <p id="voice-status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="listening" aria-labelledby="listening-title">
+      <h2 id="listening-title" tabindex="-1">Listening</h2>
+      <p>First listen: answer question 1 for the main idea. Second listen: answer questions 2–8 for details.</p>
+      <div class="card">
+        <a id="official-audio" class="action primary" href="https://www.linguahouse.com/esl-lesson-plans/general-english/when-friends-click/audioplayer/when_friends_click_a2-b1_bemp3" target="_blank" rel="noopener">Open the official Linguahouse audio ↗</a>
+        <p>Play it twice without skipping, then return here to check your answers.</p>
+        <details>
+          <summary>Use a practice recording in this lesson</summary>
+          <p>This browser voice reads a shorter version that covers the same answers.</p>
+          <div class="row controls">
+            <button type="button" id="play">Play practice audio</button>
+            <button type="button" id="stop" disabled>Stop</button>
+            <label>Speed <select id="speed"><option value="0.8">0.8×</option><option value="1">1×</option></select></label>
+          </div>
+          <progress id="audio-progress" max="7" value="0" aria-label="Playback progress"></progress>
+          <p id="audio-status" class="status" role="status"></p>
+        </details>
+      </div>
+      <form id="listening-quiz"></form>
+      <div id="transcript" class="card" hidden>
+        <details><summary>Read the practice transcript</summary><div id="script"></div></details>
+        <p><a id="official-transcript" target="_blank" rel="noopener">Open the original audio page for its transcript ↗</a></p>
+      </div>
+    </section>
+
+    <section id="reading" aria-labelledby="reading-title" hidden>
+      <h2 id="reading-title" tabindex="-1">Reading</h2>
+      <p>Read three short opinions. Decide if each statement is true or false.</p>
+      <div class="grid">
+        <article class="card"><h3>Helena</h3><p>The six friends have very different personalities. A bad date or a little disagreement can be funny because they all react in their own way. The friendship feels real to me.</p></article>
+        <article class="card"><h3>Ravi</h3><p>Many viewers still laugh at the show today. Some jokes feel old-fashioned, though. You can like the show and still talk about the parts that haven't aged well.</p></article>
+        <article class="card"><h3>Amira</h3><p>It’s my comfort show. I like visiting a world that feels familiar. The friends sometimes argue and get things wrong, but they usually forgive one another.</p></article>
+      </div>
+      <form id="reading-quiz"></form>
+    </section>
+
+    <section id="sentences" aria-labelledby="sentences-title" hidden>
+      <h2 id="sentences-title" tabindex="-1">Build sentences</h2>
+      <p>Try the quick check. Then write your own examples and say them aloud.</p>
+      <form id="sentence-quiz"></form>
+      <h3>Your own sentences</h3>
+      <div id="sentence-prompts"></div>
+    </section>
+
+    <section id="speaking" aria-labelledby="speaking-title" hidden>
+      <h2 id="speaking-title" tabindex="-1">Speaking</h2>
+      <p>Answer in two or three sentences. Give a reason or example, then try again with your teacher.</p>
+      <div id="speaking-prompts"></div>
+      <div class="card">
+        <h3>Pitch your own sitcom</h3>
+        <p>Think of three friends, a place they meet, a funny character, a small problem and a friendly ending. Pitch your idea in 30–45 seconds.</p>
+        <ul>
+          <li>My sitcom is called … It’s about …</li>
+          <li>They usually meet at … The funniest friend is … because …</li>
+          <li>In one episode, … happens. In the end, …</li>
+        </ul>
+        <label for="pitch">My planning notes</label>
+        <textarea id="pitch" data-draft rows="4" maxlength="1500"></textarea>
+        <details><summary>Optional homework</summary><p>Write 80–100 words about your sitcom or a TV series you enjoy. Use at least five words or expressions from the lesson.</p></details>
+      </div>
+    </section>
+
+    <footer class="muted">
+      <p id="storage-note">Guest progress and drafts are saved in this browser.</p>
+      <p>Adapted from <a href="https://www.linguahouse.com/esl-lesson-plans/general-english/when-friends-click" target="_blank" rel="noopener">Linguahouse’s When ‘Friends’ Click</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
