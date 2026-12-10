@@ -10,6 +10,7 @@ progress.known ??= {};
 progress.answers ??= {};
 progress.drafts ??= {};
 progress.plays ??= 0;
+progress.home ??= { words: 0, sentences: 0, selfCheck: {} };
 
 function save() {
   try {
@@ -62,15 +63,18 @@ function showCard() {
   byId('known').textContent = known ? 'Mark as still learning' : 'Mark as known';
 }
 
-function updateDeck(shuffle = false, keepPosition = false) {
-  cards = decks[byId('deck').value].filter(([word]) => !byId('review-only').checked || !progress.known[word]);
-  if (shuffle) {
-    for (let i = cards.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [cards[i], cards[j]] = [cards[j], cards[i]];
-    }
+function shuffleItems(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
   }
-  cardIndex = keepPosition ? Math.max(0, Math.min(cardIndex, cards.length - 1)) : 0;
+  return items;
+}
+
+function updateDeck(shuffle = false) {
+  cards = decks[byId('deck').value].filter(([word]) => !byId('review-only').checked || !progress.known[word]);
+  if (shuffle) shuffleItems(cards);
+  cardIndex = 0;
   flipped = false;
   showCard();
 }
@@ -302,12 +306,200 @@ for (const area of document.querySelectorAll('[data-draft]')) {
   };
 }
 
+const home = progress.home;
+const challenge = {
+  count: byId('challenge-count'),
+  clue: byId('challenge-clue'),
+  round: byId('challenge-round'),
+  options: byId('challenge-options'),
+  feedback: byId('challenge-feedback'),
+  next: byId('challenge-next'),
+  restart: byId('challenge-restart')
+};
+
+function showChallenge(focus = false) {
+  const current = home.words;
+  const finished = current === vocabulary.length;
+  challenge.count.textContent = finished
+    ? `${current} / ${vocabulary.length} words completed`
+    : `Word ${current + 1} of ${vocabulary.length}`;
+  challenge.round.hidden = finished;
+  challenge.next.hidden = true;
+  challenge.restart.hidden = !finished;
+  challenge.feedback.textContent = finished ? 'Well done! You matched every word.' : '';
+  if (finished) {
+    if (focus) challenge.restart.focus();
+    return;
+  }
+
+  const [word, , meaning, example] = vocabulary[current];
+  const distractors = shuffleItems(vocabulary.map(([term]) => term).filter(term => term !== word)).slice(0, 3);
+  challenge.clue.textContent = meaning;
+  challenge.options.replaceChildren(...shuffleItems([word, ...distractors]).map(term => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = term;
+    button.onclick = () => {
+      if (term !== word) {
+        button.disabled = true;
+        challenge.feedback.textContent = `${term} doesn’t match this clue. Try another word.`;
+        challenge.options.querySelector('button:enabled')?.focus();
+        return;
+      }
+      home.words++;
+      save();
+      for (const choice of challenge.options.children) choice.disabled = true;
+      button.classList.add('chosen');
+      challenge.feedback.textContent = `Correct! ${example}`;
+      challenge.next.textContent = home.words === vocabulary.length ? 'Finish challenge' : 'Next word →';
+      challenge.next.hidden = false;
+      challenge.next.focus();
+    };
+    return button;
+  }));
+  if (focus) challenge.clue.focus();
+}
+challenge.next.onclick = () => showChallenge(true);
+challenge.restart.onclick = () => { home.words = 0; save(); showChallenge(true); };
+showChallenge();
+
+const builds = [
+  ['Say why you watch a sitcom.', ['I watch a sitcom', 'because', 'it helps me', 'relax after work.'], 'Put the reason after because.'],
+  ['Say who your favourite character is.', ['My favourite character', 'is Mia', 'because she', 'makes me laugh.'], 'Start with the person you are describing.'],
+  ['Say what you watched last night.', ['I watched', 'an episode', 'of my favourite series', 'last night.'], 'Use watched + what you watched + time.'],
+  ['Describe a joke that seems dated.', ['That joke', 'sounds', 'old-fashioned', 'now.'], 'Put the adjective after sounds.'],
+  ['Say why the story felt familiar.', ['The story', 'struck a chord', 'with me', 'because I miss my old friends.'], 'Use strike a chord with someone.'],
+  ['Say that a comedy stayed popular for years.', ['A good comedy', 'can stand', 'the test of time', 'and still make us laugh.'], 'Use the base form stand after can.']
+];
+const builder = {
+  count: byId('builder-count'),
+  clue: byId('builder-clue'),
+  round: byId('builder-round'),
+  answer: byId('builder-answer'),
+  bank: byId('builder-bank'),
+  check: byId('builder-check'),
+  clear: byId('builder-clear'),
+  feedback: byId('builder-feedback'),
+  next: byId('builder-next'),
+  restart: byId('builder-restart')
+};
+let buildStep = 0;
+let bankOrder = [];
+let selectedChunks = [];
+
+function showBuild(focus = false) {
+  buildStep = home.sentences;
+  const finished = buildStep === builds.length;
+  builder.count.textContent = finished
+    ? `${buildStep} / ${builds.length} sentences completed`
+    : `Sentence ${buildStep + 1} of ${builds.length}`;
+  builder.round.hidden = finished;
+  builder.next.hidden = true;
+  builder.restart.hidden = !finished;
+  builder.feedback.textContent = finished ? 'Well done! Now try using one pattern in your own sentence.' : '';
+  if (finished) {
+    if (focus) builder.restart.focus();
+    return;
+  }
+  const [clue, chunks] = builds[buildStep];
+  builder.clue.textContent = clue;
+  bankOrder = shuffleItems(chunks.map((_, i) => i));
+  if (bankOrder.every((index, i) => index === i)) bankOrder.push(bankOrder.shift());
+  selectedChunks = [];
+  drawChunks();
+  if (focus) builder.clue.focus();
+}
+
+function drawChunks() {
+  const chunks = builds[buildStep][1];
+  const available = bankOrder.filter(index => !selectedChunks.includes(index));
+  builder.check.disabled = available.length > 0;
+  builder.clear.disabled = selectedChunks.length === 0;
+  builder.feedback.textContent = '';
+
+  function chunkButton(index, inAnswer) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = chunks[index];
+    button.setAttribute('aria-label', `${inAnswer ? 'Remove' : 'Add'}: ${chunks[index]}`);
+    button.onclick = () => {
+      if (inAnswer) selectedChunks = selectedChunks.filter(item => item !== index);
+      else selectedChunks.push(index);
+      drawChunks();
+      (builder.bank.firstElementChild || builder.check).focus();
+    };
+    return button;
+  }
+
+  builder.bank.replaceChildren(...available.map(index => chunkButton(index, false)));
+  builder.answer.replaceChildren(...selectedChunks.map(index => chunkButton(index, true)));
+  if (!selectedChunks.length) builder.answer.textContent = 'Tap a chunk below to start.';
+}
+
+builder.check.onclick = () => {
+  if (selectedChunks.some((index, i) => index !== i)) {
+    builder.feedback.textContent = `Try a different order. ${builds[buildStep][2]}`;
+    return;
+  }
+  home.sentences++;
+  save();
+  for (const button of builder.round.querySelectorAll('button')) button.disabled = true;
+  builder.feedback.textContent = `Correct! ${builds[buildStep][1].join(' ')}`;
+  builder.next.textContent = home.sentences === builds.length ? 'Finish builder' : 'Next sentence →';
+  builder.next.hidden = false;
+  builder.next.focus();
+};
+builder.clear.onclick = () => {
+  selectedChunks = [];
+  drawChunks();
+  builder.bank.firstElementChild.focus();
+};
+builder.next.onclick = () => showBuild(true);
+builder.restart.onclick = () => { home.sentences = 0; save(); showBuild(true); };
+showBuild();
+
+const timerButton = byId('speaking-timer');
+const timerDisplay = byId('speaking-time');
+const timerStatus = byId('speaking-timer-status');
+let timerInterval = null;
+function resetTimer(finished = false) {
+  clearInterval(timerInterval);
+  timerInterval = null;
+  timerDisplay.textContent = finished ? '0:00' : '0:30';
+  timerButton.textContent = 'Start 30-second timer';
+  timerStatus.textContent = finished ? 'Time’s up. Use the checklist below to review your answer.' : '';
+}
+timerButton.onclick = () => {
+  if (timerInterval !== null) {
+    resetTimer();
+    return;
+  }
+  const deadline = Date.now() + 30000;
+  timerDisplay.textContent = '0:30';
+  timerButton.textContent = 'Stop timer';
+  timerStatus.textContent = 'Start speaking.';
+  timerInterval = setInterval(() => {
+    const seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    timerDisplay.textContent = '0:' + String(seconds).padStart(2, '0');
+    if (!seconds) resetTimer(true);
+  }, 200);
+};
+for (const checkbox of document.querySelectorAll('[data-self-check]')) {
+  const key = checkbox.dataset.selfCheck;
+  checkbox.checked = Boolean(home.selfCheck[key]);
+  checkbox.onchange = () => {
+    home.selfCheck[key] = checkbox.checked;
+    save();
+  };
+}
+
 const links = [...document.querySelectorAll('.steps a')];
 const sections = links.map(link => byId(link.hash.slice(1)));
 function showSection(focus = false) {
   const requested = location.hash.slice(1) || progress.section;
   const active = sections.find(section => section.id === requested) || byId('listening');
   if (active.id !== 'listening') stopAudio();
+  if (active.id !== 'home-practice' && timerInterval !== null) resetTimer();
   sections.forEach(section => { section.hidden = section !== active; });
   links.forEach((link, i) => {
     if (sections[i] === active) link.setAttribute('aria-current', 'page');
@@ -322,5 +514,6 @@ window.addEventListener('pagehide', () => {
   run = null;
   voiceRequest++;
   synth?.cancel();
+  if (timerInterval !== null) resetTimer();
 });
 showSection();

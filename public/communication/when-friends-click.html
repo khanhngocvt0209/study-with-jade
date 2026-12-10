@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>When ‘Friends’ Click | Study with Jade</title>
-  <link rel="stylesheet" href="communication.css">
-  <script src="when-friends-click.js" type="module"></script>
+  <link rel="stylesheet" href="communication.css?v=2">
+  <script src="when-friends-click.js?v=2" type="module"></script>
 </head>
 <body>
   <header class="site-header"><a class="brand" href="../">Study with Jade ✿</a><a href="./">Communication</a></header>
@@ -19,6 +19,7 @@
       <a class="action" href="#reading">Reading · p. 5</a>
       <a class="action" href="#sentences">Build sentences · p. 6</a>
       <a class="action" href="#speaking">Speaking · pp. 5, 7</a>
+      <a class="action" href="#home-practice">Home practice</a>
     </nav>
 
     <section id="vocabulary" aria-labelledby="vocabulary-title" hidden>
@@ -40,7 +41,11 @@
         <div class="row controls">
           <button id="previous" type="button">← Previous</button>
           <button id="next" type="button">Next →</button>
-          <button id="pronounce" type="button">Hear the word</button>
+          <button id="pronounce" class="icon-button" type="button" aria-label="Hear the word" title="Hear the word">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+              <path d="M3 9v6h4l5 4V5L7 9H3Z"/><path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>
+            </svg>
+          </button>
           <button id="known" type="button" aria-pressed="false">Mark as known</button>
         </div>
         <p id="voice-status" role="status"></p>
@@ -107,6 +112,72 @@
         <textarea id="pitch" data-draft rows="4" maxlength="1500"></textarea>
         <details><summary>Optional homework</summary><p>Write 80–100 words about your sitcom or a TV series you enjoy. Use at least five words or expressions from the lesson.</p></details>
       </div>
+    </section>
+
+    <section id="home-practice" aria-labelledby="home-practice-title" hidden>
+      <h2 id="home-practice-title" tabindex="-1">Home practice</h2>
+      <p>Study the examples, play two quick games, then talk about a show you know.</p>
+
+      <article class="card">
+        <h3>1. Learn the patterns</h3>
+        <div class="grid pattern-grid">
+          <div><strong>Talk about what you watch</strong><p>I watch <b>a sitcom</b> because it helps me relax.</p></div>
+          <div><strong>Describe a character</strong><p>My favourite <b>character</b> is Mia. She <b>makes me laugh</b>.</p></div>
+          <div><strong>Say why a story feels personal</strong><p>The story <b>struck a chord with me</b> because I’ve had the same experience.</p></div>
+          <div><strong>Say how a show has aged</strong><p>The jokes <b>stand the test of time</b>, but the special effects <b>show their age</b>.</p></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>2. Vocabulary challenge</h3>
+        <p>Choose the English word or phrase that matches the Vietnamese clue.</p>
+        <p id="challenge-count"></p>
+        <div id="challenge-round">
+          <p class="practice-clue"><strong id="challenge-clue" lang="vi" tabindex="-1"></strong></p>
+          <div id="challenge-options" class="row" aria-label="Answer options"></div>
+        </div>
+        <p id="challenge-feedback" class="status" role="status"></p>
+        <button class="primary" id="challenge-next" type="button" hidden>Next word →</button>
+        <button id="challenge-restart" type="button" hidden>Play again</button>
+      </article>
+
+      <article class="card">
+        <h3>3. Sentence builder</h3>
+        <p>Tap the chunks to put them in order. Tap a chunk in your sentence to remove it.</p>
+        <p id="builder-count"></p>
+        <div id="builder-round">
+          <p><strong id="builder-clue" tabindex="-1"></strong></p>
+          <p class="practice-label">Your sentence</p>
+          <div id="builder-answer" class="word-tray row" aria-label="Your sentence"></div>
+          <p class="practice-label">Available chunks</p>
+          <div id="builder-bank" class="row" aria-label="Available chunks"></div>
+          <div class="row controls">
+            <button class="primary" id="builder-check" type="button" disabled>Check order</button>
+            <button id="builder-clear" type="button" disabled>Clear</button>
+          </div>
+        </div>
+        <p id="builder-feedback" class="status" role="status"></p>
+        <button class="primary" id="builder-next" type="button" hidden>Next sentence →</button>
+        <button id="builder-restart" type="button" hidden>Play again</button>
+      </article>
+
+      <article class="card">
+        <h3>4. Speak for 30 seconds</h3>
+        <p>Pick a TV series or film you know. Say what it’s about, describe a character and explain why you would recommend it.</p>
+        <details><summary>See sentence starters</summary><p>It’s about … My favourite character is … I’d recommend it because …</p></details>
+        <details><summary>See a model answer</summary><p>My favourite series is about three friends who work in a coffee shop. My favourite character is Rosa because she makes me laugh. I’d recommend it to anyone who wants a funny show after a long day.</p></details>
+        <div class="row controls">
+          <button id="speaking-timer" type="button">Start 30-second timer</button>
+          <span id="speaking-time" role="timer" aria-label="Seconds remaining">0:30</span>
+        </div>
+        <p id="speaking-timer-status" role="status"></p>
+        <fieldset class="self-check">
+          <legend>Check your answer after speaking</legend>
+          <label><input type="checkbox" data-self-check="topic"> I said what the show is about.</label>
+          <label><input type="checkbox" data-self-check="character"> I described a character.</label>
+          <label><input type="checkbox" data-self-check="reason"> I gave a reason with <em>because</em>.</label>
+        </fieldset>
+      </article>
     </section>
 
     <footer class="muted">
