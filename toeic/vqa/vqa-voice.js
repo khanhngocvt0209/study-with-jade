@@ -5,11 +5,38 @@
   const recordings = new Map();
   let context;
   let playback = null;
+  const vocabularyAudio = document.createElement('audio');
+  vocabularyAudio.id = 'vqaVocabularyAudio';
+  vocabularyAudio.preload = 'none';
+  document.body.append(vocabularyAudio);
+
+  function playVocabulary(encoded) {
+    const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], { type: 'audio/mpeg' }));
+    const current = { url };
+    playback = current;
+    vocabularyAudio.src = url;
+    vocabularyAudio.onended = () => { if (playback === current) stop(); };
+    const failed = () => {
+      if (playback !== current) return;
+      stop();
+      status.textContent = 'Audio could not play. Tap the speaker to try again.';
+    };
+    vocabularyAudio.onerror = failed;
+    status.textContent = 'Playing audio…';
+    vocabularyAudio.play().catch(failed);
+  }
 
   function stop() {
     const previous = playback;
     playback = null;
     if (previous?.source) previous.source.stop();
+    if (previous?.url) {
+      vocabularyAudio.pause();
+      vocabularyAudio.removeAttribute('src');
+      vocabularyAudio.load();
+      URL.revokeObjectURL(previous.url);
+    }
     status.textContent = '';
   }
 
@@ -30,6 +57,11 @@
 
   async function play(text) {
     stop();
+    const vocabularyClip = window.vqaVocabMp3?.[text];
+    if (vocabularyClip) {
+      playVocabulary(vocabularyClip);
+      return;
+    }
     const clip = window.vqaBritishVoice?.[text];
     if (!AudioContextClass || !clip) {
       status.textContent = 'Audio is unavailable. Reload this lesson and try again.';
