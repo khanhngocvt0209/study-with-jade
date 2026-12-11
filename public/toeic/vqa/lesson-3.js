@@ -72,6 +72,7 @@ function setUpLesson() {
   function selectStage(id, focus = false) {
     if (!steps.some(button => button.dataset.stage === id)) return;
     window.vqaVoice?.stop();
+    for (const audio of document.querySelectorAll('#classroom audio')) audio.pause();
     for (const panel of panels) panel.hidden = panel.id !== id;
     for (const button of steps) {
       const active = button.dataset.stage === id;
@@ -88,7 +89,25 @@ function setUpLesson() {
   for (const button of document.querySelectorAll('[data-open-stage]')) {
     button.addEventListener('click', () => selectStage(button.dataset.openStage, true));
   }
-  selectStage('phrases');
+  selectStage(steps.some(button => '#' + button.dataset.stage === location.hash) ? location.hash.slice(1) : 'phrases');
+  for (const quiz of document.querySelectorAll('[data-class-quiz]')) {
+    quiz.addEventListener('submit', event => {
+      event.preventDefault();
+      const groups = [...quiz.querySelectorAll('fieldset')];
+      const result = quiz.querySelector('[data-class-result]');
+      const unanswered = groups.find(group => !group.querySelector('input:checked'));
+      if (unanswered) {
+        result.textContent = 'Choose an answer for each question first.';
+        unanswered.querySelector('input').focus();
+        return;
+      }
+      const wrong = groups.flatMap((group, index) =>
+        group.querySelector('input:checked').value === group.dataset.key ? [] : [index + 1]);
+      result.textContent = wrong.length
+        ? `${groups.length - wrong.length}/${groups.length}. Recheck question${wrong.length > 1 ? 's' : ''} ${wrong.join(', ')}.`
+        : `${groups.length}/${groups.length}. All correct.`;
+    });
+  }
 
   const prompt = document.querySelector('#response-prompt');
   const model = document.querySelector('#response-model');

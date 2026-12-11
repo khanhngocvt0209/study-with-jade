@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="./lesson.css">
   <style>
+    .lesson-three #app audio[controls] { display: inline-block; max-width: 100%; margin: 7px 0 12px; }
+    .lesson-three #app form[data-class-quiz] { margin: 14px 0; }
     .lesson-three #app section { scroll-margin-top: 18px; }
     .lesson-three #app :is(ol, ul) { margin-block: 0 12px; padding-inline-start: 1.5rem; }
     .lesson-three #app li + li { margin-top: 6px; }
@@ -27,7 +29,7 @@
     .lesson-three .scroller table { min-width: 470px; }
     .lesson-three .skip-link { text-decoration: underline; text-underline-offset: 3px; }
   </style>
-  <script defer="" src="./lesson-3.js?v=4"></script>
+  <script defer="" src="./lesson-3.js?v=5"></script>
 <link rel="stylesheet" href="./lesson-cards.css"></head>
 <body>
 <header class="topbar"><a class="brand" href="/#/home">Study with Jade <span>୨ৎ</span></a></header>
@@ -47,7 +49,7 @@
     <a class="outline" href="./VQA_Student_Handout_03.pdf">Student PDF</a>
   </nav>
   <div id="app">
-    <div id="classroom"><nav id="lesson-stages" class="stage-nav" aria-label="Lesson stages"><button type="button" data-stage="phrases" aria-controls="phrases">Work phrases</button><button type="button" data-stage="review" aria-controls="review">Grammar</button><button type="button" data-stage="drills" aria-controls="drills">Quick responses</button><button type="button" data-stage="supplier-call" aria-controls="supplier-call">Supplier call</button><button type="button" data-stage="toeic" aria-controls="toeic">TOEIC</button></nav><section id="phrases" data-lesson-panel=""><p id="vqaVoiceStatus" role="status"></p><h2>Work phrases</h2><p>Use these phrases when you check an order or call a supplier.</p><div class="vocabulary-list"><table><thead><tr><th scope="col">No.</th><th scope="col">Phrase</th><th scope="col">Meaning</th><th scope="col">Example</th><th scope="col">Audio</th></tr></thead><tbody id="phrase-cards"></tbody></table></div><details><summary>Quick check from Lessons 1–2</summary><ol>
+    <div id="classroom"><nav id="lesson-stages" class="stage-nav" aria-label="Lesson stages"><button type="button" data-stage="phrases" aria-controls="phrases">Work phrases</button><button type="button" data-stage="review" aria-controls="review">Grammar</button><button type="button" data-stage="drills" aria-controls="drills">Quick responses</button><button type="button" data-stage="shadowing" aria-controls="shadowing">Shadowing</button><button type="button" data-stage="reading" aria-controls="reading">Reading</button><button type="button" data-stage="supplier-call" aria-controls="supplier-call">Supplier call</button><button type="button" data-stage="toeic" aria-controls="toeic">TOEIC</button></nav><section id="phrases" data-lesson-panel=""><p id="vqaVoiceStatus" role="status"></p><h2>Work phrases</h2><p>Use these phrases when you check an order or call a supplier.</p><div class="vocabulary-list"><table><thead><tr><th scope="col">No.</th><th scope="col">Phrase</th><th scope="col">Meaning</th><th scope="col">Example</th><th scope="col">Audio</th></tr></thead><tbody id="phrase-cards"></tbody></table></div><details><summary>Quick check from Lessons 1–2</summary><ol>
           <li>What do you do? What are you responsible for?</li>
           <li>What do you usually do in the morning? Who do you contact to confirm delivery dates?</li>
           <li>Look at <strong>Friday, December 18</strong>. What day is it? What’s the date?</li>
@@ -71,9 +73,46 @@
   <p id="response-prompt" aria-live="polite"></p>
   <p id="response-model" hidden=""></p>
   <div class="row"><button id="response-prev" type="button">Previous</button><button id="response-reveal" type="button" class="primary" aria-controls="response-model" aria-expanded="false">Show model</button><button id="response-next" type="button">Next</button></div>
-</div><div class="stage-footer"><button type="button" data-open-stage="review">← Grammar</button><button class="primary" type="button" data-open-stage="supplier-call">Supplier call →</button></div></section>
+</div><div class="stage-footer"><button type="button" data-open-stage="review">← Grammar</button><button class="primary" type="button" data-open-stage="shadowing">Shadowing →</button></div></section>
       
-      <section id="supplier-call" data-lesson-panel="" hidden=""><h2>Supplier call</h2>
+      <section id="shadowing" data-lesson-panel hidden>
+<h2>Shadow a supplier call</h2>
+<p>Imagine you are about to call a supplier. Match the voice’s rhythm and stress.</p>
+<audio controls preload="none" src="./lesson-3-shadow.mp3" aria-label="Model phrases for shadowing"></audio>
+<ol>
+<li>I’m <strong>calling</strong> about our <strong>order</strong>.</li>
+<li>Could you <strong>confirm</strong> the <strong>quantity</strong>?</li>
+<li>Did you say <strong>two p.m.</strong>?</li>
+<li>Just to <strong>confirm</strong>, that’s <strong>Friday</strong> at <strong>two p.m.</strong></li>
+</ol>
+<div class="compact-task"><p><strong>First play:</strong> Listen and notice the stressed words.</p>
+<p><strong>Second play:</strong> Repeat each line in the pause. Then play it again and speak just behind the voice.</p>
+<p><strong>Your turn:</strong> Say the last line with Monday at eleven a.m. Can your partner catch both details?</p></div>
+<div class="stage-footer"><button type="button" data-open-stage="drills">← Quick responses</button><button type="button" class="primary" data-open-stage="reading">Reading →</button></div>
+</section>
+<section id="reading" data-lesson-panel hidden>
+<h2>Read a delivery update</h2>
+<p>Look at the subject line. Which details would you expect in an email about a new delivery slot?</p>
+<article class="learning-card">
+<h3>Subject: Delivery update for PO-512</h3>
+<p>Hi Maya,</p>
+<p>I’m writing to confirm the new delivery time for our order, PO-512. The shipment contains 300 cotton shirts. The original slot was Tuesday, December 22, at 9 a.m. We can now deliver on Wednesday, December 23, at 2 p.m.</p>
+<p>PO-513 belongs to a different customer. Could you reply today to confirm that the new time works for your team?</p>
+<p>Thanks,<br>Alex</p>
+</article>
+<p>Read silently for the main idea. Read again to find the specific information, then check your answers.</p>
+<form data-class-quiz aria-label="Reading comprehension">
+<fieldset data-key="b"><legend>1. Why did Alex write to Maya?</legend><label class="answer-option"><input type="radio" name="r1" value="a"> To cancel an order</label><label class="answer-option"><input type="radio" name="r1" value="b"> To confirm a new delivery time</label></fieldset>
+<fieldset data-key="a"><legend>2. When will PO-512 arrive?</legend><label class="answer-option"><input type="radio" name="r2" value="a"> Wednesday at 2 p.m.</label><label class="answer-option"><input type="radio" name="r2" value="b"> Tuesday at 9 a.m.</label></fieldset>
+<fieldset data-key="b"><legend>3. Which order belongs to another customer?</legend><label class="answer-option"><input type="radio" name="r3" value="a"> PO-512</label><label class="answer-option"><input type="radio" name="r3" value="b"> PO-513</label></fieldset>
+<button type="submit" class="primary">Check reading</button><p data-class-result role="status"></p></form>
+<div class="compact-task"><p><strong>Read aloud:</strong> Listen and follow the email. Replay and read just behind Alex. Then turn the audio off and read the delivery update to your partner.</p>
+<audio controls preload="none" src="./lesson-3-reading.mp3" aria-label="Delivery email read aloud"></audio>
+<p><strong>Reply aloud:</strong> Confirm the order number, quantity and new slot in one sentence.</p>
+<details><summary>Example reply</summary><p>Thanks, Alex. Wednesday, December twenty-third, at two p.m. works for us. Just to confirm, that’s 300 cotton shirts for PO-512.</p></details></div>
+<div class="stage-footer"><button type="button" data-open-stage="shadowing">← Shadowing</button><button type="button" class="primary" data-open-stage="supplier-call">Supplier call →</button></div>
+</section>
+<section id="supplier-call" data-lesson-panel="" hidden=""><h2>Supplier call</h2>
 <article class="learning-card">
 <h3>Model call</h3><p><strong>PO-212 · 160 pieces · Tuesday, December 15 at 11 a.m.</strong></p>
 <p><strong>Buyer:</strong> Hi, I’m calling about our order, PO-212. When is it due?</p>
@@ -93,12 +132,20 @@
 <p>Correct the order number, ask what changed, check the quantity and read back the new slot.</p>
 <details><summary>Supplier’s information</summary><p>Ask if PO-308 is theirs first. It belongs to Bay Trading. PO-309 is 500 pieces, now due Friday, December 18 at 2 p.m.</p></details></article>
 </div>
-<div class="stage-footer"><button type="button" data-open-stage="drills">← Quick responses</button><button class="primary" type="button" data-open-stage="toeic">TOEIC →</button></div></section>
-      <section id="toeic" data-lesson-panel="" hidden=""><h2>From supplier calls to TOEIC</h2>
-<div class="card-grid">
-  <article class="learning-card"><h3>Part 2 · Listen for the request</h3><p><strong>When?</strong> Listen for a day or time. <strong>Is this yours?</strong> Listen for who owns the order.</p><a class="skip-link" href="./lesson-3.html?view=homework#listening-practice">Try the listening questions</a></article>
-  <article class="learning-card"><h3>Part 5 · Check what follows</h3><p><strong>our</strong> + noun; <strong>ours</strong> stands alone. Match <strong>at</strong>, <strong>on</strong> and <strong>in</strong> to the time expression.</p><a class="skip-link" href="./lesson-3.html?view=homework#reading-practice">Try the grammar questions</a></article>
-</div><div class="stage-footer"><button type="button" data-open-stage="supplier-call">← Supplier call</button><a class="outline" href="./lesson-3.html?view=homework">Open Homework →</a></div></section>
+<div class="stage-footer"><button type="button" data-open-stage="reading">← Reading</button><button class="primary" type="button" data-open-stage="toeic">TOEIC →</button></div></section>
+      <section id="toeic" data-lesson-panel="" hidden=""><h2>Try it in class</h2>
+<p>Work through these examples together. For the listening question, first predict what sort of answer you need.</p>
+<form data-class-quiz aria-label="Classroom warm-up for homework">
+<fieldset data-key="a"><legend>1. The new delivery slot is ___ Thursday ___ 3 p.m.</legend><label class="answer-option"><input type="radio" name="c1" value="a"> on / at</label><label class="answer-option"><input type="radio" name="c1" value="b"> at / on</label><label class="answer-option"><input type="radio" name="c1" value="c"> in / at</label></fieldset>
+<fieldset data-key="b"><legend>2. PO-705 belongs to our team. It’s ___.</legend><label class="answer-option"><input type="radio" name="c2" value="a"> our</label><label class="answer-option"><input type="radio" name="c2" value="b"> ours</label><label class="answer-option"><input type="radio" name="c2" value="c"> their</label></fieldset>
+<fieldset data-key="a"><legend>3. TOEIC Part 2 · Listen and choose A, B or C.</legend>
+<audio controls preload="none" src="./lesson-3-class-listen.mp3" aria-label="Classroom TOEIC Part 2 example"></audio><br>
+<label class="answer-option"><input type="radio" name="c3" value="a"> A</label><label class="answer-option"><input type="radio" name="c3" value="b"> B</label><label class="answer-option"><input type="radio" name="c3" value="c"> C</label></fieldset>
+<fieldset data-key="c"><legend>4. TOEIC Part 5 · Please send the revised ___ schedule to the supplier.</legend><label class="answer-option"><input type="radio" name="c4" value="a"> delivered</label><label class="answer-option"><input type="radio" name="c4" value="b"> deliver</label><label class="answer-option"><input type="radio" name="c4" value="c"> delivery</label><label class="answer-option"><input type="radio" name="c4" value="d"> delivering</label></fieldset>
+<button type="submit" class="primary">Check class practice</button><p data-class-result role="status"></p>
+</form>
+<details><summary>Discuss the answers after checking</summary><p>1. <strong>on / at</strong> goes with a day and a clock time. 2. <strong>ours</strong> stands alone. 3. <strong>At three p.m.</strong> answers <em>What time?</em> 4. <strong>delivery schedule</strong> is the noun phrase.</p><p>Now give your own answer to the listening question with a different time.</p></details>
+<div class="stage-footer"><button type="button" data-open-stage="supplier-call">← Supplier call</button><a class="outline" href="./lesson-3.html?view=homework">Open Homework →</a></div></section>
       
     </div>
     <div id="homework" hidden="">
