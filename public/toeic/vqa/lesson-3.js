@@ -17,13 +17,105 @@ const reading = [
   { prompt: 'Please contact the supplier to confirm the ___ date.', options: ['delivered', 'delivering', 'deliver', 'delivery'], key: 3, why: 'Delivery date is the noun phrase for the day an order arrives.' },
 ];
 
+const workPhrases = [
+  ['purchase order', 'đơn đặt hàng', 'Could you check purchase order PO-309?'],
+  ['check the order status', 'kiểm tra tình trạng đơn hàng', 'Could you check the order status for me?'],
+  ['confirm the delivery date', 'xác nhận ngày giao hàng', 'I’m calling to confirm the delivery date.'],
+  ['confirm the quantity', 'xác nhận số lượng', 'Could you confirm the quantity?'],
+  ['due on Friday', 'dự kiến giao vào thứ Sáu', 'Our order is due on Friday morning.'],
+  ['reschedule the delivery', 'đổi lịch giao hàng', 'Can we reschedule the delivery for Monday?'],
+  ['Did you say two p.m.?', 'Bạn vừa nói 2 giờ chiều phải không?', 'Sorry, did you say two p.m.?'],
+  ['Just to confirm', 'Để mình xác nhận lại', 'Just to confirm, that’s Friday at two p.m.'],
+];
+
+const quickResponses = [
+  ['Supplier: Is PO-308 yours?', 'No, that’s theirs. Ours is PO-309.'],
+  ['Supplier: When is PO-307 due?', 'It’s due on Monday, December fourteenth, at nine a.m.'],
+  ['Supplier: Which order is due on Friday morning?', 'PO-309 is due on Friday morning.'],
+  ['New colleague: What do you usually do before a delivery?', 'I usually check the order status and confirm the delivery date.'],
+  ['Supplier: We can deliver at two thirty. You did not hear the time clearly.', 'Sorry, did you say two thirty?'],
+  ['Supplier: 500 pieces on Friday at 2 p.m. Read these details back.', 'Just to confirm, five hundred pieces on Friday at two p.m.'],
+];
+
 const mode = new URLSearchParams(location.search).get('view') === 'homework' ? 'homework' : 'classroom';
 document.querySelector('#classroom').hidden = mode !== 'classroom';
 document.querySelector('#homework').hidden = mode !== 'homework';
 const activeLink = document.querySelector(mode === 'homework' ? '#home-link' : '#class-link');
 activeLink.setAttribute('aria-current', 'page');
 activeLink.style.background = 'var(--lesson-accent)';
-if (mode === 'homework') setUpHomework();
+if (mode === 'homework') {
+  setUpHomework();
+  const group = [...document.querySelectorAll('.home-group')].find(item => '#' + item.id === location.hash);
+  if (group) {
+    group.open = true;
+    group.scrollIntoView();
+  }
+} else {
+  setUpLesson();
+}
+
+function setUpLesson() {
+  const cards = document.querySelector('#phrase-cards');
+  cards.innerHTML = workPhrases.map(([phrase, meaning, example], i) => `
+    <article class="learning-card">
+      <h3>${phrase}</h3>
+      <p lang="vi">${meaning}</p>
+      <p><em>${example}</em></p>
+      <button type="button" data-phrase="${i}" aria-label="Listen to ${phrase}">🔊</button>
+    </article>`).join('');
+  cards.addEventListener('click', event => {
+    const speaker = event.target.closest('[data-phrase]');
+    if (speaker) window.vqaVoice?.play(workPhrases[Number(speaker.dataset.phrase)][0]);
+  });
+
+  const steps = [...document.querySelectorAll('[data-stage]')];
+  const panels = [...document.querySelectorAll('[data-lesson-panel]')];
+  function selectStage(id, focus = false) {
+    if (!steps.some(button => button.dataset.stage === id)) return;
+    window.vqaVoice?.stop();
+    for (const panel of panels) panel.hidden = panel.id !== id;
+    for (const button of steps) {
+      const active = button.dataset.stage === id;
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', String(active));
+    }
+    if (focus) {
+      const heading = document.getElementById(id).querySelector('h2');
+      heading.tabIndex = -1;
+      heading.focus();
+    }
+  }
+  for (const button of steps) button.addEventListener('click', () => selectStage(button.dataset.stage, true));
+  for (const button of document.querySelectorAll('[data-open-stage]')) {
+    button.addEventListener('click', () => selectStage(button.dataset.openStage, true));
+  }
+  selectStage('phrases');
+
+  const prompt = document.querySelector('#response-prompt');
+  const model = document.querySelector('#response-model');
+  const counter = document.querySelector('#response-number');
+  const reveal = document.querySelector('#response-reveal');
+  const previous = document.querySelector('#response-prev');
+  const next = document.querySelector('#response-next');
+  let current = 0;
+  const renderPrompt = () => {
+    [prompt.textContent, model.textContent] = quickResponses[current];
+    counter.textContent = `${current + 1} / ${quickResponses.length}`;
+    model.hidden = true;
+    reveal.textContent = 'Show model';
+    reveal.setAttribute('aria-expanded', 'false');
+    previous.disabled = current === 0;
+    next.disabled = current === quickResponses.length - 1;
+  };
+  reveal.addEventListener('click', () => {
+    model.hidden = !model.hidden;
+    reveal.textContent = model.hidden ? 'Show model' : 'Hide model';
+    reveal.setAttribute('aria-expanded', String(!model.hidden));
+  });
+  previous.addEventListener('click', () => { current -= 1; renderPrompt(); });
+  next.addEventListener('click', () => { current += 1; renderPrompt(); });
+  renderPrompt();
+}
 
 function setUpHomework() {
   const storageKey = 'vqa-lesson-3-homework-v1';
@@ -153,9 +245,12 @@ function setUpHomework() {
     const missing = rows.find(row => !Number.isInteger(saved.answers[row.id]));
     if (missing) {
       score.textContent = `Choose an answer for question ${missing.id} before checking.`;
-      form.querySelector(`[name="q${missing.id}"]`).focus();
+      const input = form.querySelector(`[name="q${missing.id}"]`);
+      input.closest('details').open = true;
+      input.focus();
       return;
     }
+    for (const group of form.querySelectorAll('.home-group')) group.open = true;
     saved.checked = true;
     save();
     showScore();

@@ -27,8 +27,8 @@
     .lesson-three .scroller table { min-width: 470px; }
     .lesson-three .skip-link { text-decoration: underline; text-underline-offset: 3px; }
   </style>
-  <script defer="" src="./lesson-3.js"></script>
-</head>
+  <script defer="" src="./lesson-3.js?v=3"></script>
+<link rel="stylesheet" href="./lesson-cards.css"></head>
 <body>
 <header class="topbar"><a class="brand" href="/#/home">Study with Jade <span>୨ৎ</span></a></header>
 <main class="shell vqa-lesson-page lesson-three">
@@ -46,64 +46,36 @@
     <a class="outline" id="home-link" href="./lesson-3.html?view=homework">Homework</a>
   </nav>
   <div id="app">
-    <div id="classroom">
-      
-      <section id="diagnostic">
-        <h2>Check what you remember</h2>
-        
-        <ol>
+    <div id="classroom"><nav id="lesson-stages" class="stage-nav" aria-label="Lesson stages"><button type="button" data-stage="phrases" aria-controls="phrases">Work phrases</button><button type="button" data-stage="review" aria-controls="review">Grammar</button><button type="button" data-stage="drills" aria-controls="drills">Quick responses</button><button type="button" data-stage="supplier-call" aria-controls="supplier-call">Supplier call</button><button type="button" data-stage="toeic" aria-controls="toeic">TOEIC</button></nav><section id="phrases" data-lesson-panel=""><p id="vqaVoiceStatus" role="status"></p><h2>Work phrases</h2><p>Use these phrases when you check an order or call a supplier.</p><div id="phrase-cards" class="card-grid"></div><details><summary>Quick check from Lessons 1–2</summary><ol>
           <li>What do you do? What are you responsible for?</li>
           <li>What do you usually do in the morning? Who do you contact to confirm delivery dates?</li>
           <li>Look at <strong>Friday, December 18</strong>. What day is it? What’s the date?</li>
           <li>Say it another way: “This is my order. This order is …”</li>
           <li>Complete it aloud: “The delivery is … Friday … 10 a.m.”</li>
           <li>“I check emails … the morning. I have a meeting … Friday morning.”</li>
-        </ol>
-        
-      </section>
-      <section id="review">
-        <h2>Review and say it again</h2>
-        
-        <ul>
-          <li><strong>Day → date → both:</strong> Friday → December eighteenth → Friday, December eighteenth. Repeat with the fourteenth, sixteenth, twenty-first and twenty-third.</li>
-          <li><strong>Time:</strong> at 9 a.m. · on Monday · on December 14 · on Friday morning · in December · in the morning.</li>
-          <li><strong>Whose?</strong> my → mine · your → yours · his → his · her → hers · our → ours · their → theirs.</li>
-          <li><strong>Before a noun:</strong> Is this <em>your order</em>? <strong>Standing alone:</strong> Is this order <em>yours</em>?</li>
-        </ul>
-        <div class="hint">Say both versions: <strong>This is our order. This order is ours.</strong><br>Now use <em>their documents</em>, <em>her shipment</em> and <em>my order</em>.</div>
-      </section>
-      <section id="drills">
-        <h2>Ask about the delivery schedule</h2>
-        <div class="scroller" tabindex="0" aria-label="Delivery schedule">
-          <table>
-            <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Delivery</th></tr></thead>
-            <tbody>
-              <tr><td>PO-307</td><td>Our team</td><td>Monday, December 14 · 9 a.m.</td></tr>
-              <tr><td>PO-308</td><td>Another customer</td><td>Wednesday, December 16 · 2 p.m.</td></tr>
-              <tr><td>PO-309</td><td>Our team</td><td>Friday, December 18 · 10 a.m.</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <ol>
-          <li>Is PO-308 ours?</li><li>When is PO-307 due?</li>
-          <li>Which order is due on Friday morning?</li>
-          <li>What do you usually do before a delivery?</li>
-        </ol>
-        
-      </section>
-      <section id="information-gap">
-        <h2>Fill in the missing order details</h2>
-        <p><strong>Learner card.</strong> PO-315 is your order. Quantity: 300 pieces. Find the delivery day, date and time. Then check whose order PO-316 is.</p>
-        <p>Ask the supplier, write down the missing details, and read them back in one sentence.</p>
-        <div class="hint">When is PO-315 due? · Is PO-316 ours? · Did you say …? · Just to confirm, …</div>
-        
-      </section>
-      <section id="supplier-call">
-        <h2>Role-play a supplier call</h2>
-        <p><strong>Your order:</strong> PO-309 · 500 pieces · Friday, December 18 at 10 a.m. You need to confirm the details. The supplier is looking at a different order.</p>
-        <div class="hint">I’m calling about our order. · That’s theirs. Ours is … · Did you say …? · Just to confirm, …</div>
-        
-        <details><summary>Model call</summary>
+        </ol></details><div class="stage-footer"><button class="primary" type="button" data-open-stage="review">Grammar →</button></div></section>
+      
+      
+      <section id="review" data-lesson-panel="" hidden=""><h2>Grammar for delivery calls</h2>
+<div class="card-grid">
+  <article class="learning-card"><h3>Day and date</h3><p><strong>What day?</strong> Friday.</p><p><strong>What date?</strong> December eighteenth.</p><p>Say both: <em>Friday, December eighteenth.</em></p></article>
+  <article class="learning-card"><h3>At, on, in</h3><p><strong>at</strong> 10 a.m. · <strong>on</strong> Friday morning</p><p><strong>in</strong> December · <strong>in</strong> the morning</p><p><em>We can deliver on Friday morning at ten.</em></p></article>
+  <article class="learning-card"><h3>Whose order?</h3><p><strong>our order</strong> → <strong>ours</strong></p><p>my → mine · your → yours · his → his · her → hers · their → theirs</p><p><em>This is our order. This order is ours.</em></p></article>
+</div>
+<div class="compact-task"><strong>Say it two ways</strong><p>Start with “These are their documents.” Now finish: “These documents are …”</p><details><summary>Check model</summary><p>These documents are theirs.</p></details></div><div class="stage-footer"><button type="button" data-open-stage="phrases">← Work phrases</button><button class="primary" type="button" data-open-stage="drills">Quick responses →</button></div></section>
+      <section id="drills" data-lesson-panel="" hidden=""><h2>Quick responses</h2><p>Use the delivery cards. Answer aloud before revealing the model.</p>
+<div class="card-grid"><article class="learning-card"><h3>PO-307</h3><p>Our team</p><p><strong>Monday, December 14 · 9 a.m.</strong></p></article><article class="learning-card"><h3>PO-308</h3><p>Another customer</p><p><strong>Wednesday, December 16 · 2 p.m.</strong></p></article><article class="learning-card"><h3>PO-309</h3><p>Our team</p><p><strong>Friday, December 18 · 10 a.m.</strong></p></article></div>
+<div class="compact-task" id="response-drill">
+  <span class="card-label" id="response-number"></span>
+  <p id="response-prompt" aria-live="polite"></p>
+  <p id="response-model" hidden=""></p>
+  <div class="row"><button id="response-prev" type="button">Previous</button><button id="response-reveal" type="button" class="primary" aria-controls="response-model" aria-expanded="false">Show model</button><button id="response-next" type="button">Next</button></div>
+</div><div class="stage-footer"><button type="button" data-open-stage="review">← Grammar</button><button class="primary" type="button" data-open-stage="supplier-call">Supplier call →</button></div></section>
+      
+      <section id="supplier-call" data-lesson-panel="" hidden=""><h2>Supplier call</h2><div class="card-grid">
+<article class="learning-card"><h3>Find missing details</h3><p><strong>PO-315 · 300 pieces</strong></p><p>Find the delivery day, date and time. Check whether PO-316 is ours.</p><p><em>When is PO-315 due? Is PO-316 ours?</em></p></article>
+<article class="learning-card"><h3>Confirm a new time</h3><p><strong>PO-309 · 500 pieces</strong></p><p>Old slot: Friday, December 18 at 10 a.m. The supplier has a different order on screen. Confirm the order and the new delivery time.</p><p><em>Did you say …? Just to confirm, …</em></p></article>
+</div><details><summary>Model call</summary>
           
           <p><strong>Learner:</strong> Hi, I’m calling about our order, PO-309. Could you check the delivery time for me?</p>
           <p><strong>Supplier:</strong> Sure. I have PO-308 here. Is that yours?</p>
@@ -114,38 +86,28 @@
           <p><strong>Learner:</strong> Just to confirm, five hundred pieces on Friday, December eighteenth, at two p.m. Thank you.</p>
           
         </details>
-      </section>
-      <section id="toeic">
-        <h2>TOEIC bridge</h2>
-        <p><strong>Part 2.</strong> Try the two listening questions in <a class="skip-link" href="./lesson-3.html?view=homework">Homework</a>.</p>
-        
-        <h3>Part 5</h3>
-        <ol>
-          <li>The supplier will deliver the goods ___ Friday morning. <strong>A.</strong> at <strong>B.</strong> on <strong>C.</strong> in <strong>D.</strong> until</li>
-          <li>PO-309 is our order. PO-308 is ___. <strong>A.</strong> they <strong>B.</strong> them <strong>C.</strong> their <strong>D.</strong> theirs</li>
-        </ol>
-        
-      </section>
-      <section id="exit">
-        <h2>Confirm it in one sentence</h2>
-        <p>Your supplier moves PO-309 to Monday, December 21 at 9:30 a.m. Say whose order it is and read back the quantity, day, date and time.</p>
-        
-      </section>
+<div class="compact-task"><strong>Final read-back</strong><p>Your supplier moves PO-309 to Monday, December 21 at 9:30 a.m. Say whose order it is and repeat the quantity, day, date and time.</p></div><div class="stage-footer"><button type="button" data-open-stage="drills">← Quick responses</button><button class="primary" type="button" data-open-stage="toeic">TOEIC →</button></div></section>
+      <section id="toeic" data-lesson-panel="" hidden=""><h2>From supplier calls to TOEIC</h2>
+<div class="card-grid">
+  <article class="learning-card"><h3>Part 2 · Listen for the request</h3><p><strong>When?</strong> Listen for a day or time. <strong>Is this yours?</strong> Listen for who owns the order.</p><a class="skip-link" href="./lesson-3.html?view=homework#listening-practice">Try the listening questions</a></article>
+  <article class="learning-card"><h3>Part 5 · Check what follows</h3><p><strong>our</strong> + noun; <strong>ours</strong> stands alone. Match <strong>at</strong>, <strong>on</strong> and <strong>in</strong> to the time expression.</p><a class="skip-link" href="./lesson-3.html?view=homework#reading-practice">Try the grammar questions</a></article>
+</div><div class="stage-footer"><button type="button" data-open-stage="supplier-call">← Supplier call</button><a class="outline" href="./lesson-3.html?view=homework">Open Homework →</a></div></section>
+      
     </div>
     <div id="homework" hidden="">
       <section>
         <h2>Homework</h2>
         <p>Complete 12 questions, then practise the supplier call aloud. Your work is saved in this browser.</p>
         <form id="home-form">
-          <h3>Dates, time and possession</h3>
-          <div id="review-questions"></div>
-          <h3>TOEIC Part 2 · Listening</h3>
-          <p>Choose the best response. You have two complete plays per question. The script appears after checking.</p>
-          <button type="button" id="test-sound">Test audio</button>
-          <p id="sound-status" class="status-line" role="status"></p>
-          <div id="listening-questions"></div>
-          <h3>TOEIC Part 5 · Incomplete sentences</h3>
-          <div id="reading-questions"></div>
+          <details class="home-group" id="grammar-practice" open=""><summary>Dates, time and possession · 8 questions</summary><div id="review-questions"></div></details>
+          
+          <details class="home-group" id="listening-practice"><summary>TOEIC Part 2 · 2 listening questions</summary><p>Choose the best response. You have two complete plays per question. The script appears after checking.</p><button type="button" id="test-sound">Test audio</button><p id="sound-status" class="status-line" role="status"></p><div id="listening-questions"></div></details>
+          
+          
+          
+          
+          <details class="home-group" id="reading-practice"><summary>TOEIC Part 5 · 2 grammar questions</summary><div id="reading-questions"></div></details>
+          
           <button type="submit" class="primary">Check answers</button>
           <p id="home-score" class="status-line" role="status"></p>
         </form>
@@ -168,4 +130,5 @@
 </main>
 
 
-</body></html>
+
+<script src="./vqa-voice-index.js?v=3"></script><script src="./vqa-voice.js?v=2"></script></body></html>

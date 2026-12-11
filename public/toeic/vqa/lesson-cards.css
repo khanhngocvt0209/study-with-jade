@@ -1,0 +1,58 @@
+.vqa-lesson-page #vqaVoiceStatus:empty { display: none; }
+.vqa-lesson-page #app section { padding: clamp(15px, 3vw, 26px); }
+.vqa-lesson-page #app h2 { font-size: clamp(1.8rem, 4.5vw, 2.65rem); }
+.vqa-lesson-page #app h3 { font-size: clamp(1.35rem, 3vw, 1.72rem); }
+.vqa-lesson-page #app .card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 228px), 1fr));
+  gap: 12px;
+  margin-block: 14px;
+}
+.vqa-lesson-page #app .learning-card {
+  min-width: 0;
+  padding: 15px;
+  border-radius: 14px;
+  border: 1px solid var(--lesson-border);
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+.vqa-lesson-page #app .learning-card h3 { margin: 0 0 7px; }
+.vqa-lesson-page #app .learning-card p { margin-bottom: 7px; }
+.vqa-lesson-page #app .learning-card .row { margin-top: 10px; }
+.vqa-lesson-page #app .learning-card .row label { display: inline-flex; align-items: center; gap: 6px; }
+.vqa-lesson-page #app .learning-card :is(button, a) { flex-shrink: 0; }
+.vqa-lesson-page .card-label {
+  display: block;
+  margin-bottom: 5px;
+  font: 600 .82rem/1.35 system-ui, sans-serif;
+  color: var(--lesson-ink);
+}
+.vqa-lesson-page .compact-task {
+  max-width: 680px;
+  padding: clamp(12px, 3vw, 22px);
+  margin-block: 12px;
+  border-radius: 14px;
+  background: #f0f6fb;
+}
+.vqa-lesson-page .compact-task p { margin-bottom: 8px; }
+.vqa-lesson-page .practice-links { margin-top: 16px; }
+.vqa-lesson-page .practice-links a { display: inline-block; }
+.vqa-lesson-page #app .home-group { margin-block: 0 12px; background: #f5f8fb; }
+.vqa-lesson-page #app .home-group summary { padding: 4px 0; }
+.vqa-lesson-page .stage-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.vqa-lesson-page .stage-nav button { text-align: left; }
+.vqa-lesson-page #app .stage-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+}
+@media (max-width: 550px) {
+  .vqa-lesson-page .stage-nav { display: grid; grid-template-columns: 1fr 1fr; }
+  .vqa-lesson-page .stage-nav button { padding-inline: 10px; }
+}
