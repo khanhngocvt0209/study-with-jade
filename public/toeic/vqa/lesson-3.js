@@ -103,6 +103,12 @@ function setUpLesson() {
     button.addEventListener('click', () => selectStage(button.dataset.openStage, true));
   }
   selectStage(steps.some(button => '#' + button.dataset.stage === location.hash) ? location.hash.slice(1) : 'phrases');
+  const practiceAudio = [...document.querySelectorAll('#classroom audio[controls]')];
+  for (const track of practiceAudio) {
+    track.addEventListener('play', () => {
+      for (const other of practiceAudio) if (other !== track) other.pause();
+    });
+  }
   for (const quiz of document.querySelectorAll('[data-class-quiz]')) {
     quiz.addEventListener('submit', event => {
       event.preventDefault();
