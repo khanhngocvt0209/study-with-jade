@@ -26,9 +26,27 @@ export function setupTeacherStudio(supabase,{getSession,getProfile}){
   const lessonsHtml=()=>lessons.map(x=>'<article class="record"><h4>'+safe(x.title)+'</h4><p>Lesson '+(x.lesson_number??'—')+' · '+safe(x.skill)+' · '+(x.published?'Published':'Draft')+'</p></article>').join('');
   function draw(){
     root.innerHTML='<div class="detail-head"><div><p class="eyebrow">FOR JADE ONLY</p><h2>Teacher Center</h2><a class="cta" href="#/toeic/assignments">Upload test & assign to students ↗</a></div><button class="outline" id="teacherClose">Close ×</button></div>'+counts()+journalPreviewHtml()+
+    '<details class="record" id="vqaTeacherPlan"><summary>VQA Lesson 3 · Giáo án 90 phút</summary><p><a href="/toeic/vqa/lesson-3">Open the student lesson ↗</a></p><div data-plan-content aria-live="polite"></div></details>'+
     '<div class="teacher-columns"><div><h3>Student roster</h3><p class="muted">Students may sign up themselves, or the teacher can invite them. The teacher reviews registration requests and links each account to its correct learner profile.</p>'+rosterHtml()+
     '<details><summary>+ Add student profile</summary><form id="newStudent" class="form-inline"><label>Student name<input name="display_name" maxlength="120" required></label><label>Placement score (optional)<input name="baseline_score" type="number" min="0" max="990"></label><label class="full">Teacher notes<textarea name="notes" rows="2"></textarea></label><button class="cta">Create learner profile</button></form></details></div><div><h3>Learning content</h3>'+lessonsHtml()+'<details open><summary>+ Create TOEIC lesson</summary><form id="newLesson" class="form-inline"><label>Lesson title<input name="title" maxlength="160" required></label><label>Lesson number<input name="lesson_number" type="number" min="1"></label><label>Skill<input name="skill" placeholder="Grammar / Listening" required></label><label>Lesson date<input name="lesson_date" type="date"></label><label class="full">Overview<textarea name="summary" rows="3"></textarea></label><label class="full"><input type="checkbox" name="published"> Publish to assigned students</label><button class="cta">Save lesson</button></form></details>'+
     '<details><summary>Assign published lesson</summary><form id="assignLesson" class="form-inline"><label>Lesson<select name="lesson_id" required>'+lessons.map(l=>'<option value="'+safe(l.id)+'">'+safe(l.title)+'</option>').join('')+'</select></label><label>Student account<select name="student_id" required>'+accounts.map(a=>'<option value="'+safe(a.id)+'">'+safe(a.display_name)+'</option>').join('')+'</select></label><button class="cta">Assign lesson</button></form></details></div></div><p id="teacherMessage" role="status"></p>';
+    const planPanel = root.querySelector('#vqaTeacherPlan');
+    const planContent = planPanel.querySelector('[data-plan-content]');
+    planPanel.addEventListener('toggle', async () => {
+      if (!planPanel.open || planContent.dataset.state || !permit()) return;
+      planContent.dataset.state = 'loading';
+      planContent.textContent = 'Loading lesson plan…';
+      const { data, error } = await supabase.from('vqa_teacher_plans')
+        .select('content').eq('slug', 'lesson-3').maybeSingle();
+      if (!permit() || !planPanel.isConnected) return;
+      if (error || !data) {
+        delete planContent.dataset.state;
+        planContent.textContent = 'Unable to load the lesson plan. Close and reopen this section to retry.';
+        return;
+      }
+      planContent.dataset.state = 'ready';
+      planContent.innerHTML = data.content;
+    });
     root.querySelector('#teacherClose').onclick=()=>{location.hash='#/toeic'};
     root.querySelectorAll('[data-approve-account]').forEach(button=>button.onclick=async()=>{
       const id=button.dataset.approveAccount,select=root.querySelector('[data-assign-account="'+id+'"]');
@@ -70,5 +88,5 @@ export function setupTeacherStudio(supabase,{getSession,getProfile}){
   async function run(action){const out=root.querySelector('#teacherMessage');out.textContent='Saving...';try{assert();await action();await refresh();draw();root.querySelector('#teacherMessage').textContent='Saved successfully.'}catch(e){out.textContent='Unable to save: '+e.message}}
   async function open(){if(!permit())return;root.hidden=false;root.innerHTML='<p class="notice">Loading teacher dashboard...</p>';root.scrollIntoView({behavior:'smooth'});try{await refresh();draw()}catch(e){root.innerHTML='<p class="notice">Unable to load Teacher Center: '+safe(e.message)+'</p>'}}
   nav.onclick=()=>location.hash='#/toeic/teacher';feature.onclick=()=>location.hash='#/toeic/teacher';
-  return{sync(){const yes=permit();nav.hidden=!yes;feature.hidden=!yes;if(!yes)root.hidden=true},open};
+  return{sync(){const yes=permit();nav.hidden=!yes;feature.hidden=!yes;if(!yes){root.hidden=true;root.querySelector('#vqaTeacherPlan')?.remove()}},open};
 }
