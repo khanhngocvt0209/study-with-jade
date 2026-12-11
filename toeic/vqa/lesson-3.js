@@ -26,6 +26,18 @@ const workPhrases = [
   ['reschedule the delivery', 'đổi lịch giao hàng', 'Can we reschedule the delivery for Monday?'],
   ['Did you say two p.m.?', 'Bạn vừa nói 2 giờ chiều phải không?', 'Sorry, did you say two p.m.?'],
   ['Just to confirm', 'Để mình xác nhận lại', 'Just to confirm, that’s Friday at two p.m.'],
+  ["original delivery slot","khung giờ giao ban đầu","The original delivery slot was Tuesday at nine."],
+  ["new delivery slot","khung giờ giao mới","Does the new delivery slot work for your team?"],
+  ["move the delivery to Monday","dời lịch giao sang thứ Hai","Can we move the delivery to Monday?"],
+  ["push the delivery back","lùi lịch giao hàng","We need to push the delivery back by one day."],
+  ["bring the delivery forward","dời lịch giao lên sớm hơn","Could you bring the delivery forward to Thursday?"],
+  ["shipment","lô hàng","The shipment contains 300 cotton shirts."],
+  ["in stock","còn hàng","The blue shirts are in stock."],
+  ["delivery delay","việc giao hàng bị trễ","There is a delivery delay on PO-512."],
+  ["check with the supplier","hỏi lại nhà cung cấp","I’ll check with the supplier and get back to you."],
+  ["get back to you","phản hồi lại cho bạn","I’ll get back to you by noon."],
+  ["send a revised schedule","gửi lịch đã chỉnh sửa","Could you send a revised schedule today?"],
+  ["confirm in writing","xác nhận bằng văn bản","Please confirm the new time in writing."],
 ];
 
 const quickResponses = [
@@ -35,6 +47,7 @@ const quickResponses = [
   ['New colleague: What do you usually do before a delivery?', 'I usually check the order status and confirm the delivery date.'],
   ['Supplier: We can deliver at two thirty. You did not hear the time clearly.', 'Sorry, did you say two thirty?'],
   ['Supplier: 500 pieces on Friday at 2 p.m. Read these details back.', 'Just to confirm, five hundred pieces on Friday at two p.m.'],
+  ['Colleague: The supplier needs one more day. Ask for a revised schedule and a written confirmation.', 'Could you send a revised schedule and confirm the new time in writing?'],
 ];
 
 const mode = new URLSearchParams(location.search).get('view') === 'homework' ? 'homework' : 'classroom';
