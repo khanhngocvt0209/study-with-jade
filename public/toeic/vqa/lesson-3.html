@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf4">
+  <title>VQA Lesson 3 · Study with Jade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./lesson.css">
+  <style>
+    .lesson-three #app section { scroll-margin-top: 18px; }
+    .lesson-three #app :is(ol, ul) { margin-block: 0 12px; padding-inline-start: 1.5rem; }
+    .lesson-three #app li + li { margin-top: 6px; }
+    .lesson-three #app details { padding: 12px 15px; border-radius: 12px; background: #f1f6fb; margin-top: 12px; }
+    .lesson-three summary { cursor: pointer; font-weight: 600; }
+    .lesson-three details[open] summary { margin-bottom: 10px; }
+    .lesson-three #app fieldset { min-inline-size: 0; border: 0; padding: 0 0 12px; margin: 0 0 13px; border-bottom: 1px solid var(--lesson-border); }
+    .lesson-three #app legend { font-weight: 650; padding: 0; margin-bottom: 6px; }
+    .lesson-three #app .answer-option { display: inline-flex; align-items: baseline; gap: 6px; margin: 3px 14px 3px 0; }
+    .lesson-three #app .answer-option input { margin: 0; }
+    .lesson-three #app :is(.status-line, .feedback):empty { display: none; }
+    .lesson-three #app .status-line { margin: 8px 0; }
+    .lesson-three .home-checklist label { display: block; margin: 7px 0; }
+    .lesson-three .teacher-note { color: #3c535b; }
+    .lesson-three .scroller { overflow-x: auto; }
+    .lesson-three .scroller table { min-width: 470px; }
+    .lesson-three .skip-link { text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+  <script defer src="./lesson-3.js"></script>
+</head>
+<body>
+<header class="topbar"><a class="brand" href="/#/home">Study with Jade <span>୨ৎ</span></a></header>
+<main class="shell vqa-lesson-page lesson-three">
+  <nav class="vqa-breadcrumb" aria-label="Breadcrumb">
+    <a class="outline" href="./">← VQA lessons</a>
+    <a href="/#/toeic">TOEIC dashboard</a>
+  </nav>
+  <header class="vqa-lesson-hero">
+    <p class="eyebrow">VQA · WORKPLACE ENGLISH · LESSON 3</p>
+    <h1>Confirming Orders &amp; Delivery Dates</h1>
+    <p>Speak with a supplier, check whose order it is, and confirm the delivery date and time.</p>
+  </header>
+  <nav id="nav" aria-label="Lesson views">
+    <a class="outline" id="class-link" href="./lesson-3.html">In class · 90 min</a>
+    <a class="outline" id="home-link" href="./lesson-3.html?view=homework">Homework</a>
+  </nav>
+  <div id="app">
+    <div id="classroom">
+      <section lang="vi" aria-labelledby="plan-title">
+        <h2 id="plan-title">Giáo án 1:1 · 90 phút</h2>
+        <p>Đích buổi học: học viên tự gọi nhà cung cấp, kiểm tra mã đơn và chủ đơn, hỏi lại giờ khi cần, rồi nhắc đủ số lượng, thứ, ngày và giờ giao.</p>
+        <ul class="teacher-note">
+          <li><a class="skip-link" href="#diagnostic">0–10′ · Dò bài cũ</a></li>
+          <li><a class="skip-link" href="#review">10–25′ · Ôn theo lỗi vừa dò</a></li>
+          <li><a class="skip-link" href="#drills">25–40′ · Hỏi đáp theo lịch</a></li>
+          <li><a class="skip-link" href="#information-gap">40–55′ · Hỏi để điền lịch còn thiếu</a></li>
+          <li><a class="skip-link" href="#supplier-call">55–75′ · Gọi nhà cung cấp hai lượt</a></li>
+          <li><a class="skip-link" href="#toeic">75–85′ · TOEIC Part 2 và Part 5</a></li>
+          <li><a class="skip-link" href="#exit">85–90′ · Nói lại và giao homework</a></li>
+        </ul>
+      </section>
+      <section id="diagnostic">
+        <h2>Check what you remember</h2>
+        <p lang="vi" class="teacher-note">Hỏi miệng trước khi mở đáp án. Với mỗi mục, ghi <em>tự nói được / cần gợi ý / cần ôn</em>.</p>
+        <ol>
+          <li>What do you do? What are you responsible for?</li>
+          <li>What do you usually do in the morning? Who do you contact to confirm delivery dates?</li>
+          <li>Look at <strong>Friday, December 18</strong>. What day is it? What’s the date?</li>
+          <li>Say it another way: “This is my order. This order is …”</li>
+          <li>Complete it aloud: “The delivery is … Friday … 10 a.m.”</li>
+          <li>“I check emails … the morning. I have a meeting … Friday morning.”</li>
+        </ol>
+        <details><summary>Teacher answers</summary>
+          <ol>
+            <li>I work as a merchandiser. I’m responsible for handling customer orders.</li>
+            <li>I usually check my emails and review new purchase orders. I contact suppliers.</li>
+            <li>It’s Friday. It’s December eighteenth.</li>
+            <li>Mine.</li><li>On Friday at 10 a.m.</li><li>In the morning. On Friday morning.</li>
+          </ol>
+        </details>
+      </section>
+      <section id="review">
+        <h2>Review and say it again</h2>
+        <p lang="vi" class="teacher-note">Học viên nói theo mẫu một lần, sau đó thay dữ kiện và nói lại. Dành nhiều thời gian hơn cho điểm vừa sai.</p>
+        <ul>
+          <li><strong>Day → date → both:</strong> Friday → December eighteenth → Friday, December eighteenth. Repeat with the fourteenth, sixteenth, twenty-first and twenty-third.</li>
+          <li><strong>Time:</strong> at 9 a.m. · on Monday · on December 14 · on Friday morning · in December · in the morning.</li>
+          <li><strong>Whose?</strong> my → mine · your → yours · his → his · her → hers · our → ours · their → theirs.</li>
+          <li><strong>Before a noun:</strong> Is this <em>your order</em>? <strong>Standing alone:</strong> Is this order <em>yours</em>?</li>
+        </ul>
+        <div class="hint">Say both versions: <strong>This is our order. This order is ours.</strong><br>Now use <em>their documents</em>, <em>her shipment</em> and <em>my order</em>.</div>
+      </section>
+      <section id="drills">
+        <h2>Ask about the delivery schedule</h2>
+        <div class="scroller" tabindex="0" aria-label="Delivery schedule">
+          <table>
+            <thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Delivery</th></tr></thead>
+            <tbody>
+              <tr><td>PO-307</td><td>Our team</td><td>Monday, December 14 · 9 a.m.</td></tr>
+              <tr><td>PO-308</td><td>Another customer</td><td>Wednesday, December 16 · 2 p.m.</td></tr>
+              <tr><td>PO-309</td><td>Our team</td><td>Friday, December 18 · 10 a.m.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ol>
+          <li>Is PO-308 ours?</li><li>When is PO-307 due?</li>
+          <li>Which order is due on Friday morning?</li>
+          <li>What do you usually do before a delivery?</li>
+        </ol>
+        <p lang="vi" class="teacher-note">Lượt 1: GV hỏi, học viên trả lời đủ câu. Lượt 2: đổi vai. Lượt 3: chỉ chỉ vào một ô, học viên tự đặt câu hỏi phù hợp. Sửa ngắn và cho nói lại cả câu.</p>
+      </section>
+      <section id="information-gap">
+        <h2>Fill in the missing order details</h2>
+        <p><strong>Learner card.</strong> PO-315 is your order. Quantity: 300 pieces. Find the delivery day, date and time. Then check whose order PO-316 is.</p>
+        <p>Ask the supplier, write down the missing details, and read them back in one sentence.</p>
+        <div class="hint">When is PO-315 due? · Is PO-316 ours? · Did you say …? · Just to confirm, …</div>
+        <details lang="vi"><summary>Thẻ nhà cung cấp · GV xem riêng</summary>
+          <p>PO-315: 300 pieces, Monday, December 21 at 11 a.m. PO-316 belongs to another customer. Khi GV nói giờ, học viên phải hỏi lại ít nhất một lần và nhắc đủ dữ kiện.</p>
+        </details>
+      </section>
+      <section id="supplier-call">
+        <h2>Role-play a supplier call</h2>
+        <p><strong>Your order:</strong> PO-309 · 500 pieces · Friday, December 18 at 10 a.m. You need to confirm the details. The supplier is looking at a different order.</p>
+        <div class="hint">I’m calling about our order. · That’s theirs. Ours is … · Did you say …? · Just to confirm, …</div>
+        <p lang="vi" class="teacher-note">Lượt 1 (8′): cho nhìn mẫu, diễn hết cuộc gọi. Lượt 2 (8′): đóng mẫu, dùng dữ kiện mới, học viên tự gọi 60–90 giây. Góp ý và cho nói lại đoạn cần sửa (4′).</p>
+        <details><summary>Supplier card and model dialogue</summary>
+          <p><strong>Round 1:</strong> Start with PO-308, which belongs to another customer. Confirm PO-309 and 500 pieces. Change the time to 2 p.m. on the same day.</p>
+          <p><strong>Learner:</strong> Hi, I’m calling about our order, PO-309. Could you check the delivery time for me?</p>
+          <p><strong>Supplier:</strong> Sure. I have PO-308 here. Is that yours?</p>
+          <p><strong>Learner:</strong> No, that’s theirs. Ours is PO-309.</p>
+          <p><strong>Supplier:</strong> We can deliver on Friday, December eighteenth, at two p.m.</p>
+          <p><strong>Learner:</strong> Sorry, did you say two p.m.? Are we still receiving five hundred pieces?</p>
+          <p><strong>Supplier:</strong> Yes, that’s right.</p>
+          <p><strong>Learner:</strong> Just to confirm, five hundred pieces on Friday, December eighteenth, at two p.m. Thank you.</p>
+          <p><strong>Round 2:</strong> Keep PO-309 and 500 pieces. Move the delivery to Monday, December 21 at 9:30 a.m.</p>
+        </details>
+      </section>
+      <section id="toeic">
+        <h2>TOEIC bridge</h2>
+        <p><strong>Part 2.</strong> Listen to your teacher. Choose A, B or C, then say a complete answer of your own.</p>
+        <details><summary>Teacher script · Part 2</summary>
+          <ol>
+            <li>When will our shipment arrive? <strong>A.</strong> At two p.m. on Friday. <strong>B.</strong> On my desk. <strong>C.</strong> It’s theirs.</li>
+            <li>Is this purchase order yours? <strong>A.</strong> On Wednesday. <strong>B.</strong> No, ours is PO-309. <strong>C.</strong> Yes, at nine.</li>
+          </ol>
+        </details>
+        <h3>Part 5</h3>
+        <ol>
+          <li>The supplier will deliver the goods ___ Friday morning. <strong>A.</strong> at <strong>B.</strong> on <strong>C.</strong> in <strong>D.</strong> until</li>
+          <li>PO-309 is our order. PO-308 is ___. <strong>A.</strong> they <strong>B.</strong> them <strong>C.</strong> their <strong>D.</strong> theirs</li>
+        </ol>
+        <details><summary>Answer key</summary><p>Part 2: <strong>A, B</strong>. Part 5: <strong>B, D</strong>.</p></details>
+      </section>
+      <section id="exit">
+        <h2>Confirm it in one sentence</h2>
+        <p>Tell the supplier whose order PO-309 is and read back the updated quantity and delivery schedule.</p>
+        <p lang="vi" class="teacher-note">Kiểm tra học viên tự nói được mã đơn, chủ đơn, số lượng, ngày và giờ. Giao tab Homework và nhắc phần Speaking làm thành tiếng.</p>
+      </section>
+    </div>
+    <div id="homework" hidden>
+      <section>
+        <h2>Homework</h2>
+        <p>Complete 12 questions, then practise the supplier call aloud. Your work is saved in this browser.</p>
+        <form id="home-form">
+          <h3>Dates, time and possession</h3>
+          <div id="review-questions"></div>
+          <h3>TOEIC Part 2 · Listening</h3>
+          <p>Choose the best response. You have two complete plays per question. The script appears after checking.</p>
+          <button type="button" id="test-sound">Test audio</button>
+          <p id="sound-status" class="status-line" role="status"></p>
+          <div id="listening-questions"></div>
+          <h3>TOEIC Part 5 · Incomplete sentences</h3>
+          <div id="reading-questions"></div>
+          <button type="submit" class="primary">Check answers</button>
+          <p id="home-score" class="status-line" role="status"></p>
+        </form>
+      </section>
+      <section aria-labelledby="speaking-home">
+        <h2 id="speaking-home">Speaking homework</h2>
+        <p><strong>Your order:</strong> PO-410, 240 pieces. Your old slot was Wednesday morning. The supplier offers Wednesday, December 23 at 3:30 p.m., but first asks about PO-411, another customer’s order.</p>
+        <p>Say your side of the conversation aloud in 45–60 seconds. Ask the supplier to repeat the new time, then read back the final details.</p>
+        <details><summary>Compare with a model after speaking</summary>
+          <p>Hi, I’m calling about our order, PO-410. No, PO-411 is theirs. Ours is PO-410. Sorry, did you say three thirty p.m.? Just to confirm, two hundred and forty pieces on Wednesday, December twenty-third, at three thirty p.m. Thank you.</p>
+        </details>
+        <div class="home-checklist">
+          <label><input type="checkbox" data-speaking="order"> I said whose order it was and gave the correct order number.</label>
+          <label><input type="checkbox" data-speaking="clarify"> I asked the supplier to repeat or confirm the time.</label>
+          <label><input type="checkbox" data-speaking="readback"> I read back the quantity, day, date and time.</label>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+</body>
+</html>
