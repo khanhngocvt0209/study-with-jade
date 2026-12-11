@@ -57,12 +57,11 @@ if (mode === 'homework') {
 function setUpLesson() {
   const cards = document.querySelector('#phrase-cards');
   cards.innerHTML = workPhrases.map(([phrase, meaning, example], i) => `
-    <article class="learning-card">
-      <h3>${phrase}</h3>
-      <p lang="vi">${meaning}</p>
-      <p><em>${example}</em></p>
-      <button type="button" data-phrase="${i}" aria-label="Listen to ${phrase}">🔊</button>
-    </article>`).join('');
+    <tr>
+      <td>${i + 1}</td><th scope="row">${phrase}</th>
+      <td lang="vi">${meaning}</td><td>${example}</td>
+      <td><button type="button" data-phrase="${i}" aria-label="Listen to ${phrase}">🔊</button></td>
+    </tr>`).join('');
   cards.addEventListener('click', event => {
     const speaker = event.target.closest('[data-phrase]');
     if (speaker) window.vqaVoice?.play(workPhrases[Number(speaker.dataset.phrase)][0]);

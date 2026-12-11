@@ -56,3 +56,15 @@
   .vqa-lesson-page .stage-nav { display: grid; grid-template-columns: 1fr 1fr; }
   .vqa-lesson-page .stage-nav button { padding-inline: 10px; }
 }
+.vqa-lesson-page .vocabulary-list { overflow-x: auto; margin-block: 12px; }
+.vqa-lesson-page .vocabulary-list table { margin-top: 0; }
+.vqa-lesson-page .vocabulary-list th[scope="row"] { background: transparent; }
+.vqa-lesson-page .vocabulary-list tbody tr:nth-child(even) { background: #f7fafb; }
+.vqa-lesson-page .vocabulary-list td:first-child { font-variant-numeric: tabular-nums; }
+.vqa-lesson-page .vocabulary-list label { white-space: nowrap; }
+.vqa-lesson-page .vocabulary-list th[scope="col"]:last-child { width: 1%; }
+@media (max-width: 550px) {
+  .vqa-lesson-page .vocabulary-list td,
+  .vqa-lesson-page .vocabulary-list th { vertical-align: top; }
+  .lesson-three .vocabulary-list table { min-width: 450px; }
+}
