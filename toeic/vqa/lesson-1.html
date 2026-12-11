@@ -24,9 +24,8 @@
     <p id="vqaVoiceStatus" role="status"></p>
     <div id="app"></div>
   </main>
-  <audio id="vqaPhraseAudio" preload="none"></audio>
   <script src="./vqa-voice-index.js"></script>
-  <script src="./vqa-voice.js"></script>
+  <script src="./vqa-voice.js?v=2"></script>
   <script>
 const V=[['company','/ˈkʌmpəni/','công ty'],['department','/dɪˈpɑːtmənt/','phòng ban'],['position','/pəˈzɪʃən/','vị trí công việc'],['colleague','/ˈkɒliːɡ/','đồng nghiệp'],['manager','/ˈmænɪdʒə(r)/','quản lý'],['customer','/ˈkʌstəmə(r)/','khách hàng'],['supplier','/səˈplaɪə(r)/','nhà cung cấp'],['responsibility','/rɪˌspɒnsəˈbɪləti/','trách nhiệm'],['order','/ˈɔːdə(r)/','đơn hàng'],['deadline','/ˈdedlaɪn/','thời hạn'],... [['work for a company','làm việc cho một công ty'],['work in a department','làm việc tại một phòng ban'],['work as a merchandiser','làm nhân viên merchandising'],['handle customer orders','xử lý đơn hàng'],['check order details','kiểm tra thông tin đơn hàng'],['confirm an order','xác nhận đơn hàng'],['track orders','theo dõi đơn hàng'],['check emails','kiểm tra email'],['reply to emails','trả lời email'],['contact suppliers','liên hệ nhà cung cấp'],['communicate with customers','trao đổi với khách hàng'],['update customers','cập nhật thông tin cho khách hàng'],['attend meetings','tham gia cuộc họp'],['solve problems','giải quyết vấn đề'],['meet deadlines','đáp ứng thời hạn']].map(x=>[x[0],'',x[1]])];
 const S=[['I work as + job title.','I work as a merchandiser.'],['I work for + company.','I work for an international company.'],['I work in + department.','I work in the merchandising department.'],['My job is to + V.','My job is to handle customer orders.'],["I'm responsible for + V-ing.","I'm responsible for tracking orders."],['I usually + V.','I usually check emails in the morning.'],['I need to + V.','I need to contact suppliers every day.']];
