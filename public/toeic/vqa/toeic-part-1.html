@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TOEIC Part 1 · Photographs | Study with Jade</title>
+<style>
+:root{color-scheme:light;--ink:#1f303c;--muted:#465b6b;--accent:#236184;--tint:#eaf5fb;--line:#d9e6ee;--surface:#fff}
+*{box-sizing:border-box} body{margin:0;background:#f6fafc;color:var(--ink);font:16px/1.63 system-ui,sans-serif}
+main{width:min(100% - 2rem, 54rem);margin:auto;padding:2rem 0 4rem} header{padding:clamp(1rem,4vw,2.5rem);background:var(--tint);border:1px solid var(--line);border-radius:22px}
+h1,h2,h3,p{margin:0 0 .65rem} h1{font:700 clamp(2.1rem,6vw,3.65rem)/1.05 Georgia,serif} h2{font-size:1.38rem} header strong{color:var(--accent)}
+nav{display:flex;gap:.65rem;flex-wrap:wrap;margin:1.4rem 0} a{color:var(--accent)} nav a{padding:.42rem .85rem;border:1px solid var(--line);background:white;border-radius:22px;text-decoration:none}
+section{margin:1.4rem 0;padding:clamp(.85rem,3vw,1.45rem);background:var(--surface);border:1px solid var(--line);border-radius:16px;scroll-margin:1rem} small,.muted{color:var(--muted)}
+.patterns{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}.pattern{background:var(--tint);padding:.8rem;border-radius:10px}.pattern p{margin:0}
+.vocab{padding-left:1.6rem;columns:2;column-gap:2.4rem}.vocab li{break-inside:avoid;margin-bottom:.5rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}.vocab p{margin:0;font-size:.95rem}
+button{font:inherit;color:inherit;cursor:pointer;background:#fff;border:1px solid #a9c5d5;border-radius:10px;padding:.44rem .78rem} button:disabled{opacity:.62;cursor:default} button.play-word{padding:.23rem .47rem}
+button.primary{background:var(--accent);border-color:var(--accent);color:white}.photo{display:block;width:min(100%,650px);max-height:450px;object-fit:contain;margin:.5rem auto .8rem;background:#eff3f6;border-radius:9px}
+fieldset{margin:0;padding:.9rem;border:1px solid var(--line);border-radius:12px} legend{font-weight:700}.choices{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:.7rem 0}.choice{display:flex;align-items:center;justify-content:center;gap:.35rem;border:1px solid var(--line);border-radius:10px;min-height:44px}.choice:has(:checked){background:var(--tint);border-color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}.good{color:#146447}.feedback{border-top:1px solid var(--line);padding-top:.65rem}
+details{margin-top:1rem} summary{cursor:pointer;font-weight:700} :focus-visible{outline:3px solid #217ba7;outline-offset:3px} [hidden]{display:none!important} @media(max-width:580px){.vocab{columns:1}main{width:calc(100% - 1rem);padding-top:.5rem}}
+</style>
+</head>
+<body>
+<main>
+<p><a href="./">← VQA lessons</a></p>
+<header><p><strong>STUDY WITH JADE · TOEIC LISTENING</strong></p><h1>Part 1 · Photographs</h1><p>Nhìn ảnh, nghe bốn câu và chọn câu mô tả chính xác nhất. Sau khi nộp, tự mô tả lại ảnh bằng tiếng Anh.</p></header>
+<nav aria-label="Nội dung"><a href="#language">Cách làm &amp; ngữ pháp</a><a href="#vocab">Từ vựng</a><a href="#practice">Luyện 6 ảnh</a></nav>
+<section id="language">
+<h2>Cách làm</h2>
+<ol><li><strong>Trước khi nghe:</strong> nhìn người, đồ vật, hành động và vị trí. Nếu ảnh không có người, chú ý trạng thái và cách đồ vật được sắp xếp.</li><li><strong>Khi nghe:</strong> bắt chủ ngữ và động từ trước. Loại câu sai người, sai hành động, sai vị trí hoặc thêm chi tiết không thấy trong ảnh.</li><li><strong>Sau khi nộp:</strong> đọc transcript, giải thích một bẫy và nói một câu khác đúng với ảnh.</li></ol>
+<div class="patterns">
+<div class="pattern"><h3>Hành động</h3><p><strong>be + V-ing</strong></p><p>A worker is opening a drawer.</p></div>
+<div class="pattern"><h3>Trạng thái</h3><p><strong>be + V3</strong></p><p>Several folders are lined up on a shelf.</p></div>
+<div class="pattern"><h3>Bị động đang diễn ra</h3><p><strong>be being + V3</strong></p><p>A parcel is being weighed.</p></div>
+</div>
+<details><summary>Thử phân biệt trạng thái và hành động</summary><p>Một cửa sổ đang mở và không có ai chạm vào. Câu nào phù hợp?</p><p>A. The window is open. &nbsp; B. The window is being opened.</p><details><summary>Xem giải thích</summary><p><strong>A.</strong> <em>Is open</em> mô tả trạng thái. <em>Is being opened</em> yêu cầu thấy hành động mở cửa sổ đang diễn ra.</p></details></details>
+</section>
+<section id="vocab"><h2>20 từ và cụm từ theo ảnh</h2><p>Nghe từng cụm. Chọn một động từ và một cụm vị trí để đặt câu tả một cảnh bạn thường gặp.</p><ol class="vocab" id="word-list"></ol><p id="word-status" role="status"></p></section>
+<section id="practice">
+<h2>Luyện 6 ảnh</h2>
+<p>Mỗi ảnh có một lượt nghe. Phương án được đọc trong audio. Sau khi nộp, bạn có thể nghe lại và xem giải thích.</p>
+<div id="exercise"><p class="muted" id="position"></p><img id="photo" class="photo" alt="" width="640" height="480">
+<button type="button" class="primary" id="listen">Nghe A–D</button>
+<p id="audio-status" role="status"></p>
+<fieldset><legend>Chọn đáp án</legend><div class="choices" id="choices"></div></fieldset>
+<p id="feedback" class="feedback" hidden></p>
+<div class="controls"><button type="button" id="previous">Câu trước</button><button type="button" id="next">Câu sau</button><button type="button" class="primary" id="submit">Nộp bài</button></div>
+</div><p id="result" role="status"></p><div id="review" hidden></div>
+</section>
+<details><summary>Gợi ý dạy 1:1 · 45 phút</summary><p>8 phút nhận diện hành động và vị trí. 10 phút từ vựng theo nhóm cảnh. 7 phút phân biệt hành động, trạng thái và bị động. 10 phút làm 6 ảnh. 10 phút chữa bẫy và nói lại 2 ảnh.</p></details>
+</main>
+<script>
+const content = {"vocab": [{"en": "seal a carton", "vi": "dán kín thùng carton", "clip": "./part-1-word-1.mp3"}, {"en": "pack an order", "vi": "đóng gói đơn hàng", "clip": "./part-1-word-2.mp3"}, {"en": "stack boxes", "vi": "xếp chồng các thùng", "clip": "./part-1-word-3.mp3"}, {"en": "load a trolley", "vi": "xếp đồ lên xe đẩy", "clip": "./part-1-word-4.mp3"}, {"en": "shelving", "vi": "hệ thống kệ", "clip": "./part-1-word-5.mp3"}, {"en": "review a document", "vi": "xem lại tài liệu", "clip": "./part-1-word-6.mp3"}, {"en": "point to a page", "vi": "chỉ vào một trang giấy", "clip": "./part-1-word-7.mp3"}, {"en": "look down at some papers", "vi": "nhìn xuống giấy tờ", "clip": "./part-1-word-8.mp3"}, {"en": "be seated at a table", "vi": "đang ngồi tại bàn", "clip": "./part-1-word-9.mp3"}, {"en": "be spread across a table", "vi": "được trải trên mặt bàn", "clip": "./part-1-word-10.mp3"}, {"en": "pull a suitcase", "vi": "kéo va-li", "clip": "./part-1-word-11.mp3"}, {"en": "walk through a concourse", "vi": "đi qua sảnh lớn", "clip": "./part-1-word-12.mp3"}, {"en": "stand near an entrance", "vi": "đứng gần lối vào", "clip": "./part-1-word-13.mp3"}, {"en": "sit on a bench", "vi": "ngồi trên ghế băng", "clip": "./part-1-word-14.mp3"}, {"en": "a patio", "vi": "khu sân ngoài trời", "clip": "./part-1-word-15.mp3"}, {"en": "an open parasol", "vi": "ô che nắng đang mở", "clip": "./part-1-word-16.mp3"}, {"en": "be arranged around a table", "vi": "được bố trí quanh bàn", "clip": "./part-1-word-17.mp3"}, {"en": "be stacked on shelves", "vi": "được xếp chồng trên các kệ", "clip": "./part-1-word-18.mp3"}, {"en": "a bicycle rack", "vi": "giá để xe đạp", "clip": "./part-1-word-19.mp3"}, {"en": "be parked side by side", "vi": "được đỗ cạnh nhau", "clip": "./part-1-word-20.mp3"}], "questions": [{"options": ["A woman is climbing a ladder.", "A woman is sealing a carton.", "A man is pushing a trolley.", "Some cartons are being carried out of the room."], "key": 1, "why": "Tay người phụ nữ đang dùng dụng cụ dán băng keo lên thùng. Động từ cần nghe là seal.", "image": "./part-1-photo-1.jpg", "clip": "./part-1-listening-1.mp3"}, {"options": ["Two people are reviewing some documents.", "A man is talking on his mobile phone.", "A woman is carrying a chair.", "Some people are standing beside the table."], "key": 0, "why": "Hai người đang ngồi nhìn tài liệu trên bàn. Các phương án còn lại đổi động tác hoặc tư thế.", "image": "./part-1-photo-2.jpg", "clip": "./part-1-listening-2.mp3"}, {"options": ["Some dishes have been placed on the tables.", "A waiter is wiping a table.", "Some parasols are open above the tables.", "Some chairs are stacked against a wall."], "key": 2, "why": "Các ô che đang mở phía trên bàn. Không có người phục vụ hoặc đĩa trên bàn.", "image": "./part-1-photo-3.jpg", "clip": "./part-1-listening-3.mp3"}, {"options": ["A man is leaning against a wall.", "A man is walking up some stairs.", "A man has put a suitcase on a bench.", "A man is pulling a suitcase."], "key": 3, "why": "Người đàn ông đang kéo va-li có tay cầm. Động từ pull phân biệt với các động tác còn lại.", "image": "./part-1-photo-4.jpg", "clip": "./part-1-listening-4.mp3"}, {"options": ["Some boxes are stacked on shelves.", "A worker is opening a carton.", "Some boxes are blocking the aisle.", "The shelves are completely empty."], "key": 0, "why": "Các thùng nằm trên kệ và lối đi trống. Are stacked diễn tả trạng thái nhìn thấy.", "image": "./part-1-photo-5.jpg", "clip": "./part-1-listening-5.mp3"}, {"options": ["Some cyclists are riding past the building.", "A bicycle is being lifted into a van.", "Several bicycles are parked side by side.", "Some boxes are lined up outside the building."], "key": 2, "why": "Các xe đang đỗ cạnh nhau, nên dùng are parked. Being lifted chỉ hành động đang xảy ra.", "image": "./part-1-photo-6.jpg", "clip": "./part-1-listening-6.mp3"}]};
+const byId = (id) => document.getElementById(id);
+const choiceLetters = 'ABCD';
+const storageKey = 'jade-toeic-part1-photographs-v1';
+let state = {answers:{}, heard:{}, graded:false};
+try { const saved = JSON.parse(localStorage.getItem(storageKey)); if (saved?.answers && saved?.heard) state=saved; } catch {}
+function save() { try {localStorage.setItem(storageKey,JSON.stringify(state));} catch {} }
+let index = 0;
+let track;
+let playing = false;
+const questions = content.questions;
+const listenButton = byId('listen');
+const status = byId('audio-status');
+const list = byId('word-list');
+for(const {en,vi,clip} of content.vocab){
+  const row=document.createElement('li');
+  const button=document.createElement('button');
+  button.type='button'; button.className='play-word'; button.textContent='🔊'; button.setAttribute('aria-label','Nghe '+en);
+  const heading=document.createElement('strong'); heading.lang='en'; heading.textContent=en+' ';
+  const translation=document.createElement('p'); translation.textContent=vi;
+  row.append(heading,button,translation); list.append(row);
+  button.addEventListener('click',()=>{
+    if(playing) return;
+    track?.pause(); track=new Audio(clip);
+    byId('word-status').textContent='';
+    track.play().catch(()=>{byId('word-status').textContent='Audio chưa phát được. Bạn có thể thử lại.';});
+  });
+}
+const choices=byId('choices');
+for(const [value,letter] of Array.from(choiceLetters).entries()){
+  const label=document.createElement('label'); label.className='choice';
+  const input=document.createElement('input');input.type='radio';input.name='answer';input.value=value;
+  label.append(input,letter); choices.append(label);
+  input.addEventListener('change',()=>{if(!state.graded){state.answers[index]=value;save();}});
+}
+function render(){
+  const q=questions[index];
+  const photo=byId('photo');photo.src=q.image;
+  photo.alt='Ảnh câu '+(index+1);
+  byId('position').textContent='Câu '+(index+1)+' / '+questions.length;
+  listenButton.disabled=playing || (state.heard[index]===true && !state.graded);
+  listenButton.textContent=playing?'Đang phát…':state.graded?'Nghe lại A–D':state.heard[index]?'Đã nghe':'Nghe A–D';
+  byId('previous').disabled=index===0 || playing;
+  byId('next').disabled=index===questions.length-1 || playing;
+  byId('submit').disabled=playing;
+  byId('submit').hidden=state.graded;
+  for(const input of choices.querySelectorAll('input')){
+    input.checked=state.answers[index]===Number(input.value);input.disabled=state.graded;
+  }
+  const feedback=byId('feedback');
+  feedback.hidden=!state.graded;
+  if(state.graded) feedback.textContent='Đáp án '+choiceLetters[q.key]+'. '+q.why;
+}
+function go(i){
+  index=i;status.textContent='';render();
+  byId('position').scrollIntoView({block:'start'});
+}
+listenButton.addEventListener('click',()=>{
+  if(playing || (!state.graded && state.heard[index])) return;
+  const current=index;
+  track?.pause();track=new Audio(questions[index].clip);
+  playing=true;status.textContent='';render();
+  const fail=()=>{playing=false;status.textContent='Audio chưa phát được. Lượt nghe vẫn còn.';render();};
+  track.addEventListener('ended',()=>{playing=false;state.heard[current]=true;save();render();},{once:true});
+  track.addEventListener('error',fail,{once:true});track.play().catch(fail);
+});
+byId('previous').addEventListener('click',()=>go(index-1));
+byId('next').addEventListener('click',()=>go(index+1));
+function review(){
+  if(!state.graded) return;
+  byId('result').textContent='Điểm: '+questions.filter((q,i)=>q.key===state.answers[i]).length+'/'+questions.length+'.';
+  const block=byId('review');block.hidden=false;block.replaceChildren();
+  for(const [i,q] of questions.entries()){
+    const group=document.createElement('details'), label=document.createElement('summary'), transcript=document.createElement('ol');
+    label.textContent='Câu '+(i+1)+' · đáp án '+choiceLetters[q.key];
+    transcript.type='A';transcript.lang='en';
+    q.options.forEach((option,j)=>{const line=document.createElement('li'); if(j===q.key){const s=document.createElement('strong');s.textContent=option;line.append(s);}else line.textContent=option;transcript.append(line);});
+    const why=document.createElement('p');why.textContent=q.why;
+    group.append(label,transcript,why);block.append(group);
+  }
+}
+byId('submit').addEventListener('click',()=>{
+  const missing=questions.findIndex((_,i)=>!Number.isInteger(state.answers[i]));
+  if(missing!==-1){go(missing);status.textContent='Chọn đáp án cho câu này trước khi nộp.';return;}
+  state.graded=true;save();render();review();
+});
+render();review();
+</script>
+</body>
+</html>
