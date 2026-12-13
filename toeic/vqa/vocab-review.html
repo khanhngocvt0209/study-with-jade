@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luyện từ vựng VQA · Study with Jade</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="./lesson.css">
+<link rel="stylesheet" href="./lesson-cards.css">
+<style>
+.vocab-review{max-width:48rem;margin:auto;padding:1rem 1rem 3rem}
+.vocab-review h1,.vocab-review h2{margin:0 0 .5rem}
+.vocab-review .vqa-lesson-hero{padding:1.2rem;margin:.75rem 0 1rem}
+.vocab-review button,.vocab-review input,.vocab-review select{font:inherit;min-height:44px;padding:.55rem .7rem}
+.vocab-review button:not(:disabled){cursor:pointer}
+.vocab-review button[aria-pressed=true]{background:#dceef9;outline:2px solid #34789b}
+.vocab-review button:focus-visible,.vocab-review input:focus-visible,.vocab-review select:focus-visible{outline:3px solid #34789b;outline-offset:2px}
+.vocab-review .mode-grid,.vocab-review .pair-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem}
+.vocab-review .pair-column{display:grid;gap:.5rem;align-content:start}
+.vocab-review .pair-column button{overflow-wrap:anywhere;text-align:left}
+.vocab-review .pair-column button:disabled{opacity:.6;text-decoration:line-through}
+.vocab-review .choices{display:grid;gap:.5rem}
+.vocab-review .choices button{text-align:left}
+.vocab-review .learning-card{padding:clamp(.85rem,4vw,1.35rem);margin:.9rem 0;border:1px solid #d6e6ed;border-radius:1rem;background:#fff}
+.vocab-review .primary{background:#255e74;color:#fff;border-color:#255e74}
+.vocab-review .status:not(:empty){padding:.45rem .65rem;background:#eaf5fa;border-radius:.5rem}
+.vocab-review form{display:grid;gap:.5rem;margin-top:.75rem}
+.vocab-review input{box-sizing:border-box;width:100%;min-width:0}
+.vocab-review img{display:block;width:100%;max-height:280px;object-fit:contain;margin:.5rem 0;border-radius:.5rem}
+.vocab-review .controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.vocab-review [hidden]{display:none!important}
+@media (max-width:370px){.vocab-review .mode-grid{grid-template-columns:1fr}.vocab-review button{padding:.45rem}}
+</style>
+<script defer src="./vocab-review-data.js"></script>
+<script defer src="./vocab-review.js"></script>
+</head>
+<body>
+<main class="vocab-review">
+<nav aria-label="Điều hướng"><a href="./">← VQA</a> · <a id="back" href="./">Về danh sách từ</a></nav>
+<header class="vqa-lesson-hero"><p class="eyebrow" id="lesson-label"></p><h1>Luyện từ vựng</h1><p>Nhận diện nghĩa, nghe và gõ, rồi dùng cụm từ trong ngữ cảnh.</p></header>
+<section class="learning-card" aria-label="Chọn bài luyện">
+<label for="bank">Bộ từ</label> <select id="bank"></select>
+<p id="last-result"></p>
+<div class="mode-grid">
+<button type="button" class="primary" data-mode="quick">Luyện nhanh · 10 câu</button>
+<button type="button" data-mode="match">Ghép từ với nghĩa</button>
+<button type="button" data-mode="spell">Nghe và gõ</button>
+<button type="button" data-mode="context">Điền cụm từ</button>
+<button type="button" data-mode="missed" id="missed">Ôn mục sai</button>
+</div>
+</section>
+<section class="learning-card" id="exercise" aria-labelledby="round-title" hidden>
+<p id="progress"></p><h2 id="round-title" tabindex="-1"></h2><div id="task"></div>
+<p id="feedback" class="status" role="status"></p>
+<div class="controls" id="controls"></div>
+</section>
+</main>
+</body></html>
