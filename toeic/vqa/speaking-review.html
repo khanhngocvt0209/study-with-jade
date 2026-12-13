@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VQA Speaking Review · Study with Jade</title>
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="./lesson.css">
+<link rel="stylesheet" href="./lesson-cards.css">
+<style>
+.speak-review{max-width:48rem;margin:0 auto;padding:1rem 1rem 4rem}
+.speak-review h1,.speak-review h2,.speak-review h3{margin:.25rem 0 .6rem}
+.speak-review .learning-card{margin:1rem 0;padding:1.15rem;border:1px solid #c8dfeb;border-radius:1rem;background:#fff}
+.speak-review audio{width:100%;max-width:430px;margin:.35rem 0;display:block}
+.speak-review label{display:block;margin-top:.7rem}
+.speak-review button,.speak-review select{min-height:44px;padding:.55rem .75rem}
+.speak-review .speak-actions{display:flex;flex-wrap:wrap;gap:.55rem;align-items:center;margin:.6rem 0}
+.speak-review select,.speak-review textarea{box-sizing:border-box;max-width:100%;width:100%;font:inherit}
+.speak-review textarea{padding:.65rem;min-height:6rem}
+.speak-review fieldset{border:0;padding:0;min-width:0}
+.speak-review table{width:100%;font-size:.9rem;text-align:left}
+.speak-review td,.speak-review th{padding:.35rem;border-bottom:1px solid #d8e9f1}
+.speak-review [hidden]{display:none!important}
+</style>
+<script defer src="./speaking-review-data.js"></script>
+<script defer src="./speaking-review.js"></script>
+</head>
+<body>
+<main class="speak-review">
+<nav aria-label="Breadcrumb"><a href="./">← VQA lessons</a></nav>
+<header class="vqa-lesson-hero"><p class="eyebrow">VQA · WORKPLACE ENGLISH · LESSONS 1–3</p><h1>Speaking Review</h1><p>Record a short answer, listen back and check which details you included.</p></header>
+<section class="learning-card" aria-labelledby="prompt">
+<label for="question">Choose a question</label><select id="question"></select>
+<p id="position"></p><h2 id="prompt"></h2><p id="follow" hidden></p>
+<div id="orders" hidden><table><caption>Delivery details for questions 9–12</caption><thead><tr><th scope="col">Order</th><th scope="col">Customer</th><th scope="col">Quantity</th><th scope="col">Delivery</th></tr></thead>
+<tbody><tr><th scope="row">PO-315</th><td>Your team</td><td>300 units</td><td>Monday, 21 December, 11 a.m.</td></tr><tr><th scope="row">PO-316</th><td>Bay Trading</td><td>200 units</td><td>Friday, 18 December, 2 p.m.</td></tr></tbody></table></div>
+</section>
+<section class="learning-card" aria-labelledby="record-title">
+<h2 id="record-title">Record your answer</h2>
+<p>Your recording stays on this page until you leave or replace it. Scores are saved in this browser.</p>
+<label><input id="recognise" type="checkbox"> Use my browser’s English speech recognition for automatic feedback. The browser may send audio to its speech service.</label>
+<div class="speak-actions"><button id="start" type="button" class="primary">Record</button><button id="stop" type="button" disabled>Stop</button></div>
+<p role="status" id="status"></p><audio id="playback" controls hidden aria-label="Your recording"></audio>
+<label for="transcript">Answer transcript</label><textarea id="transcript" placeholder="If recognition is unavailable, type what you said to check your content." spellcheck="false"></textarea>
+<p id="source"></p><button id="grade" type="button" class="primary">Score my answer</button>
+</section>
+<section id="results" class="learning-card" aria-labelledby="score" hidden>
+<h2 id="score"></h2><ul id="rubric"></ul>
+<h3>Pronunciation practice</h3><p id="clarity"></p><p id="tip"></p><button id="words" type="button">Listen to focus words</button>
+</section>
+<section class="learning-card"><details id="model"><summary>Show model answer</summary><p id="sample"></p><button id="say-model" type="button">Listen to model answer</button></details></section>
+<div class="speak-actions"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button></div>
+</main>
+</body>
+</html>
