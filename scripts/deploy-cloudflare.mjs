@@ -1,0 +1,41 @@
+import { createDecipheriv, createHash } from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const config = JSON.parse(process.env.JADE_RELEASE_CONFIG || '{}');
+const secret = config.JADE_RELEASE_KEY;
+if (!secret || !/^[a-f0-9]{64}$/.test(secret)) throw new Error('JADE_RELEASE_KEY is missing or invalid.');
+const required = ['JADE_VQA_CODE', 'JADE_COMMUNICATION_CODE', 'JADE_NPL_CODE'];
+const runtime = Object.fromEntries(required.map(name=>{
+  if (!config[name]) throw new Error(name + ' is missing.');
+  return [name, config[name]];
+}));
+runtime.JADE_SESSION_SECRET = createHash('sha256').update('jade-session:'+secret).digest('hex');
+if (config.JADE_STUDIO_CODE) runtime.JADE_STUDIO_CODE=config.JADE_STUDIO_CODE;
+
+const temp=mkdtempSync(join(tmpdir(),'jade-release-'));
+try {
+  const encrypted=Buffer.from(readdirSync('npl-release').filter(name=>/^\d{3}\.txt$/.test(name))
+    .sort().map(name=>readFileSync(join('npl-release',name),'utf8').trim()).join(''),'base64');
+  const decipher=createDecipheriv('aes-256-gcm',Buffer.from(secret,'hex'),encrypted.subarray(0,12));
+  decipher.setAuthTag(encrypted.subarray(12,28));
+  const tgz=join(temp,'npl.tar.gz');
+  writeFileSync(tgz,Buffer.concat([decipher.update(encrypted.subarray(28)),decipher.final()]));
+  const unpack=join(temp,'npl');
+  mkdirSync(unpack);
+  const extract=spawnSync('tar',['-xzf',tgz,'-C',unpack],{stdio:'inherit'});
+  if (extract.status!==0) throw new Error('NPL archive could not be extracted.');
+  cpSync(unpack,'public/npl',{recursive:true});
+  const vars=join(temp,'runtime.json');
+  writeFileSync(vars,JSON.stringify(runtime),{mode:0o600});
+  if (process.argv.includes('--prepare-only')) {
+    console.log('NPL assets decrypted successfully.');
+  } else {
+    const result=spawnSync('npx',['--yes','wrangler@4.102.0','deploy','--secrets-file',vars],{stdio:'inherit'});
+    if (result.status!==0) throw new Error('Wrangler did not deploy the new version.');
+  }
+} finally {
+  rmSync(temp,{force:true,recursive:true});
+}

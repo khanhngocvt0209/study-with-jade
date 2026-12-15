@@ -1,0 +1,173 @@
+const scopes = {
+  vqa: { binding: 'JADE_VQA_CODE', landing: '/toeic/vqa/' },
+  communication: { binding: 'JADE_COMMUNICATION_CODE', landing: '/communication/when-friends-click.html' },
+  npl: { binding: 'JADE_NPL_CODE', landing: '/npl/' },
+  studio: { binding: 'JADE_STUDIO_CODE', landing: '/studio/#/home' }
+};
+const sessionSeconds = 8 * 60 * 60;
+const encoder = new TextEncoder();
+const cookieName = scope => '__Host-study-' + scope;
+const security = {
+  'Cache-Control': 'private, no-store',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'X-Content-Type-Options': 'nosniff'
+};
+
+function redirect(location, extra = {}) {
+  return new Response(null, { status: 303, headers: { ...security, Location: location, ...extra } });
+}
+
+function failure(status, message) {
+  return new Response(message, { status, headers: { ...security, 'Content-Type': 'text/plain; charset=utf-8' } });
+}
+
+function pathScope(path) {
+  if (path === '/npl' || path.startsWith('/npl/')) return 'npl';
+  if (path === '/toeic/vqa' || path.startsWith('/toeic/vqa/')) return 'vqa';
+  if (path === '/communication' || path.startsWith('/communication/')) return 'communication';
+  return 'studio';
+}
+
+function sameBytes(left, right) {
+  if (left.length !== right.length) return false;
+  let mismatch = 0;
+  for (let i = 0; i < left.length; i++) mismatch |= left[i] ^ right[i];
+  return mismatch === 0;
+}
+
+async function codeMatches(value, configured) {
+  if (!configured) return false;
+  const hash = v => crypto.subtle.digest('SHA-256', encoder.encode(v));
+  const [left, right] = await Promise.all([hash(value), hash(configured)]);
+  return sameBytes(new Uint8Array(left), new Uint8Array(right));
+}
+
+async function signature(env, scope, expires) {
+  const key = await crypto.subtle.importKey('raw', encoder.encode(env.JADE_SESSION_SECRET),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const bytes = new Uint8Array(await crypto.subtle.sign('HMAC', key,
+    encoder.encode(JSON.stringify([scope, expires, env[scopes[scope].binding]]))));
+  return Array.from(bytes, byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+async function authorized(request, env, scope) {
+  if (!env.JADE_SESSION_SECRET || !env[scopes[scope].binding]) return false;
+  const prefix = cookieName(scope) + '=';
+  const value = request.headers.get('Cookie')?.split(';').map(part => part.trim())
+    .find(part => part.startsWith(prefix))?.slice(prefix.length);
+  if (!value || !/^\d{10}\.[a-f0-9]{64}$/.test(value)) return false;
+  const [expires, mac] = value.split('.');
+  if (Number(expires) <= Math.floor(Date.now() / 1000)) return false;
+  return sameBytes(encoder.encode(mac), encoder.encode(await signature(env, scope, expires)));
+}
+
+async function readForm(request) {
+  if (!request.headers.get('Content-Type')?.startsWith('application/x-www-form-urlencoded')) return null;
+  const decoder = new TextDecoder();
+  let size = 0;
+  let data = '';
+  for await (const chunk of request.body || []) {
+    size += chunk.byteLength;
+    if (size > 4096) return null;
+    data += decoder.decode(chunk, { stream: true });
+  }
+  return new URLSearchParams(data + decoder.decode());
+}
+
+function validatedPath(raw) {
+  try {
+    const value = decodeURIComponent(raw);
+    if (!value.startsWith('/') || value.includes('//') || /[%\\\u0000-\u001f\u007f]/u.test(value)
+      || value.split('/').some(part => part === '.' || part === '..')) return null;
+    return value;
+  } catch {
+    return null;
+  }
+}
+
+function scopedNext(value, scope, url) {
+  if (!value?.startsWith('/') || value.startsWith('//')) return scopes[scope].landing;
+  const next = new URL(value, url);
+  const path = validatedPath(next.pathname);
+  if (next.origin !== url.origin || !path || path === '/' || path.startsWith('/entry/')
+    || path.startsWith('/access/') || pathScope(path) !== scope) return scopes[scope].landing;
+  return next.pathname + next.search + next.hash;
+}
+
+function setCookie(scope, value, maxAge) {
+  return cookieName(scope) + '=' + value + '; Path=/; Secure; HttpOnly; SameSite=Lax; Max-Age=' + maxAge;
+}
+
+async function unlock(request, env, url) {
+  if (request.headers.get('Origin') !== url.origin) return failure(403, 'Open the access page to continue.');
+  const form = await readForm(request);
+  const value = form?.get('code')?.trim();
+  if (!value || value.length > 128) return redirect('/?error=invalid');
+  if (!env.JADE_SESSION_SECRET) return failure(503, 'Access is temporarily unavailable.');
+  if (env.ACCESS_LIMIT && !(await env.ACCESS_LIMIT.limit({key:request.headers.get('CF-Connecting-IP') || 'unknown'})).success) {
+    return failure(429, 'Too many attempts. Wait one minute and try again.');
+  }
+  const pairs = await Promise.all(Object.entries(scopes).map(async ([scope, spec]) =>
+    [scope, await codeMatches(value, env[spec.binding])]));
+  const scope = pairs.find(([, match]) => match)?.[0];
+  if (!scope) {
+    const next = form.get('next');
+    const safelyEncoded = next?.startsWith('/') && !next.startsWith('//') ? '&next=' + encodeURIComponent(next) : '';
+    return redirect('/?error=invalid' + safelyEncoded);
+  }
+  const expires = String(Math.floor(Date.now() / 1000) + sessionSeconds);
+  const mac = await signature(env, scope, expires);
+  return redirect(scopedNext(form.get('next'), scope, url),
+    { 'Set-Cookie': setCookie(scope, expires + '.' + mac, sessionSeconds) });
+}
+
+async function asset(request, env, path, privateAsset) {
+  const url = new URL(request.url);
+  url.pathname = path.split('/').map(encodeURIComponent).join('/');
+  const response = await env.ASSETS.fetch(new Request(url, request));
+  const headers = new Headers(response.headers);
+  headers.set('X-Content-Type-Options','nosniff');
+  if (privateAsset) {
+    Object.entries(security).forEach(([key, value]) => headers.set(key, value));
+    headers.append('Vary', 'Cookie');
+  }
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = validatedPath(url.pathname);
+    if (!path) return failure(400, 'Invalid path.');
+    if (path === '/access/unlock' && request.method === 'POST') return unlock(request, env, url);
+    if (path === '/access/lock' && request.method === 'POST') {
+      if (request.headers.get('Origin') !== url.origin) return failure(403, 'Open the access page to continue.');
+      const headers = new Headers({ ...security, Location: '/' });
+      for (const scope of Object.keys(scopes)) headers.append('Set-Cookie', setCookie(scope, '', 0));
+      return new Response(null, { status: 303, headers });
+    }
+    if (request.method !== 'GET' && request.method !== 'HEAD') return failure(405, 'Method not allowed.');
+    if (path === '/' || path === '/entry' || path === '/entry/' || path === '/entry/index.html') {
+      const entry = new URL(request.url);
+      entry.pathname = '/';
+      return asset(new Request(entry, request), env, '/', true);
+    }
+    if (path === '/entry/gate.css' || path === '/entry/gate.js') return asset(request, env, path, false);
+    if (path.startsWith('/entry/') || path.startsWith('/access/')) return failure(404, 'Not found.');
+    const scope = pathScope(path);
+    if (!await authorized(request, env, scope)) {
+      if (request.headers.get('Sec-Fetch-Dest') === 'document' || request.headers.get('Accept')?.includes('text/html')) {
+        return redirect('/?next=' + encodeURIComponent(url.pathname + url.search));
+      }
+      return failure(403, 'Access code required.');
+    }
+    const sectionPath = { '/npl':'/npl/', '/toeic/vqa':'/toeic/vqa/', '/communication':'/communication/', '/studio':'/studio/' }[path];
+    if (sectionPath) return redirect(sectionPath + url.search);
+    const target = path === '/toeic/vqa/shared.css' ? '/styles.css'
+      : path === '/studio/index.html' || path === '/studio/' || path === '/index.html'
+      ? '/jade-studio.html'
+      : path.startsWith('/studio/') ? path.slice('/studio'.length) : path;
+    if (scope === 'studio' && pathScope(target) !== 'studio') return failure(404, 'Not found.');
+    return asset(request, env, target, true);
+  }
+};
