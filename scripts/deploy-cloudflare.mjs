@@ -35,9 +35,16 @@ try {
   writeFileSync(join(unpack,'review','name-may.mp3'),decrypt(audioPatch));
   const reviewPatch=Buffer.from(readFileSync('npl-release/review-ui.txt','utf8').trim(),'base64');
   const reviewFiles=JSON.parse(gunzipSync(decrypt(reviewPatch)).toString('utf8'));
-  for (const name of ['app.js','data.js','style.css']) {
+  for (const name of ['app.js','data.js','style.css','index.html']) {
     if (typeof reviewFiles[name] !== 'string') throw new Error('NPL review update is missing '+name);
     writeFileSync(join(unpack,'review',name),reviewFiles[name]);
+  }
+  const listeningPatch=Buffer.from(readdirSync('npl-release').filter(name=>/^spelling-\d{3}\.txt$/.test(name))
+    .sort().map(name=>readFileSync(join('npl-release',name),'utf8').trim()).join(''),'base64');
+  const tracks=JSON.parse(gunzipSync(decrypt(listeningPatch)).toString('utf8'));
+  for (const name of ['spell-anna.mp3','spell-ben.mp3','spell-tom.mp3','spell-lucy.mp3']) {
+    if (typeof tracks[name] !== 'string') throw new Error('NPL listening update is missing '+name);
+    writeFileSync(join(unpack,'review',name),Buffer.from(tracks[name],'base64'));
   }
   cpSync(unpack,'public/npl',{recursive:true});
   const vars=join(temp,'runtime.json');
