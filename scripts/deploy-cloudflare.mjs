@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 
 const config = JSON.parse(process.env.JADE_RELEASE_CONFIG || '{}');
 const secret = config.JADE_RELEASE_KEY;
@@ -32,6 +33,12 @@ try {
   if (extract.status!==0) throw new Error('NPL archive could not be extracted.');
   const audioPatch=Buffer.from(readFileSync('npl-release/name-audio.txt','utf8').trim(),'base64');
   writeFileSync(join(unpack,'review','name-may.mp3'),decrypt(audioPatch));
+  const reviewPatch=Buffer.from(readFileSync('npl-release/review-ui.txt','utf8').trim(),'base64');
+  const reviewFiles=JSON.parse(gunzipSync(decrypt(reviewPatch)).toString('utf8'));
+  for (const name of ['app.js','data.js','style.css']) {
+    if (typeof reviewFiles[name] !== 'string') throw new Error('NPL review update is missing '+name);
+    writeFileSync(join(unpack,'review',name),reviewFiles[name]);
+  }
   cpSync(unpack,'public/npl',{recursive:true});
   const vars=join(temp,'runtime.json');
   writeFileSync(vars,JSON.stringify(runtime),{mode:0o600});
