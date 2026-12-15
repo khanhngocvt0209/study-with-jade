@@ -52,8 +52,16 @@ try {
   if (process.argv.includes('--prepare-only')) {
     console.log('NPL assets decrypted successfully.');
   } else {
-    const result=spawnSync('npx',['--yes','wrangler@4.102.0','deploy','--secrets-file',vars],{stdio:'inherit'});
-    if (result.status!==0) throw new Error('Wrangler did not deploy the new version.');
+    const output=join(temp,'version.jsonl');
+    const upload=spawnSync('npx',['--yes','wrangler@4.102.0','versions','upload','--secrets-file',vars],{
+      stdio:'inherit',env:{...process.env,WRANGLER_OUTPUT_FILE_PATH:output}
+    });
+    if(upload.status!==0) throw new Error('Worker version upload failed ('+(upload.signal||upload.status)+').');
+    const record=readFileSync(output,'utf8').trim().split(/\r?\n/).map(line=>JSON.parse(line))
+      .find(value=>value.type==='version-upload'&&value.worker_name==='study-with-jade');
+    if(!record||!/^[0-9a-f-]{36}$/i.test(record.version_id)) throw new Error('Wrangler did not return the uploaded version ID.');
+    const deployed=spawnSync('npx',['--yes','wrangler@4.102.0','versions','deploy',record.version_id+'@100%','--yes'],{stdio:'inherit'});
+    if(deployed.status!==0) throw new Error('Worker traffic update failed ('+(deployed.signal||deployed.status)+').');
   }
 } finally {
   rmSync(temp,{force:true,recursive:true});
