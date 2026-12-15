@@ -4,6 +4,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writ
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { addNplAudioControls } from './npl-audio-controls.mjs';
 
 const config = JSON.parse(process.env.JADE_RELEASE_CONFIG || '{}');
 const secret = config.JADE_RELEASE_KEY;
@@ -35,6 +36,7 @@ try {
   writeFileSync(join(unpack,'review','name-may.mp3'),decrypt(audioPatch));
   const reviewPatch=Buffer.from(readFileSync('npl-release/review-ui.txt','utf8').trim(),'base64');
   const reviewFiles=JSON.parse(gunzipSync(decrypt(reviewPatch)).toString('utf8'));
+  addNplAudioControls(reviewFiles);
   for (const name of ['app.js','data.js','style.css','index.html']) {
     if (typeof reviewFiles[name] !== 'string') throw new Error('NPL review update is missing '+name);
     writeFileSync(join(unpack,'review',name),reviewFiles[name]);
