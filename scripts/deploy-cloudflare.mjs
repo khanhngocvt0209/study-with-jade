@@ -15,18 +15,23 @@ const runtime = Object.fromEntries(required.map(name=>{
 runtime.JADE_SESSION_SECRET = createHash('sha256').update('jade-session:'+secret).digest('hex');
 if (config.JADE_STUDIO_CODE) runtime.JADE_STUDIO_CODE=config.JADE_STUDIO_CODE;
 
+function decrypt(encrypted) {
+  const decipher=createDecipheriv('aes-256-gcm',Buffer.from(secret,'hex'),encrypted.subarray(0,12));
+  decipher.setAuthTag(encrypted.subarray(12,28));
+  return Buffer.concat([decipher.update(encrypted.subarray(28)),decipher.final()]);
+}
 const temp=mkdtempSync(join(tmpdir(),'jade-release-'));
 try {
   const encrypted=Buffer.from(readdirSync('npl-release').filter(name=>/^\d{3}\.txt$/.test(name))
     .sort().map(name=>readFileSync(join('npl-release',name),'utf8').trim()).join(''),'base64');
-  const decipher=createDecipheriv('aes-256-gcm',Buffer.from(secret,'hex'),encrypted.subarray(0,12));
-  decipher.setAuthTag(encrypted.subarray(12,28));
   const tgz=join(temp,'npl.tar.gz');
-  writeFileSync(tgz,Buffer.concat([decipher.update(encrypted.subarray(28)),decipher.final()]));
+  writeFileSync(tgz,decrypt(encrypted));
   const unpack=join(temp,'npl');
   mkdirSync(unpack);
   const extract=spawnSync('tar',['-xzf',tgz,'-C',unpack],{stdio:'inherit'});
   if (extract.status!==0) throw new Error('NPL archive could not be extracted.');
+  const audioPatch=Buffer.from(readFileSync('npl-release/name-audio.txt','utf8').trim(),'base64');
+  writeFileSync(join(unpack,'review','name-may.mp3'),decrypt(audioPatch));
   cpSync(unpack,'public/npl',{recursive:true});
   const vars=join(temp,'runtime.json');
   writeFileSync(vars,JSON.stringify(runtime),{mode:0o600});
