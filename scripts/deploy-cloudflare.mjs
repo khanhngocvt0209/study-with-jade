@@ -16,6 +16,8 @@ const runtime = Object.fromEntries(required.map(name=>{
 }));
 runtime.JADE_SESSION_SECRET = createHash('sha256').update('jade-session:'+secret).digest('hex');
 if (config.JADE_STUDIO_CODE) runtime.JADE_STUDIO_CODE=config.JADE_STUDIO_CODE;
+const adminCode = process.env.JADE_ADMIN_CODE || config.JADE_ADMIN_CODE;
+if (adminCode) runtime.JADE_ADMIN_CODE = adminCode;
 
 function decrypt(encrypted) {
   const decipher=createDecipheriv('aes-256-gcm',Buffer.from(secret,'hex'),encrypted.subarray(0,12));

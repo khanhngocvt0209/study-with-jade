@@ -1,4 +1,5 @@
 const scopes = {
+  admin: { binding: 'JADE_ADMIN_CODE', landing: '/access/admin' },
   vqa: { binding: 'JADE_VQA_CODE', landing: '/toeic/vqa/' },
   communication: { binding: 'JADE_COMMUNICATION_CODE', landing: '/communication/when-friends-click.html' },
   npl: { binding: 'JADE_NPL_CODE', landing: '/npl/' },
@@ -90,7 +91,7 @@ function scopedNext(value, scope, url) {
   const next = new URL(value, url);
   const path = validatedPath(next.pathname);
   if (next.origin !== url.origin || !path || path === '/' || path.startsWith('/entry/')
-    || path.startsWith('/access/') || pathScope(path) !== scope) return scopes[scope].landing;
+    || path.startsWith('/access/') || (scope !== 'admin' && pathScope(path) !== scope)) return scopes[scope].landing;
   return next.pathname + next.search + next.hash;
 }
 
@@ -109,7 +110,9 @@ async function unlock(request, env, url) {
   }
   const pairs = await Promise.all(Object.entries(scopes).map(async ([scope, spec]) =>
     [scope, await codeMatches(value, env[spec.binding])]));
-  const scope = pairs.find(([, match]) => match)?.[0];
+  const matched = pairs.filter(([, match]) => match).map(([scope]) => scope);
+  // If a learner code accidentally duplicates the admin code, never elevate it.
+  const scope = matched.find(scope => scope !== 'admin') || matched[0];
   if (!scope) {
     const next = form.get('next');
     const safelyEncoded = next?.startsWith('/') && !next.startsWith('//') ? '&next=' + encodeURIComponent(next) : '';
@@ -134,6 +137,13 @@ async function asset(request, env, path, privateAsset) {
   return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
+function adminMenu(request) {
+  const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quản trị | Ms Jade</title><style>
+  *{box-sizing:border-box}body{background:#edf5fd;color:#24384f;font:16px system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}main{width:min(100%,520px);background:white;border-radius:24px;padding:32px;box-shadow:0 12px 40px #315c8320}h1{font-size:28px;margin:0 0 20px}nav{display:grid;gap:12px}a{display:block;padding:16px;background:#edf5fd;border-radius:12px;color:#244c70;font-weight:600;text-decoration:none}a:hover,a:focus-visible{background:#dcecff}button{margin-top:24px;border:1px solid #bdd0e2;border-radius:10px;background:white;color:#244c70;padding:12px 18px;font:inherit;cursor:pointer}
+  </style></head><body><main><h1>Quản trị · Ms Jade</h1><nav aria-label="Khu vực học tập"><a href="/studio/#/home">Jade Studio</a><a href="/toeic/vqa/">VQA – TOEIC</a><a href="/communication/when-friends-click.html">Communication</a><a href="/npl/">NPL Pre-Starters</a></nav><form method="post" action="/access/lock"><button type="submit">Đăng xuất</button></form></main></body></html>`;
+  return new Response(request.method === 'HEAD' ? null : html, { headers: { ...security, 'Content-Type': 'text/html; charset=utf-8' } });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -147,6 +157,10 @@ export default {
       return new Response(null, { status: 303, headers });
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return failure(405, 'Method not allowed.');
+    if (path === '/access/admin') {
+      if (!await authorized(request, env, 'admin')) return redirect('/');
+      return adminMenu(request);
+    }
     if (path === '/' || path === '/entry' || path === '/entry/' || path === '/entry/index.html') {
       const entry = new URL(request.url);
       entry.pathname = '/';
@@ -155,7 +169,7 @@ export default {
     if (path === '/entry/gate.css' || path === '/entry/gate.js') return asset(request, env, path, false);
     if (path.startsWith('/entry/') || path.startsWith('/access/')) return failure(404, 'Not found.');
     const scope = pathScope(path);
-    if (!await authorized(request, env, scope)) {
+    if (!await authorized(request, env, 'admin') && !await authorized(request, env, scope)) {
       if (request.headers.get('Sec-Fetch-Dest') === 'document' || request.headers.get('Accept')?.includes('text/html')) {
         return redirect('/?next=' + encodeURIComponent(url.pathname + url.search));
       }
