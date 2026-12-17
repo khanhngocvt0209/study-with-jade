@@ -140,7 +140,7 @@ async function asset(request, env, path, privateAsset) {
 function adminMenu(request) {
   const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quản trị | Ms Jade</title><style>
   *{box-sizing:border-box}body{background:#edf5fd;color:#24384f;font:16px system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}main{width:min(100%,520px);background:white;border-radius:24px;padding:32px;box-shadow:0 12px 40px #315c8320}h1{font-size:28px;margin:0 0 20px}nav{display:grid;gap:12px}a{display:block;padding:16px;background:#edf5fd;border-radius:12px;color:#244c70;font-weight:600;text-decoration:none}a:hover,a:focus-visible{background:#dcecff}button{margin-top:24px;border:1px solid #bdd0e2;border-radius:10px;background:white;color:#244c70;padding:12px 18px;font:inherit;cursor:pointer}
-  </style></head><body><main><h1>Quản trị · Ms Jade</h1><nav aria-label="Khu vực học tập"><a href="/studio/#/home">Jade Studio</a><a href="/toeic/vqa/">VQA – TOEIC</a><a href="/communication/when-friends-click.html">Communication</a><a href="/npl/">NPL Pre-Starters</a></nav><form method="post" action="/access/lock"><button type="submit">Đăng xuất</button></form></main></body></html>`;
+  </style></head><body><main><h1>Quản trị · Ms Jade</h1><nav aria-label="Khu vực học tập"><a href="/studio/#/home">Jade Studio</a><a href="/toeic/vqa/">VQA – TOEIC</a><a href="/communication/when-friends-click.html">Communication</a><a href="/npl/">NPL Pre-Starters</a><a href="/flashcards/grade-10/">Grade 10 – Flashcards</a></nav><form method="post" action="/access/lock"><button type="submit">Đăng xuất</button></form></main></body></html>`;
   return new Response(request.method === 'HEAD' ? null : html, { headers: { ...security, 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
@@ -168,6 +168,9 @@ export default {
     }
     if (path === '/entry/gate.css' || path === '/entry/gate.js') return asset(request, env, path, false);
     if (path.startsWith('/entry/') || path.startsWith('/access/')) return failure(404, 'Not found.');
+    // This exact learning page is public; all other scopes remain gated.
+    if (path === '/flashcards/grade-10' || path === '/flashcards/grade-10/index.html') return redirect('/flashcards/grade-10/' + url.search);
+    if (path === '/flashcards/grade-10/') return asset(request, env, path, false);
     const scope = pathScope(path);
     if (!await authorized(request, env, 'admin') && !await authorized(request, env, scope)) {
       if (request.headers.get('Sec-Fetch-Dest') === 'document' || request.headers.get('Accept')?.includes('text/html')) {
