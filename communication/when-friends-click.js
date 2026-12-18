@@ -33,6 +33,17 @@ let flipped = false;
 function showCard() {
   const card = cards[cardIndex];
   const flip = byId('flip');
+  const total = vocabulary.length;
+  const learned = vocabulary.filter(([word]) => progress.known[word]).length;
+  byId('total').textContent = total;
+  byId('knownTotal').textContent = learned;
+  byId('remaining').textContent = total - learned;
+  byId('knownLabel').textContent = learned + ' / ' + total;
+  byId('remainingLabel').textContent = total - learned;
+  byId('knownBar').style.width = learned / total * 100 + '%';
+  byId('remainingBar').style.width = (total - learned) / total * 100 + '%';
+  byId('faceLabel').textContent = flipped ? 'Vietnamese' : 'English';
+  flip.parentElement.hidden = !card;
   flip.hidden = !card;
   byId('deck-empty').hidden = Boolean(card);
   byId('card-count').textContent = card ? `${cardIndex + 1} of ${cards.length}` : '0 cards to review';
@@ -45,11 +56,11 @@ function showCard() {
   const [word, ipa, meaning, example, exampleVi] = card;
   flip.dataset.back = String(flipped);
   flip.innerHTML = flipped
-    ? `<strong lang="vi">${meaning}</strong><span>${word} · ${ipa}</span><span>${example}</span><span class="example-translation" lang="vi">${exampleVi}</span><small>Flip to word</small>`
-    : `<strong>${word}</strong><small>Flip to meaning</small>`;
+    ? `<strong lang="vi">${meaning}</strong><span>${word} · <span class="back-ipa">${ipa}</span></span><span>${example}</span><span class="example-translation" lang="vi">${exampleVi}</span><small>Flip to word</small>`
+    : `<strong>${word}</strong><span class="ipa">${ipa}</span><small>Flip to meaning</small>`;
   const known = Boolean(progress.known[word]);
   byId('known').setAttribute('aria-pressed', String(known));
-  byId('known').textContent = known ? 'Mark as still learning' : 'Mark as known';
+  byId('known').textContent = known ? 'Still learning' : 'Mark as known';
 }
 
 function shuffleItems(items) {
@@ -693,6 +704,9 @@ function showSection(focus = false) {
     if (sections[i] === active) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
+  const nav = document.querySelector('.steps');
+  const currentLink = links[sections.indexOf(active)];
+  nav.scrollLeft = currentLink.offsetLeft - nav.offsetLeft - (nav.clientWidth - currentLink.offsetWidth)/2;
   progress.section = active.id;
   save();
   if (focus) active.querySelector('h2').focus({ preventScroll: true });
