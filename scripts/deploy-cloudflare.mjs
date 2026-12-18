@@ -9,6 +9,27 @@ import { addNplAudioControls } from './npl-audio-controls.mjs';
 const config = JSON.parse(process.env.JADE_RELEASE_CONFIG || '{}');
 const secret = config.JADE_RELEASE_KEY;
 if (!secret || !/^[a-f0-9]{64}$/.test(secret)) throw new Error('JADE_RELEASE_KEY is missing or invalid.');
+
+// Only the public recipient key is distributed. The catalog is unpacked in the build workspace.
+const {createPrivateKey,createPublicKey,createHmac,diffieHellman,hkdfSync}=await import('node:crypto');
+const seed=createHmac('sha256',Buffer.from(secret,'hex')).update('jade-teacher-catalog-x25519-v1').digest();
+const recipient=createPrivateKey({key:Buffer.concat([Buffer.from('302e020100300506032b656e04220420','hex'),seed]),format:'der',type:'pkcs8'});
+const library='public/teacher-resources';
+writeFileSync(join(library,'recipient.txt'),createPublicKey(recipient).export({format:'der',type:'spki'}).toString('base64'));
+if (readdirSync('scripts').includes('teacher-catalog.enc')) {
+ const packed=Buffer.from(readFileSync('scripts/teacher-catalog.enc','utf8').trim(),'base64');
+ const ephemeral=createPublicKey({key:packed.subarray(0,44),format:'der',type:'spki'});
+ const shared=diffieHellman({privateKey:recipient,publicKey:ephemeral});
+ const nonce=packed.subarray(44,56);
+ const key=hkdfSync('sha256',shared,nonce,'jade-catalog-v1',32);
+ const dec=createDecipheriv('aes-256-gcm',key,nonce);
+ dec.setAuthTag(packed.subarray(56,72));
+ const raw=gunzipSync(Buffer.concat([dec.update(packed.subarray(72)),dec.final()]),{maxOutputLength:5000000});
+ const catalog=JSON.parse(raw);
+ if(catalog.schemaVersion!==1||!catalog.resources?.length)throw Error('Invalid teacher catalog');
+ writeFileSync(join(library,'catalog.json'),raw);
+}
+
 const required = ['JADE_VQA_CODE', 'JADE_COMMUNICATION_CODE', 'JADE_NPL_CODE'];
 const runtime = Object.fromEntries(required.map(name=>{
   if (!config[name]) throw new Error(name + ' is missing.');
