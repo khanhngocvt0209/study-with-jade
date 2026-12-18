@@ -5,22 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>When ‘Friends’ Click | Study with Jade</title>
   <link rel="stylesheet" href="communication.css?v=4">
-  <script src="when-friends-click.js?v=4" type="module"></script>
-</head>
+  <script src="when-friends-click.js?v=5" type="module"></script>
+<style>
+  .studio select, audio, #deck {max-width:100%}
+  audio{display:block;width:100%;margin:1em 0}
+  .studio{background:linear-gradient(140deg,#edf5ff,#fff8f8)}
+  #caption{font:clamp(1.4rem,3vw,2rem)/1.4 Georgia,serif;min-height:3em}
+  .studio button,.studio select{min-height:44px}
+  .studio select{border:1px solid var(--line);border-radius:10px;background:white;padding:6px}
+  #meter{width:100%;accent-color:#416455}
+  #notice{min-height:1.6em}
+  #count{overflow-wrap:anywhere}
+  </style></head>
 <body>
   <header class="site-header"><a class="brand" href="../">Study with Jade ✿</a><a href="./">Communication</a></header>
   <main class="shell">
     <span class="level">A2–B1 · Communication</span>
     <h1>When ‘Friends’ Click</h1>
-    <p class="resume-note">Last lesson: you reached page 3 of 7. Start with Listening, or flip through the vocabulary cards first.</p>
+    <p class="resume-note">Listening complete ✓ · <a href="#reading">Continue with Reading, p. 5 →</a> · <a href="#shadowing">Practise 33 sentences</a></p>
     <nav class="steps" aria-label="Lesson sections">
       <a class="action" href="#vocabulary">Flashcards</a>
       <a class="action" href="#vocabulary-practice">Vocabulary practice</a>
-      <a class="action" href="#listening" aria-current="page">Listening · pp. 3–4</a>
+      <a class="action" href="#listening">Listening review</a>
+      <a class="action" href="#shadowing">Shadowing</a>
       <a class="action" href="#reading">Reading · p. 5</a>
-      <a class="action" href="#sentences">Build sentences · p. 6</a>
+      <a class="action" href="#sentences">Expressions · p. 6</a>
       <a class="action" href="#speaking">Speaking · pp. 5, 7</a>
-      <a class="action" href="#home-practice">Home practice</a>
+      <a class="action" href="#home-practice">Home practice</a><a class="action" href="#writing-task">Writing</a>
     </nav>
 
     <section id="vocabulary" aria-labelledby="vocabulary-title" hidden>
@@ -101,12 +112,31 @@
       <p><a href="#vocabulary">Review the flashcards</a></p>
     </section>
 
-    <section id="listening" aria-labelledby="listening-title">
+    <section id="shadowing" hidden>
+<h2 tabindex="-1">Shadowing</h2>
+<p>Listen once. Speak along on the second play, then record yourself without the text.</p>
+<div class="card studio">
+<div class="row"><select id="part" aria-label="Passage"></select><select id="line" aria-label="Sentence"></select><span id="done"></span></div>
+<progress id="meter" max="33"></progress>
+<p id="caption"></p>
+<div class="row"><button id="back">←</button><button class="primary" id="hear">▶ Listen</button><button id="halt">Stop</button><button id="forward">Next →</button><button id="reveal">Hide text</button></div>
+<p class="row"><label>Speed <select id="pace"><option>0.7</option><option selected>0.85</option><option>1</option><option>1.1</option></select>×</label>
+<label>Plays <select id="loops"><option>1</option><option>2</option><option>3</option><option>5</option></select></label>
+<label>Pause <select id="gap"><option value="0.5">0.5 s</option><option selected value="auto">My turn</option><option value="3">3 s</option></select></label></p>
+<div class="row"><button id="mic">● Record</button><button id="mark"></button><button id="retry">Review difficult lines</button><select id="difficult" aria-label="Saved sentences"></select></div>
+<p role="status" id="notice"></p><audio id="mine" controls hidden></audio>
+<small>British English · <a id="source" target="_blank" rel="noopener">Linguahouse ↗</a> · Recordings stay on this device until you reload.</small>
+</div>
+<details class="card"><summary>Dictation · Listen and type</summary>
+<p>Hide the text, then type what you hear. Punctuation and capitals are optional.</p>
+<textarea id="dictate" aria-label="Your sentence" rows="2" autocomplete="off" spellcheck="false"></textarea><button id="compare">Check sentence</button><p id="result" role="status"></p></details>
+</section>
+<section id="listening" hidden aria-labelledby="listening-title">
       <h2 id="listening-title" tabindex="-1">Listening</h2>
       <p>First listen: answer question 1 for the main idea. Second listen: answer questions 2–8 for details.</p>
       <div class="card">
         <a id="official-audio" class="action primary" href="https://www.linguahouse.com/esl-lesson-plans/general-english/when-friends-click/audioplayer/when_friends_click_a2-b1_bemp3" target="_blank" rel="noopener">Open the official Linguahouse audio ↗</a>
-        <p>Play it twice without skipping, then return here to check your answers.</p>
+        <p>British English · Full recording <label>Speed <select id="full-rate"><option>0.7</option><option>0.85</option><option selected>1</option><option>1.1</option></select>×</label><audio id="full" controls preload="none"></audio><a href="#shadowing">Practise sentence by sentence →</a></p>
         <details>
           <summary>Use a practice recording in this lesson</summary>
           <p>This browser voice reads a shorter version that covers the same answers.</p>
@@ -130,15 +160,15 @@
       <h2 id="reading-title" tabindex="-1">Reading</h2>
       <p>Read three short opinions. Decide if each statement is true or false.</p>
       <div class="grid">
-        <article class="card"><h3>Helena</h3><p>The six friends have very different personalities. A bad date or a little disagreement can be funny because they all react in their own way. The friendship feels real to me.</p></article>
-        <article class="card"><h3>Ravi</h3><p>Many viewers still laugh at the show today. Some jokes feel old-fashioned, though. You can like the show and still talk about the parts that haven't aged well.</p></article>
-        <article class="card"><h3>Amira</h3><p>It’s my comfort show. I like visiting a world that feels familiar. The friends sometimes argue and get things wrong, but they usually forgive one another.</p></article>
+        <article class="card"><h3>Helena</h3><p>The six friends have very different personalities. A bad date or a little disagreement can be funny because they all react in their own way. Their friendship strikes a chord with me because I know what it feels like to belong to a group.</p></article>
+        <article class="card"><h3>Ravi</h3><p>Can a sitcom stand the test of time? Many viewers still laugh at the show today. Some jokes show their age, though. You can like the show and still talk about the parts that haven't aged well.</p></article>
+        <article class="card"><h3>Amira</h3><p>It’s my comfort show. I like visiting a world that feels familiar. The friends sometimes argue and get things wrong, but they usually forgive one another. I love that feeling of belonging.</p></article>
       </div>
-      <form id="reading-quiz"></form>
+      <form id="reading-quiz"></form><p>Which opinion is closest to yours? Give one reason.</p><a class="action" href="#sentences">Explore the three expressions →</a>
     </section>
 
     <section id="sentences" aria-labelledby="sentences-title" hidden>
-      <h2 id="sentences-title" tabindex="-1">Build sentences</h2>
+      <h2 id="sentences-title" tabindex="-1">Useful expressions</h2><details class="card"><summary>Review the expressions from Reading</summary><p><b>strike a chord</b> · gợi sự đồng cảm</p><p><b>stand the test of time</b> · vẫn được yêu thích qua thời gian</p><p><b>show its age</b> · bắt đầu có vẻ lỗi thời</p></details>
       <p>Try the quick check. Then write your own examples and say them aloud.</p>
       <form id="sentence-quiz"></form>
       <h3>Your own sentences</h3>
@@ -230,7 +260,13 @@
       </article>
     </section>
 
-    <footer class="muted">
+    <section id="writing-task" hidden>
+  <h2 tabindex="-1">Writing · p. 7</h2>
+  <p>Choose one topic. Write 80–100 words and use at least five words or expressions from the lesson.</p>
+  <ol><li>Why do people enjoy Friends?</li><li>What makes a friendship series work?</li><li>Describe a show that helps you relax.</li><li>Invent a sitcom about three friends.</li></ol>
+  <label for="writing">My draft</label><textarea id="writing" data-draft rows="9"></textarea><p id="count"></p>
+  <a href="#vocabulary">Review vocabulary →</a></section>
+  <footer class="muted">
       <p id="storage-note">Guest progress and drafts are saved in this browser.</p>
       <p>Adapted from <a href="https://www.linguahouse.com/esl-lesson-plans/general-english/when-friends-click" target="_blank" rel="noopener">Linguahouse’s When ‘Friends’ Click</a>.</p>
     </footer>

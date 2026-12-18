@@ -311,7 +311,8 @@ const prompts = {
     ['Which kind of character do you prefer, a funny one or a kind one?', 'I prefer … because … For example, …', 'I prefer funny characters. They can turn a boring day into something interesting.', 'Can you name a character like that?'],
     ['Can you enjoy a show and still dislike some of its jokes?', 'I think so because … / I don’t think so because …', 'Yes. I can enjoy the story even if a few jokes feel old-fashioned.', 'What do you still enjoy about the show?'],
     ['Tell me about a small problem that could be funny on TV.', 'One day, … The funny part is that …', 'A man takes the wrong bag at a café. He opens it at work and finds a toy rabbit.', 'What happens next?'],
-    ['Why should friends say sorry when they make a mistake?', 'I think friends should say sorry because …', 'It shows that they care about each other. It also helps them talk about what went wrong.', 'What could you say after forgetting a friend’s birthday?']
+    ['Why should friends say sorry when they make a mistake?', 'I think friends should say sorry because …', 'It shows that they care about each other. It also helps them talk about what went wrong.', 'What could you say after forgetting a friend’s birthday?'],
+    ['Which Friends character would you follow for one episode?', 'I would choose … because …', 'I would choose Phoebe because she often surprises people.', 'What would happen in your episode?']
   ]
 };
 
@@ -522,11 +523,169 @@ for (const checkbox of document.querySelectorAll('[data-self-check]')) {
   };
 }
 
+const recording='https://www.linguahouse.com/linguafiles/md5/68671a87e4bfc852f48a7af08b8472ae';
+const passages=[["Friends is an American sitcom.", "A sitcom is a funny TV series about everyday life."], ["Friends was on TV from 1994 to 2004.", "It has ten seasons.", "The series is about six friends in Manhattan, New York City.", "Their names are Rachel, Monica, Phoebe, Joey, Chandler and Ross.", "They spend time together in their flats and in a coffee shop.", "They talk, laugh, argue and help each other."], ["Each character is different.", "Rachel wants to start a new life and become more independent.", "Monica is organised and likes to do things well.", "Phoebe is unusual and often says surprising things.", "Joey is warm, friendly and sometimes a little naive.", "Chandler often uses jokes and sarcasm.", "Ross is intelligent, but he can be awkward and worried."], ["Many stories in Friends are about small everyday problems.", "A character has a bad date, a difficult job interview, an argument with a friend or an embarrassing moment.", "These problems are not usually very serious, but they are easy to understand.", "That is one reason many people like the series."], ["The programme is also famous for its humour.", "Some jokes come from the characters’ different personalities.", "Some jokes come from misunderstandings.", "Joey’s greeting, often written as “How you doin’?”, became a famous catchphrase.", "A catchphrase is a short phrase that people remember and repeat."], ["For many fans, Friends is comfort TV.", "The coffee shop, the flats and the group of friends feel familiar.", "Viewers can watch the same episodes again and again.", "The characters are not perfect.", "They make mistakes, say the wrong thing and sometimes behave badly.", "But they usually say sorry, forgive each other and stay friends."], ["Today, some jokes in Friends may feel old-fashioned.", "This is normal because the series began in the 1990s.", "We can enjoy the programme and also talk about how humour changes over time."]];
+const cuts=[0, 2.17, 6.16, 10.78, 13.0, 17.73, 24.3, 28.18, 32.44, 34.83, 39.15, 43.02, 47.65, 52.55, 56.31, 61.14, 66.2, 74.23, 79.67, 83.45, 86.71, 90.79, 94.0, 100.74, 105.64, 109.62, 114.41, 118.67, 121.27, 126.75, 131.71, 136.13, 140.57, 145.71];
+const names=['What is a sitcom?','Six friends in New York','Personalities','Everyday problems','Humour & catchphrases','Comfort TV','Changing tastes'];
+const lines=passages.flat();
+const state=progress.shadow??={index:0,done:[],hard:[]};
+const $=byId;
+const player=new Audio();
+player.preload='none';
+player.src=recording;
+$('full').src=recording;
+$('source').href=$('official-audio').href;
+$('full').onplay=()=>stopAudio();
+$('play').addEventListener('click',()=>$('full').pause());
+$('part').replaceChildren(...names.map((s,i)=>new Option((i+1)+' · '+s,i)));
+let token=0, interval, pending, recorder, limit, hiddenText=false;
+const takes=new Map();
+function notice(s){$('notice').textContent=s}
+function quiet(){
+  token++;
+  clearInterval(interval);
+  clearTimeout(pending);
+  player.pause();
+  $('mine').pause();
+  $('full').pause();
+  notice('');
+}
+function finish(){
+  clearTimeout(limit);
+  if(recorder?.state==='recording') recorder.stop();
+  recorder?.stream.getTracks().forEach(t=>t.stop());
+  recorder=null;
+  $('mic').textContent='● Record';
+}
+function leave(){quiet();finish()}
+function take(){
+  const url=takes.get(state.index);
+  $('mine').hidden=!url;
+  if(url) $('mine').src=url;
+  else $('mine').removeAttribute('src');
+}
+const startOf=i=>passages.slice(0,i).flat().length;
+function status(){
+  $('done').textContent=state.done.length+' / 33 practised';
+  $('meter').value=state.done.length;
+  $('mark').textContent=state.done.includes(state.index)?'✓ Practised':'Mark practised';
+  $('retry').textContent=state.hard.includes(state.index)?'★ Saved':'☆ Save for review';
+  $('difficult').hidden=!state.hard.length;
+  $('difficult').replaceChildren(new Option('Review ('+state.hard.length+')',''),...state.hard.map(i=>new Option('Sentence '+(i+1),i)));
+  save();
+}
+function caption(){
+  $('caption').textContent=hiddenText?'Listen for the stressed words.':lines[state.index];
+  $('reveal').textContent=hiddenText?'Show text':'Hide text';
+}
+function choose(i){
+  leave();
+  state.index=i;
+  const part=passages.findIndex((_,p)=>i<startOf(p+1));
+  $('part').value=part;
+  $('line').replaceChildren(...passages[part].map((_,j)=>new Option('Sentence '+(startOf(part)+j+1),startOf(part)+j)));
+  $('line').value=i;
+  $('back').disabled=i===0;
+  $('forward').disabled=i===lines.length-1;
+  $('dictate').value=$('result').textContent='';
+  caption();take();status();
+}
+$('part').onchange=e=>choose(startOf(+e.target.value));
+$('line').onchange=e=>choose(+e.target.value);
+$('back').onclick=()=>choose(state.index-1);
+$('forward').onclick=()=>choose(state.index+1);
+$('reveal').onclick=()=>{hiddenText=!hiddenText;caption()};
+$('halt').onclick=leave;
+$('mine').onplay=()=>{if(!recorder){clearInterval(interval);clearTimeout(pending);token++;player.pause();notice('Your recording')}};
+$('hear').onclick=()=>{
+  leave();
+  const id=token, i=state.index, total=+$('loops').value;
+  const fail=()=>{if(id===token){quiet();notice('Audio unavailable. Open Linguahouse below or check your connection.')}};
+  function play(n){
+    if(id!==token)return;
+    notice('Playing '+n+' / '+total);
+    player.currentTime=cuts[i];
+    player.playbackRate=+$('pace').value;
+    player.play().then(()=>{
+      if(id!==token)return;
+      interval=setInterval(()=>{
+        if(player.seeking||(!player.ended&&player.currentTime<cuts[i+1]))return;
+        player.pause();
+        clearInterval(interval);
+        notice('Your turn · Copy the rhythm and stress.');
+        const pause=$('gap').value;
+        if(n<total) pending=setTimeout(()=>play(n+1),1000*(pause==='auto'?(cuts[i+1]-cuts[i])/player.playbackRate:+pause));
+      },20);
+    }).catch(fail);
+  }
+  play(1);
+};
+$('pace').onchange=()=>player.playbackRate=+$('pace').value;
+$('mic').onclick=async()=>{
+  if(recorder){finish();return}
+  quiet();
+  const id=token,i=state.index;
+  let stream;
+  try{
+    notice('Allow microphone access to begin.');
+    stream=await navigator.mediaDevices.getUserMedia({audio:true});
+    if(id!==token){stream.getTracks().forEach(t=>t.stop());return}
+    const r=new MediaRecorder(stream),chunks=[];
+    recorder=r;
+    r.ondataavailable=e=>{if(e.data.size) chunks.push(e.data)};
+    r.onstop=()=>{
+      stream.getTracks().forEach(t=>t.stop());
+      if(!chunks.length)return;
+      if(takes.has(i))URL.revokeObjectURL(takes.get(i));
+      takes.set(i,URL.createObjectURL(new Blob(chunks,{type:r.mimeType})));
+      if(i===state.index){take();notice('Compare your voice with the original.')}
+    };
+    r.start();
+    $('mine').hidden=true;
+    notice('Recording · up to 30 seconds');
+    $('mic').textContent='■ Finish';
+    limit=setTimeout(finish,30000);
+  }catch{
+    stream?.getTracks().forEach(t=>t.stop());
+    finish();
+    if(id===token)notice('Microphone unavailable. Check browser permissions or practise aloud.');
+  }
+};
+for(const [id,key] of [['mark','done'],['retry','hard']]){
+  $(id).onclick=()=>{
+    const list=state[key], idx=list.indexOf(state.index);
+    if(idx<0)list.push(state.index);else list.splice(idx,1);
+    status();
+  };
+}
+$('difficult').onchange=e=>{if(e.target.value!=='')choose(+e.target.value)};
+const clean=s=>s.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+$('compare').onclick=()=>{
+  const text=clean($('dictate').value);
+  const line=lines[state.index];
+  $('result').textContent=!text?'Type your sentence first.':text===clean(line)?'Correct! Now say it without looking.':'Compare with the original — '+line;
+};
+$('writing').addEventListener('input',countWriting);
+function countWriting(){
+  const words=clean($('writing').value);
+  const used=vocabulary.filter(([term])=>(' '+words+' ').includes(' '+clean(term)+' '));
+  $('count').textContent=(words?words.split(' ').length:0)+' / 80–100 words · Exact vocabulary matches ('+used.length+'/5) '+used.map(a=>a[0]).join(', ');
+}
+countWriting();
+choose(state.index);
+window.addEventListener('hashchange',leave);
+window.addEventListener('pagehide',leave);
+$('dictate').closest('details').addEventListener('toggle',e=>{
+  if(e.target.open){hiddenText=true;caption()}
+});
+$('full-rate').onchange=e=>$('full').playbackRate=+e.target.value;
+
 const links = [...document.querySelectorAll('.steps a')];
 const sections = links.map(link => byId(link.hash.slice(1)));
 function showSection(focus = false) {
-  const requested = location.hash.slice(1) || progress.section;
-  const active = sections.find(section => section.id === requested) || byId('listening');
+  const requested = location.hash.slice(1) || (progress.afterListening ? progress.section : "reading");
+  progress.afterListening=true;
+  const active = sections.find(section => section.id === requested) || byId('reading');
   if (active.id !== 'listening') stopAudio();
   if (active.id !== 'home-practice' && timerInterval !== null) resetTimer();
   sections.forEach(section => { section.hidden = section !== active; });
