@@ -109,7 +109,9 @@ async function unlock(request, env, url) {
     return failure(429, 'Too many attempts. Wait one minute and try again.');
   }
   const pairs = await Promise.all(Object.entries(scopes).map(async ([scope, spec]) =>
-    [scope, await codeMatches(value, env[spec.binding])]));
+    [scope, await codeMatches(value, scope === 'communication'
+      ? env[spec.binding]?.replace(/^[a-z]/, initial => initial.toUpperCase())
+      : env[spec.binding])]));
   const matched = pairs.filter(([, match]) => match).map(([scope]) => scope);
   // If a learner code accidentally duplicates the admin code, never elevate it.
   const scope = matched.find(scope => scope !== 'admin') || matched[0];
