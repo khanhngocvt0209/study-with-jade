@@ -159,6 +159,25 @@ export default {
       for (const scope of Object.keys(scopes)) headers.append('Set-Cookie', setCookie(scope, '', 0));
       return new Response(null, { status: 303, headers });
     }
+    if (path === '/teacher-resources/catalog.json') {
+      if (!await authorized(request, env, 'admin')) return failure(403,'Admin access required.');
+      const kv=env.TEACHER_LIBRARY;
+      if(!kv) return failure(503,'Library storage unavailable.');
+      const key='global-success-v2';
+      if(request.method==='POST'){
+        if(request.headers.get('Origin')!==url.origin||request.headers.get('X-Teacher-Import')!=='v2')return failure(403,'Invalid origin.');
+        if(Number(request.headers.get('Content-Length'))!==212267)return failure(400,'Unexpected file size.');
+        const bytes=await request.arrayBuffer();
+        const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),b=>b.toString(16).padStart(2,'0')).join('');
+        if(digest!=='101828a8bbe6b74636382080c1285651d665c9590e0284997bfafea263b1c5b8')return failure(400,'Invalid catalog.');
+        if(await kv.get(key)===null)await kv.put(key,bytes);
+        return new Response(null,{status:204,headers:security});
+      }
+      if(!['GET','HEAD'].includes(request.method))return failure(405,'Method not allowed.');
+      const body=await kv.get(key);
+      if(body===null)return failure(404,'Not initialized.');
+      return new Response(request.method==='HEAD'?null:body,{headers:{...security,'Content-Type':'application/json; charset=utf-8','Vary':'Cookie'}});
+    }
     if (request.method !== 'GET' && request.method !== 'HEAD') return failure(405, 'Method not allowed.');
     if (path === '/access/admin') {
       if (!await authorized(request, env, 'admin')) return redirect('/');
