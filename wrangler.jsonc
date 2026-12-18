@@ -8,6 +8,7 @@
     "run_worker_first": true
   },
   "main": "worker.mjs",
+  "kv_namespaces": [{"binding":"TEACHER_LIBRARY","id":"71d0b734618847b7b3da5ebf146f688d"}],
   "ratelimits": [
     {
       "name": "ACCESS_LIMIT",
