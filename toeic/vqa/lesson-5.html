@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfaf4">
+  <title>Lesson 5 · Reporting a Quality Issue | VQA</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./lesson-5.css">
+  <script defer src="./lesson-5-data.js"></script>
+  <script defer src="./lesson-5.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/#/home">Study with Jade</a></header>
+  <main class="vqa-l5">
+    <nav class="l5-crumb" aria-label="Điều hướng VQA"><a href="./">← VQA</a></nav>
+    <header class="l5-hero">
+      <p class="eyebrow">VQA · LESSON 5 · SPEAKING</p>
+      <h1 lang="en">Reporting a Quality Issue</h1>
+      <p>Báo lỗi lô hàng, thống nhất lịch gửi hàng thay thế và cập nhật lại cho quản lý.</p>
+      <a class="l5-pill" href="./VQA_Lesson_5_Student_Handout.pdf">Handout học viên (PDF)</a>
+    </header>
+    <nav class="l5-tabs" aria-label="Nội dung bài học">
+      <a href="#vocab">Từ vựng</a><a href="#model">Mẫu &amp; shadowing</a><a href="#practice">Luyện nói</a>
+      <a href="#role-play">Role-play</a><a href="#toeic">TOEIC</a><a href="#homework">Homework</a>
+    </nav>
+    <div class="l5-audio-settings">
+      <label for="audio-speed">Tốc độ nghe</label>
+      <select id="audio-speed">
+        <option value="0.75">0,75×</option><option value="0.9">0,9×</option>
+        <option value="1" selected>1×</option><option value="1.15">1,15×</option>
+      </select>
+    </div>
+    <noscript><p>Bật JavaScript để mở từ vựng và bài tập tương tác.</p></noscript>
+
+    <section class="l5-stage" id="vocab" data-l5-stage aria-labelledby="vocab-title">
+      <h2 id="vocab-title">Từ và cụm từ</h2>
+      <p>Nghe giọng Anh-Anh và nói lại. Các cụm in đậm sẽ dùng trong phần luyện nói.</p>
+      <ol id="l5-vocab" class="l5-vocab" aria-label="20 từ và cụm từ"></ol>
+      <audio id="vocab-player" preload="none" hidden></audio>
+      <p id="vocab-status" class="l5-status" role="status"></p>
+      <details>
+        <summary>Ôn nhanh · 5 câu chọn cụm tiếng Anh</summary>
+        <form id="vocab-quiz" class="l5-quiz"></form>
+      </details>
+      <details>
+        <summary>Khởi động với PO-315 và PO-316</summary>
+        <p lang="en"><b>PO-315</b> · Our order · 300 units · Monday, 21 December, at 11 a.m.</p>
+        <p lang="en"><b>PO-316</b> · Bay Trading’s order.</p>
+        <p lang="en">What do you usually check? Is PO-316 ours? When is our order due?</p>
+      </details>
+    </section>
+
+    <section class="l5-stage" id="model" data-l5-stage aria-labelledby="model-title" hidden>
+      <h2 id="model-title">Đọc, nghe và nói theo</h2>
+      <div class="l5-card">
+        <h3 lang="en">Inspection note · PO-504</h3>
+        <p id="model-note" lang="en"></p>
+        <audio controls preload="none" src="./lesson-5-audio/reading.mp3" aria-label="Đọc thẻ kiểm hàng PO-504"></audio>
+        <p lang="en">How many jackets did they inspect? What fault did they find? When do they need the replacements?</p>
+      </div>
+      <div class="l5-card">
+        <h3 lang="en">Model supplier call</h3>
+        <audio controls preload="none" src="./lesson-5-audio/call.mp3" aria-label="Hội thoại mẫu với nhà cung cấp"></audio>
+        <div id="model-dialogue" lang="en" class="l5-transcript"></div>
+      </div>
+      <div class="l5-card">
+        <h3>Shadowing từng câu</h3>
+        <p>Nghe một câu, nhại theo rồi đọc lại. Giữ <i lang="en">ten a.m.</i> thành một cụm khi nói.</p>
+        <div id="shadow-lines" class="l5-grid"></div>
+        <p lang="en">Now ask for six replacements by two p.m. on Thursday. Read the new details back.</p>
+      </div>
+    </section>
+
+    <section class="l5-stage" id="practice" data-l5-stage aria-labelledby="practice-title" hidden>
+      <h2 id="practice-title">Luyện nói theo gợi ý</h2>
+      <div class="l5-grid">
+        <article class="l5-card">
+          <h3>Thói quen và việc đã xảy ra</h3>
+          <p lang="en"><i>I usually check the labels. Yesterday, I checked the labels and found a defect.</i></p>
+          <p>Trong câu kể quá khứ, dùng V2. Sau <b>Did</b> và <b>didn’t</b>, dùng V1.</p>
+          <p lang="en"><i>Did you send the report? I didn’t send it. I sent two photos instead.</i></p>
+          <p><a href="./tense-review#learn-past-simple">Ôn quá khứ đơn</a> · <a href="./lesson-5-language#verbs">Tra V1, V2, V3</a></p>
+        </article>
+        <article class="l5-card">
+          <h3>Dùng đúng loại từ</h3>
+          <ul>
+            <li lang="en">We <b>inspected</b> the shirts. We wrote an <b>inspection</b> report.</li>
+            <li lang="en">Could you <b>replace</b> six shirts? We need six <b>replacements</b>.</li>
+            <li lang="en">We need an <b>accurate</b> count. Please record the quantity <b>accurately</b>.</li>
+          </ul>
+          <p><a href="./lesson-5-language#families">Ôn các họ từ</a></p>
+        </article>
+      </div>
+      <p>Nói thành câu từ gợi ý rồi mở mẫu để đối chiếu.</p>
+      <div id="practice-drills" class="l5-grid"></div>
+    </section>
+
+    <section class="l5-stage" id="role-play" data-l5-stage aria-labelledby="role-title" hidden>
+      <h2 id="role-title">Gọi nhà cung cấp · PO-526</h2>
+      <div class="l5-card" lang="en">
+        <h3>Your order card · Merchandiser</h3>
+        <dl class="l5-facts">
+          <dt>Ownership</dt><dd>PO-526 is ours. PO-527 is another buyer’s.</dd>
+          <dt>Inspection</dt><dd>30 shirts on Wednesday, 16 December, at 2 p.m.</dd>
+          <dt>Defect</dt><dd>Six shirts with loose stitching.</dd>
+          <dt>Action</dt><dd>You sent two photos. You didn’t dispatch the faulty shirts.</dd>
+          <dt>Deadlines</dt><dd>At least four shirts by 1 p.m. on Monday, 21 December. The last two by 10 a.m. on Tuesday, 22 December.</dd>
+        </dl>
+      </div>
+      <ol>
+        <li>Xác nhận đơn của ai. Báo thời điểm kiểm, lỗi và cách đã xử lý.</li>
+        <li>Hỏi xem nhà cung cấp đã nhận ảnh chưa. Hỏi từng đợt có bao nhiêu áo và giao lúc nào.</li>
+        <li>Chọn phương án đáp ứng hai hạn, rồi đọc lại ngày, giờ và số lượng.</li>
+      </ol>
+      <div class="l5-grid l5-deliveries">
+        <fieldset><legend>Đợt giao 1</legend>
+          <label>Số lượng <input type="text" inputmode="numeric" data-note="first-qty"></label>
+          <label>Thứ và ngày <input type="text" data-note="first-date"></label>
+          <label>Giờ <input type="text" placeholder="a.m. / p.m." data-note="first-time"></label>
+        </fieldset>
+        <fieldset><legend>Đợt giao 2</legend>
+          <label>Số lượng <input type="text" inputmode="numeric" data-note="second-qty"></label>
+          <label>Thứ và ngày <input type="text" data-note="second-date"></label>
+          <label>Giờ <input type="text" placeholder="a.m. / p.m." data-note="second-time"></label>
+        </fieldset>
+      </div>
+      <div class="l5-card">
+        <h3>Báo lại cho quản lý</h3>
+        <p lang="en"><i>What happened? What did you do? What did you agree on?</i></p>
+        <label for="class-notes">Ghi ý để nói trong 60–90 giây</label>
+        <textarea id="class-notes" data-note="class-notes" rows="3"></textarea>
+      </div>
+    </section>
+
+    <section class="l5-stage" id="toeic" data-l5-stage aria-labelledby="toeic-title" hidden>
+      <h2 id="toeic-title">TOEIC practice</h2>
+      <div class="l5-card">
+        <h3 lang="en">Part 2 · Question–Response</h3>
+        <p>Mỗi câu có một audio riêng. Nghe và chọn A, B hoặc C. Mở phần chữa bài để xem transcript sau khi chấm.</p>
+        <form id="part2-quiz" class="l5-quiz"></form>
+      </div>
+      <div class="l5-card">
+        <h3 lang="en">Part 5 · Incomplete Sentences</h3>
+        <p>Đọc cả câu để chọn đúng thì hoặc loại từ.</p>
+        <form id="part5-quiz" class="l5-quiz"></form>
+      </div>
+      <p>Nói thêm một câu trả lời trực tiếp cho câu hỏi về ảnh, rồi đặt một lời nhờ dùng <i lang="en">an accurate count</i>.</p>
+    </section>
+
+    <section class="l5-stage" id="homework" data-l5-stage aria-labelledby="home-title" hidden>
+      <h2 id="home-title">Homework · PO-538</h2>
+      <div class="l5-card" lang="en">
+        <h3>Quality report</h3>
+        <dl class="l5-facts">
+          <dt>Inspection</dt><dd>20 jackets on Thursday, 17 December, at 10 a.m.</dd>
+          <dt>Defect</dt><dd>Five jackets in the wrong colour.</dd>
+          <dt>Action</dt><dd>You took three photos. You didn’t send the inspection report.</dd>
+          <dt>Deadlines</dt><dd>Three replacements by noon on Tuesday, 22 December, and two more by noon on Wednesday, 23 December.</dd>
+          <dt>Option A</dt><dd>All five at 10 a.m. on Wednesday.</dd>
+          <dt>Option B</dt><dd>Three at 9 a.m. on Tuesday and two at 10 a.m. on Wednesday.</dd>
+        </dl>
+      </div>
+      <div class="l5-card">
+        <h3>Kiểm tra trước khi nói</h3>
+        <form id="homework-quiz" class="l5-quiz"></form>
+      </div>
+      <div class="l5-card">
+        <h3>Thu âm bản cập nhật 60–90 giây</h3>
+        <ol id="homework-prompts" lang="en"></ol>
+        <label for="home-notes">Ghi ngắn ý mình sẽ nói</label>
+        <textarea id="home-notes" data-note="home-notes" rows="3"></textarea>
+        <div class="l5-actions">
+          <button class="l5-button primary" id="record-start" type="button">Thu âm</button>
+          <button class="l5-button" id="record-stop" disabled type="button">Dừng</button>
+          <a class="l5-pill" id="record-download" download hidden>Tải bản thu</a>
+        </div>
+        <p id="record-status" class="l5-status" role="status"></p>
+        <audio id="record-audio" controls hidden aria-label="Nghe lại bài nói của mình"></audio>
+        <details>
+          <summary>Bài nói mẫu để đối chiếu sau khi thu</summary>
+          <p id="homework-model" lang="en"></p>
+        </details>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
