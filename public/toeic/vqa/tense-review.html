@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn các thì TOEIC | VQA</title>
+<link rel="stylesheet" href="./shared.css">
+<style>
+.tense-review{max-width:62rem;margin:auto;padding:1.2rem 1rem 4rem;color:#233b49}
+.tense-review header{background:#e6f2f8;padding:clamp(1.15rem,4vw,2.3rem);border-radius:1.3rem;margin:1rem 0}
+.tense-review h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.08;margin:.3rem 0}
+.tense-review h2{font-size:clamp(1.5rem,4vw,2rem);margin:0 0 .55rem}
+.tense-review p{margin:.5rem 0}
+.tense-review nav,.tense-actions{display:flex;flex-wrap:wrap;gap:.65rem;align-items:center}
+.tense-review section{background:#fff;border:1px solid #d5e5ed;border-radius:1rem;padding:clamp(.85rem,3vw,1.5rem);margin:1rem 0;scroll-margin:1rem}
+.tense-review details{border-top:1px solid #dceaf0}
+.tense-review summary{cursor:pointer;font-weight:700;padding:.85rem .15rem}
+.tense-review summary span{font-weight:400;color:#385e70;display:inline-block;margin-inline-start:.4rem}
+.tense-notes{padding:0 .1rem 1rem}
+.tense-grid,#mix-types{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem}
+.tense-grid>div,.tense-example{background:#eff7fb;border-radius:.7rem;padding:.65rem .8rem}
+.tense-grid dt{font-weight:700}
+.tense-grid dd{margin:0;color:#294d61}
+.tense-review fieldset{min-inline-size:0;border:1px solid #d5e5ed;border-radius:.7rem;margin:.85rem 0;padding:.5rem .8rem}
+.tense-review legend{font-weight:700;padding:0 .25rem}
+.tense-review label{cursor:pointer;min-height:44px;display:flex;gap:.55rem;align-items:center;padding:.2rem .3rem}
+.tense-review button,.tense-review select,.tense-review .tense-link{font:inherit;min-height:44px;padding:.5rem .8rem;border:1px solid #87aebe;border-radius:.65rem;background:#edf7fb;color:#233b49}
+.tense-review button,.tense-review select{cursor:pointer}
+.tense-review .primary{background:#285a72;color:white;border-color:#285a72}
+.tense-review button[hidden]{display:none}
+.tense-count{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin:.55rem 0}
+.tense-review .tense-status{display:block;font-weight:700;margin:.6rem 0}
+.tense-review :focus-visible{outline:2px solid #285a72;outline-offset:2px}
+.tense-choices label:has(:checked){background:#eff7fb;border-radius:.5rem}
+.tense-feedback{padding:.4rem .6rem;background:#eff7fb;border-radius:.45rem;color:#264f65}
+.tense-feedback:empty{display:none}
+.tense-compare{padding-left:.7rem;border-inline-start:3px solid #9ec3d3}
+</style>
+<script defer src="./tense-bank.js"></script>
+<script defer src="./tense-review.js"></script>
+</head>
+<body>
+<main class="tense-review">
+<a href="./">← VQA</a>
+<header>
+  <p class="eyebrow">VQA · TOEIC GRAMMAR</p>
+  <h1>Ôn các thì TOEIC</h1>
+  <p>Chọn thì theo mốc thời gian và ngữ cảnh trong email, lịch giao hàng và báo cáo công việc.</p>
+</header>
+<nav aria-label="Nội dung">
+  <a class="tense-link" href="#learn">Học theo thì</a>
+  <a class="tense-link" href="#practice">Luyện từng thì</a>
+  <a class="tense-link" href="#mix">Bài trộn tuỳ chọn</a>
+</nav>
+<section id="learn">
+  <h2>Học theo thì</h2>
+  <p>Xác định mốc thời gian trước. Từ như <em lang="en">for</em>, <em lang="en">when</em> hay <em lang="en">this week</em> cần được đọc cùng cả câu.</p>
+  <p>S = chủ ngữ, V1 = động từ nguyên mẫu, V2 = dạng quá khứ, V3 = quá khứ phân từ. <a href="./lesson-5-language#verbs">Tra động từ bất quy tắc</a></p>
+  <div id="tense-notes"></div>
+</section>
+<section id="practice">
+  <h2>Luyện từng thì</h2>
+  <p>Mỗi thì có 6 câu. Chọn một đáp án cho mỗi câu rồi xem giải thích.</p>
+  <div id="tense-practice"></div>
+</section>
+<section id="mix">
+  <h2>Bài trộn tuỳ chọn</h2>
+  <p>Chọn ít nhất 2 thì và số câu muốn làm. Mỗi thì đã chọn đều xuất hiện trong bài.</p>
+  <form id="mix-settings">
+    <fieldset><legend>Các thì muốn ôn</legend><div id="mix-types"></div></fieldset>
+    <div class="tense-count">
+      <label for="mix-count">Số câu</label>
+      <select id="mix-count" name="count"></select>
+    </div>
+    <button class="primary" type="submit">Tạo bài trộn</button>
+  </form>
+  <p id="mix-status" role="status"></p>
+  <div id="mix-quiz"></div>
+</section>
+</main>
+</body>
+</html>
