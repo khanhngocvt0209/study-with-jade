@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lesson 5 · Ôn ngữ pháp | VQA</title>
+<link rel="stylesheet" href="./shared.css">
+<style>
+.l5{max-width:56rem;margin:auto;padding:1.25rem 1rem 4rem;color:#243b49}
+.l5 header{background:#e6f2f8;padding:clamp(1rem,4vw,2.3rem);border-radius:1.2rem;margin:1rem 0}
+.l5 h1{font-size:clamp(2rem,6vw,3rem);line-height:1.1;margin:.3rem 0}
+.l5 h2{margin-top:0}.l5 nav{display:flex;flex-wrap:wrap;gap:.7rem}
+.l5 section{background:#fff;border:1px solid #d5e5ed;border-radius:1rem;padding:clamp(.8rem,3vw,1.4rem);margin:1rem 0;scroll-margin:1rem}
+.l5 .scroller{overflow:auto;max-width:100%;margin:.7rem 0}
+.l5 table{width:100%;border-collapse:collapse;font-size:.95rem;text-align:left}
+.l5 th,.l5 td{padding:.5rem;border-bottom:1px solid #dceaf0}
+.l5 th{background:#eaf5fb}
+.l5 .family{min-width:37rem}
+.l5 details{margin:1rem 0}.l5 summary{cursor:pointer;font-weight:700}
+.l5 fieldset{padding:.65rem;border:1px solid #dceaf0;border-radius:.6rem;margin:.8rem 0;min-inline-size:0}
+.l5 legend{font-weight:600;padding:0 .25rem}.l5 label{display:block;padding:.4rem .2rem;cursor:pointer}
+.l5 input[type=text]{padding:.65rem;border:1px solid #aac7d5;border-radius:.5rem;width:min(100%,26rem);font:inherit}
+.l5 button{min-height:44px;padding:.65rem .9rem;font:inherit;cursor:pointer}
+.l5 .feedback{margin:.3rem 0 0;color:#215e78}
+.l5 .feedback:empty{display:none}
+.l5 output{display:block;font-weight:700;margin:.4rem 0}
+</style>
+<script defer src="./lesson-5-language.js"></script>
+</head>
+<body><main class="l5">
+<a href="./">← VQA</a>
+<header><p class="eyebrow">VQA · LESSON 5</p><h1>Động từ bất quy tắc &amp; Word families</h1>
+<p>Ôn cách kể lại việc đã xảy ra và chọn đúng dạng từ trong câu TOEIC Part 5.</p></header>
+<nav aria-label="Nội dung"><a href="#verbs">Động từ bất quy tắc</a><a href="#families">Word families</a><a href="#practice">Làm bài tập</a></nav>
+<section id="verbs"><h2>Động từ bất quy tắc</h2>
+<p>Dùng <strong>V2</strong> để kể lại việc đã xảy ra. Sau <strong>did/didn’t</strong>, dùng <strong>V1</strong>. Cột V3 dùng để tra cứu khi học bị động hoặc thì hoàn thành.</p>
+<p lang="en"><em>We found eight defective jackets yesterday. Did you send replacements?</em></p>
+<div class="scroller" tabindex="0" role="region" aria-label="Bảng động từ bất quy tắc"><table><thead><tr><th>V1</th><th>V2</th><th>V3</th><th>Nghĩa</th></tr></thead><tbody id="verb-list"></tbody></table></div></section>
+<section id="families"><h2>Word families</h2>
+<p>Nhìn vị trí chỗ trống để xác định từ loại, rồi đọc cả câu để chọn nghĩa. Vuốt ngang để xem hết bảng trên điện thoại.</p>
+<div class="scroller" tabindex="0" role="region" aria-label="Bảng word families"><table class="family"><thead><tr><th>Động từ</th><th>Danh từ</th><th>Tính từ</th><th>Trạng từ</th><th>Nghĩa theo ngữ cảnh</th></tr></thead><tbody id="family-list"></tbody></table></div>
+<ul>
+<li>Trước danh từ: <strong lang="en">an effective solution</strong> — cần tính từ.</li>
+<li>Sau mạo từ nếu chỗ trống là trung tâm cụm: <strong lang="en">an inspection</strong> — cần danh từ.</li>
+<li>Sau động từ để nói cách thực hiện: <strong lang="en">checked carefully</strong> — cần trạng từ.</li>
+<li>Sau <strong lang="en">could</strong>: <strong lang="en">Could you replace it?</strong> — dùng động từ nguyên mẫu.</li>
+</ul></section>
+<section id="practice"><h2>Luyện tập</h2>
+<details open><summary>Động từ bất quy tắc · 8 câu</summary><form id="verb-quiz"></form></details>
+<details><summary>Word families · 12 câu</summary><form id="family-quiz"></form></details>
+</section>
+</main></body></html>
