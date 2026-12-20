@@ -721,6 +721,108 @@ window.vqaReviewData = {
         "vi": "xử lý khiếu nại",
         "clip": "./lesson-5-audio/vocab-20.mp3"
       }
+    ],
+    "6": [
+      {
+        "en": "a courier",
+        "vi": "nhân viên chuyển phát",
+        "clip": "./lesson-6-audio/vocab-01.mp3"
+      },
+      {
+        "en": "a parcel",
+        "vi": "kiện hàng",
+        "clip": "./lesson-6-audio/vocab-02.mp3"
+      },
+      {
+        "en": "a tracking number",
+        "vi": "mã vận đơn",
+        "clip": "./lesson-6-audio/vocab-03.mp3"
+      },
+      {
+        "en": "in transit",
+        "vi": "đang vận chuyển",
+        "clip": "./lesson-6-audio/vocab-04.mp3"
+      },
+      {
+        "en": "a collection",
+        "vi": "việc đến lấy hàng",
+        "clip": "./lesson-6-audio/vocab-05.mp3"
+      },
+      {
+        "en": "a receipt",
+        "vi": "biên nhận",
+        "clip": "./lesson-6-audio/vocab-06.mp3"
+      },
+      {
+        "en": "sign for a parcel",
+        "vi": "ký nhận kiện hàng",
+        "clip": "./lesson-6-audio/vocab-07.mp3"
+      },
+      {
+        "en": "proof of delivery",
+        "vi": "chứng từ giao hàng",
+        "clip": "./lesson-6-audio/vocab-08.mp3"
+      },
+      {
+        "en": "outstanding",
+        "vi": "còn thiếu, chưa xử lý",
+        "clip": "./lesson-6-audio/vocab-09.mp3"
+      },
+      {
+        "en": "a shortage",
+        "vi": "sự thiếu hụt",
+        "clip": "./lesson-6-audio/vocab-10.mp3"
+      },
+      {
+        "en": "hear back from",
+        "vi": "nhận phản hồi từ",
+        "clip": "./lesson-6-audio/vocab-11.mp3"
+      },
+      {
+        "en": "forward an email",
+        "vi": "chuyển tiếp email",
+        "clip": "./lesson-6-audio/vocab-12.mp3"
+      },
+      {
+        "en": "attach a file",
+        "vi": "đính kèm tệp",
+        "clip": "./lesson-6-audio/vocab-13.mp3"
+      },
+      {
+        "en": "acknowledge receipt",
+        "vi": "xác nhận đã nhận",
+        "clip": "./lesson-6-audio/vocab-14.mp3"
+      },
+      {
+        "en": "a refund",
+        "vi": "khoản tiền hoàn lại",
+        "clip": "./lesson-6-audio/vocab-15.mp3"
+      },
+      {
+        "en": "an exchange",
+        "vi": "việc đổi hàng",
+        "clip": "./lesson-6-audio/vocab-16.mp3"
+      },
+      {
+        "en": "look into a problem",
+        "vi": "tìm hiểu vấn đề",
+        "clip": "./lesson-6-audio/vocab-17.mp3"
+      },
+      {
+        "en": "keep a case open",
+        "vi": "giữ hồ sơ chờ xử lý",
+        "clip": "./lesson-6-audio/vocab-18.mp3"
+      },
+      {
+        "en": "close a case",
+        "vi": "đóng hồ sơ vụ việc",
+        "clip": "./lesson-6-audio/vocab-19.mp3"
+      },
+      {
+        "en": "keep someone posted",
+        "vi": "cập nhật tin cho ai",
+        "clip": "./lesson-6-audio/vocab-20.mp3"
+      }
     ]
   },
   "context": {
@@ -1275,6 +1377,98 @@ window.vqaReviewData = {
         [
           "a batch number",
           "sample size"
+        ]
+      ]
+    ],
+    "6": [
+      [
+        "in transit",
+        "The driver has picked up our boxes. They are now ___.",
+        "in transit",
+        [
+          "in stock",
+          "on display"
+        ]
+      ],
+      [
+        "a tracking number",
+        "Please send the ___ so I can follow the parcel online.",
+        "tracking number",
+        [
+          "invoice date",
+          "delivery address"
+        ]
+      ],
+      [
+        "a refund",
+        "The buyer wants the money back. She has asked for a ___.",
+        "refund",
+        [
+          "receipt",
+          "parcel"
+        ]
+      ],
+      [
+        "attach a file",
+        "Can you ___ the photo to your email?",
+        "attach",
+        [
+          "sign",
+          "collect"
+        ]
+      ],
+      [
+        "outstanding",
+        "Ten of the twelve shirts arrived. Two are still ___.",
+        "outstanding",
+        [
+          "approved",
+          "available"
+        ]
+      ],
+      [
+        "forward an email",
+        "Please ___ the driver’s email to the accounts team.",
+        "forward",
+        [
+          "receive",
+          "print"
+        ]
+      ],
+      [
+        "an exchange",
+        "The customer needs a larger size and has requested an ___.",
+        "exchange",
+        [
+          "invoice",
+          "update"
+        ]
+      ],
+      [
+        "sign for a parcel",
+        "Did you ___ the parcel when the courier arrived?",
+        "sign for",
+        [
+          "look into",
+          "hear back from"
+        ]
+      ],
+      [
+        "proof of delivery",
+        "We need ___ to show that the customer received the goods.",
+        "proof of delivery",
+        [
+          "a refund",
+          "a shortage"
+        ]
+      ],
+      [
+        "keep someone posted",
+        "I’ll ___ you posted if the delivery time changes.",
+        "keep",
+        [
+          "hear",
+          "give"
         ]
       ]
     ]

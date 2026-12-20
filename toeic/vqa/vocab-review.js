@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const {banks,context} = window.vqaReviewData;
-  const labels = {'1':'Lesson 1','2':'Lesson 2','3':'Lesson 3','4':'Lesson 4','5':'Lesson 5','part-1':'TOEIC Part 1'};
+  const labels = {'1':'Lesson 1','2':'Lesson 2','3':'Lesson 3','4':'Lesson 4','5':'Lesson 5','6':'Lesson 6','part-1':'TOEIC Part 1'};
   const names = {quick:'Luyện nhanh',match:'Ghép từ với nghĩa',spell:'Nghe và gõ',context:'Điền cụm từ',missed:'Ôn mục sai'};
   const $ = id => document.getElementById(id);
   const requested = new URL(location.href).searchParams.get('lesson');
@@ -61,7 +61,7 @@
     });
   }
   function loadAudioSet() {
-    if (bank==='part-1'||bank==='5') return Promise.resolve();
+    if (bank==='part-1'||bank==='5'||bank==='6') return Promise.resolve();
     if (bank==='4') return window.l4Vocab?Promise.resolve():loadScript('./l4-vocab.js');
     if (bank==='3' ? window.vqaReviewLesson3Ready : window.vqaReviewBaseReady) return Promise.resolve();
     const base=window.vqaReviewBaseReady?Promise.resolve():Promise.all([1,2,3,4].map(i=>loadScript('./vqa-vocab-mp3-'+i+'.js'))).then(()=>{window.vqaReviewBaseReady=true;});
@@ -75,7 +75,7 @@
   function playWord(word) {
     stopAudio();
     let url=word.clip;
-    if (bank!=='part-1'&&bank!=='5') {
+    if (bank!=='part-1'&&bank!=='5'&&bank!=='6') {
       const clip=bank==='4'?window.l4Vocab?.[word.clip]:window.vqaVocabMp3?.[word.clip];
       if (!clip) { $('feedback').textContent='Chưa tải được âm thanh. Bạn có thể thử lại.';return; }
       const bytes=Uint8Array.from(atob(clip),c=>c.charCodeAt(0));
