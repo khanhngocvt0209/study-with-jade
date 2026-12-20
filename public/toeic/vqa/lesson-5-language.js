@@ -126,6 +126,7 @@
       for (const q of questionsUI) {
         const correct = normalise(current.answers[q.name] || '') === normalise(q.answer);
         if (correct) right++;
+        VqaPractice.mark(q.feedback.closest('fieldset'),correct);
         q.feedback.textContent = (correct ? 'Đúng. ' : 'Đáp án: ' + q.answer + '. ') + q.explanation;
       }
       score.textContent = 'Kết quả: ' + right + '/' + questionsUI.length;
@@ -134,7 +135,7 @@
       const input = form.elements.namedItem(name);
       if (input) input.value = answer;
     }
-    if (current.graded && current.answers) grade();
+    if (current.graded && current.answers && questionsUI.every(q=>current.answers[q.name])) grade();
     form.addEventListener('submit', event => {
       event.preventDefault();
       const answers = Object.fromEntries(new FormData(form));
@@ -146,7 +147,17 @@
       persist();
       grade();
     });
+    form.addEventListener('input', () => {
+      current={answers:Object.fromEntries(new FormData(form)),graded:false};
+      persist();
+      clearFeedback();
+    });
+    function clearFeedback(){
+      score.textContent='';
+      for(const q of questionsUI){VqaPractice.mark(q.feedback.closest('fieldset'),null);q.feedback.textContent='';}
+    }
     form.addEventListener('reset', () => {
+      clearFeedback();
       current = {};
       persist();
       score.textContent = '';
@@ -155,6 +166,30 @@
   }
   fillTable('verb-list', verbs);
   fillTable('family-list', families);
+  verbQuiz.push(['They ___ a reply last night. (get)','got','Last night chỉ quá khứ. Get → got.'],['Did she ___ the receipt? (keep)','keep','Sau did dùng nguyên mẫu keep.']);
   makeQuiz('verb-quiz', verbQuiz);
+  makeQuiz('verb-extra', [
+    ['We have ___ a cheaper supplier. (find)','found','Have + V3. Find → found → found.'],
+    ['The buyer ___ to the manager yesterday. (speak)','spoke','Yesterday dùng V2. Speak → spoke.'],
+    ['Has the inspector ___ the report yet? (write)','written','Has + chủ ngữ + V3. Write → written.'],
+    ['I ___ the warehouse at six last night. (leave)','left','Last night dùng V2. Leave → left.'],
+    ['We have already ___ a carrier. (choose)','chosen','Have + V3. Choose → chose → chosen.'],
+    ['They ___ us a discount on Monday last week. (give)','gave','Last week dùng V2. Give → gave.'],
+    ['The driver has ___ the wrong box. (take)','taken','Has + V3. Take → took → taken.'],
+    ['The meeting ___ an hour ago. (begin)','began','Ago dùng V2. Begin → began.'],
+    ['Have you ___ the payment yet? (make)','made','Have + chủ ngữ + V3. Make → made.'],
+    ['The samples have ___ to London. (go)','gone','Have + V3. Go → went → gone.']
+  ]);
+  const more = familyQuiz.splice(10);
+  makeQuiz('family-extra', more.concat([
+    ['We need written ___ before shipping. (approve)','approval','Written bổ nghĩa cho danh từ approval.'],
+    ['Please check the labels ___. (careful)','carefully','Trạng từ bổ nghĩa cho check.'],
+    ['The packing list is ___. (accuracy)','accurate','Sau is cần tính từ mô tả danh sách.'],
+    ['Can you ___ the order? (confirmation)','confirm','Sau can dùng động từ nguyên mẫu.'],
+    ['Our ___ sent an invoice. (supply)','supplier','Người gửi hoá đơn là nhà cung cấp.'],
+    ['Please arrange ___ by Friday. (deliver)','delivery','Sau arrange cần danh từ chỉ việc giao hàng.'],
+    ['The new process is more ___. (efficiency)','efficient','More + tính từ so sánh hiệu suất.'],
+    ['We received the payment ___. (prompt)','promptly','Trạng từ chỉ cách thức nhận thanh toán.']
+  ]));
   makeQuiz('family-quiz', familyQuiz);
 })();

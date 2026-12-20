@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="/toeic/vqa/shared.css">
   <link rel="stylesheet" href="./lesson.css">
   <link rel="stylesheet" href="./lesson-cards.css">
-</head>
+<link rel="stylesheet" href="./practice-tools.css"><script src="./practice-tools.js"></script></head>
 <body>
   <header class="topbar"><a class="brand" href="/toeic/vqa/">Study with Jade <span>୨ৎ</span></a></header>
   <main class="shell vqa-lesson-page lesson-two">
@@ -25,11 +25,7 @@
     <p id="vqaVoiceStatus" role="status"></p>
     <div id="app"></div>
   </main>
-  <audio id="listeningAudio" preload="none">
-    <source src="./lesson-2-listening-v3.mp3" type="audio/mpeg">
-    <source src="./lesson-2-listening-v3.ogg" type='audio/ogg; codecs="opus"'>
-  </audio>
-  <audio id="testAudio" preload="none" src="./lesson-2-audio-check-v3.mp3"></audio>
+  
   <script src="./vqa-voice-index.js"></script>
   <script src="./vqa-vocab-mp3-1.js"></script>
 <script src="./vqa-vocab-mp3-2.js"></script>
@@ -37,67 +33,694 @@
 <script src="./vqa-vocab-mp3-4.js"></script>
   <script src="./vqa-voice.js?v=3"></script>
   <script>
-const V=[["check emails", "/tʃek ˈiːmeɪlz/", "kiểm tra email"], ["reply to emails", "/rɪˈplaɪ tə ˈiːmeɪlz/", "trả lời email"], ["receive orders", "/rɪˈsiːv ˈɔːdəz/", "tiếp nhận đơn hàng"], ["process orders", "/ˈprəʊses ˈɔːdəz/", "xử lý đơn hàng"], ["confirm details", "/kənˈfɜːm ˈdiːteɪlz/", "xác nhận thông tin"], ["update information", "/ʌpˈdeɪt ˌɪnfəˈmeɪʃən/", "cập nhật thông tin"], ["prepare documents", "/prɪˈpeə ˈdɒkjəmənts/", "chuẩn bị tài liệu"], ["attend meetings", "/əˈtend ˈmiːtɪŋz/", "tham gia cuộc họp"], ["contact suppliers", "/ˈkɒntækt səˈplaɪəz/", "liên hệ nhà cung cấp"], ["follow up on orders", "/ˈfɒləʊ ʌp ɒn ˈɔːdəz/", "theo dõi đơn hàng"], ["purchase order (PO)", "/ˈpɜːtʃəs ˌɔːdə/", "đơn đặt hàng"], ["quantity", "/ˈkwɒntəti/", "số lượng"], ["order status", "/ˈɔːdə ˈsteɪtəs/", "tình trạng đơn hàng"], ["delivery date", "/dɪˈlɪvəri deɪt/", "ngày giao hàng"], ["deadline", "/ˈdedlaɪn/", "hạn chót"], ["shipment", "/ˈʃɪpmənt/", "lô hàng"], ["delay", "/dɪˈleɪ/", "sự chậm trễ"], ["available", "/əˈveɪləbl/", "có sẵn"], ["on time", "/ɒn taɪm/", "đúng hạn"], ["in stock", "/ɪn stɒk/", "còn hàng"]];
-const S=[["I/You/We/They + V", "I process orders."], ["He/She/It + V-s/es", "She processes orders."], ["don't / doesn't + V", "She doesn't process orders."], ["Do/Does + subject + V?", "Does she contact suppliers?"], ["Wh-word + do/does + subject + V?", "When does the supplier deliver the goods?"], ["Frequency adverbs before main verbs; after be", "I usually check emails. The goods are usually available."], ["Verb vs noun", "confirm → confirmation; deliver → delivery; communicate → communication; manage → management; inform → information"], ["Adjective vs adverb", "She is careful. She checks orders carefully."]];
-const Q=[["What do you do?", "I work as a merchandiser."], ["Who do you work for?", "I work for an international company."], ["Which department do you work in?", "I work in the merchandising department."], ["What is your main responsibility?", "My main responsibility is to handle customer orders."], ["What do you usually do in the morning?", "I usually check my emails."], ["Who do you communicate with?", "I communicate with customers and suppliers."], ["Do you attend meetings at work?", "Yes, I do. I attend meetings with my colleagues."], ["How often do you use English at work?", "I use English every day."], ["What do you do when there is a problem?", "I contact my manager or supplier."], ["Do you enjoy your job? Why?", "Yes, I do. I enjoy working with different people."], ["Who processes the orders?", "I process the orders."], ["When do you contact suppliers?", "I usually contact them in the morning."], ["What do you need to confirm?", "I need to confirm the quantity."], ["Are the products in stock?", "Yes, they are."], ["When is the delivery date?", "It is next Friday."], ["What do you do when there is a delay?", "I contact the supplier."]];
-const E=[["Review Lesson 1 – vocabulary", [["công ty", "company"], ["phòng ban", "department"], ["vị trí công việc", "position"], ["đồng nghiệp", "colleague"], ["quản lý", "manager"], ["khách hàng", "customer"], ["nhà cung cấp", "supplier"], ["trách nhiệm", "responsibility"], ["đơn hàng", "order"], ["thời hạn", "deadline"], ["làm việc cho một công ty", "work for a company"], ["làm việc tại một phòng ban", "work in a department"], ["làm nhân viên merchandising", "work as a merchandiser"], ["xử lý đơn hàng", "handle customer orders"], ["kiểm tra thông tin đơn hàng", "check order details"], ["xác nhận đơn hàng", "confirm an order"], ["theo dõi đơn hàng", "track orders"], ["kiểm tra email", "check emails"], ["trả lời email", "reply to emails"], ["liên hệ nhà cung cấp", "contact suppliers"], ["trao đổi với khách hàng", "communicate with customers"], ["cập nhật thông tin cho khách hàng", "update customers"], ["tham gia cuộc họp", "attend meetings"], ["giải quyết vấn đề", "solve problems"], ["đáp ứng thời hạn", "meet deadlines"]]], ["Review Lesson 1 – structures", [["I work _____ an international company.", "for", ["as", "for", "in", "to"]], ["I work _____ a merchandiser.", "as", ["as", "in", "for", "on"]], ["My job is to _____ customer orders.", "handle", ["handling", "handles", "handle", "handled"]], ["I'm responsible for _____ orders.", "tracking", ["track", "tracking", "tracks", "tracked"]], ["I usually _____ my emails in the morning.", "check", ["checking", "checks", "checked", "check"]], ["My manager _____ meetings every Monday.", "attends", ["attends", "attend", "attending", "to attend"]], ["I often communicate _____ foreign customers.", "with", ["at", "on", "with", "of"]], ["We need to _____ the deadline.", "meet", ["meeting", "meet", "meets", "met"]], ["What _____ you do at work?", "do", ["are", "is", "does", "do"]], ["Who do you usually work _____?", "with", ["with", "at", "on", "about"]]]], ["Vocabulary in context", [["I usually _____ my emails before starting work.", "check", ["attend", "check", "deliver", "receive"]], ["We need to _____ the quantity before processing the order.", "confirm", ["confirm", "attend", "meet", "reply"]], ["The customer wants to know the order _____.", "status", ["department", "meeting", "status", "colleague"]], ["The final date for completing a task is called a _____.", "deadline", ["shipment", "quantity", "supplier", "deadline"]], ["I contact the supplier to _____ on an order.", "follow up", ["turn off", "follow up", "look after", "put on"]], ["The products are available and ready to sell. They are _____.", "in stock", ["in stock", "on time", "at work", "in charge"]], ["The goods arrive later than expected. There is a _____.", "delay", ["document", "meeting", "delay", "quantity"]], ["We need to _____ the order information in the system.", "update", ["attend", "meet", "reply", "update"]]]], ["Grammar", [["My colleague _____ orders every morning.", "processes", ["process", "processes", "processing", "is process"]], ["We _____ contact customers directly.", "don't", ["doesn't", "aren't", "don't", "isn't"]], ["_____ your manager attend daily meetings?", "Does", ["Do", "Is", "Are", "Does"]], ["What time _____ you usually start work?", "do", ["do", "does", "are", "is"]], ["The supplier _____ deliver goods on Sundays.", "doesn't", ["don't", "isn't", "doesn't", "aren't"]], ["Each order _____ a different delivery date.", "has", ["have", "has", "having", "are having"]], ["There _____ two shipments today.", "are", ["is", "have", "has", "are"]], ["Good _____ helps us work effectively.", "communication", ["communicate", "communication", "communicative", "communicatively"]], ["Please _____ the delivery date.", "confirm", ["confirm", "confirmation", "confirmed", "confirming"]], ["She checks the order information very _____.", "carefully", ["careful", "care", "carefully", "caring"]]]], ["Correct the mistakes", [["She check emails every morning.", "She checks emails every morning."], ["My manager don't work on Sundays.", "My manager doesn't work on Sundays."], ["Does your colleague processes orders?", "Does your colleague process orders?"], ["I usually am check the order status.", "I usually check the order status."], ["Each supplier have a different delivery date.", "Each supplier has a different delivery date."], ["There have three orders in the system.", "There are three orders in the system."], ["Good communicate is important at work.", "Good communication is important at work."], ["He prepares documents very careful.", "He prepares documents very carefully."]]], ["Sentence building", [["usually / I / emails / check / morning / every", "I usually check emails every morning."], ["suppliers / she / contact / does / ?", "Does she contact suppliers?"], ["doesn't / manager / orders / my / process", "My manager doesn't process orders."], ["often / how / attend / you / do / meetings / ?", "How often do you attend meetings?"], ["responsible / I / for / managing / am / orders", "I am responsible for managing orders."], ["the / confirms / supplier / delivery date / the", "The supplier confirms the delivery date."]]], ["Speaking translation", [["Tôi thường kiểm tra email vào buổi sáng.", "I usually check emails in the morning."], ["Tôi chịu trách nhiệm quản lý đơn hàng.", "I am responsible for managing orders."], ["Đồng nghiệp của tôi xử lý đơn hàng mỗi ngày.", "My colleague processes orders every day."], ["Cô ấy không làm việc vào Chủ nhật.", "She doesn't work on Sundays."], ["Bạn có thường xuyên liên hệ với nhà cung cấp không?", "Do you often contact suppliers?"], ["Khi nào nhà cung cấp giao hàng?", "When does the supplier deliver the goods?"], ["Tôi cần xác nhận số lượng.", "I need to confirm the quantity."], ["Chúng tôi cần cập nhật tình trạng đơn hàng.", "We need to update the order status."]]]];
-const D=[["I usually ...", "check emails", "I usually check emails."], ["I usually ...", "track orders", "I usually track orders."], ["I usually ...", "contact suppliers", "I usually contact suppliers."], ["I usually ...", "attend meetings", "I usually attend meetings."], ["I usually ...", "reply to emails", "I usually reply to emails."], ["I'm responsible for ...", "handling orders", "I'm responsible for handling orders."], ["I'm responsible for ...", "checking order details", "I'm responsible for checking order details."], ["I'm responsible for ...", "tracking orders", "I'm responsible for tracking orders."], ["I'm responsible for ...", "contacting suppliers", "I'm responsible for contacting suppliers."], ["I'm responsible for ...", "updating customers", "I'm responsible for updating customers."], ["I need to ...", "confirm an order", "I need to confirm an order."], ["I need to ...", "reply to emails", "I need to reply to emails."], ["I need to ...", "solve problems", "I need to solve problems."], ["I need to ...", "meet deadlines", "I need to meet deadlines."], ["I need to ...", "contact customers", "I need to contact customers."], ["My colleague usually ...", "process orders", "My colleague usually processes orders."], ["My colleague usually ...", "check emails", "My colleague usually checks emails."], ["My colleague usually ...", "contact suppliers", "My colleague usually contacts suppliers."]];
-const R=[["What is the order number?", "PO-1025"], ["What product does the customer order?", "Cotton T-shirts."], ["How many pieces does the customer need?", "500 pieces."], ["Who is the supplier?", "ABC Manufacturing."], ["What is the order status?", "Confirmed."], ["When is the delivery date?", "December 15."], ["Are the products in stock?", "Yes, they are."], ["Is there a delivery problem?", "No, there is not."]];const transcript="Hi, I\u2019m Sarah. I work in the merchandising department of an international company. I usually start work at eight thirty. Every morning, I check my emails and review new purchase orders. I contact suppliers to confirm quantities and delivery dates. In the afternoon, I update the order information and attend meetings with my team. I sometimes work with the shipping department when there is a delivery problem.";const lq=[["Which department does Sarah work in?", "The merchandising department."], ["What time does she start work?", "8:30."], ["What does she do every morning?", "She checks emails and reviews new purchase orders."], ["Why does she contact suppliers?", "To confirm quantities and delivery dates."], ["What does she do in the afternoon?", "She updates order information and attends meetings."], ["When does she work with the shipping department?", "When there is a delivery problem."]];let plays=0,busy=false,listeningError='';
-const listeningAudio=document.getElementById('listeningAudio');
-const testAudio=document.getElementById('testAudio');
-let restartListening=false;
+const V = [
+  ["check emails", "/tʃek ˈiːmeɪlz/", "kiểm tra email"],
+  ["reply to emails", "/rɪˈplaɪ tə ˈiːmeɪlz/", "trả lời email"],
+  ["receive orders", "/rɪˈsiːv ˈɔːdəz/", "tiếp nhận đơn hàng"],
+  ["process orders", "/ˈprəʊses ˈɔːdəz/", "xử lý đơn hàng"],
+  ["confirm details", "/kənˈfɜːm ˈdiːteɪlz/", "xác nhận thông tin"],
+  ["update information", "/ʌpˈdeɪt ˌɪnfəˈmeɪʃən/", "cập nhật thông tin"],
+  ["prepare documents", "/prɪˈpeə ˈdɒkjəmənts/", "chuẩn bị tài liệu"],
+  ["attend meetings", "/əˈtend ˈmiːtɪŋz/", "tham gia cuộc họp"],
+  ["contact suppliers", "/ˈkɒntækt səˈplaɪəz/", "liên hệ nhà cung cấp"],
+  ["follow up on orders", "/ˈfɒləʊ ʌp ɒn ˈɔːdəz/", "theo dõi đơn hàng"],
+  ["purchase order (PO)", "/ˈpɜːtʃəs ˌɔːdə/", "đơn đặt hàng"],
+  ["quantity", "/ˈkwɒntəti/", "số lượng"],
+  ["order status", "/ˈɔːdə ˈsteɪtəs/", "tình trạng đơn hàng"],
+  ["delivery date", "/dɪˈlɪvəri deɪt/", "ngày giao hàng"],
+  ["deadline", "/ˈdedlaɪn/", "hạn chót"],
+  ["shipment", "/ˈʃɪpmənt/", "lô hàng"],
+  ["delay", "/dɪˈleɪ/", "sự chậm trễ"],
+  ["available", "/əˈveɪləbl/", "có sẵn"],
+  ["on time", "/ɒn taɪm/", "đúng hạn"],
+  ["in stock", "/ɪn stɒk/", "còn hàng"],
+];
+const S = [
+  ["I/You/We/They + V", "I process orders."],
+  ["He/She/It + V-s/es", "She processes orders."],
+  ["don't / doesn't + V", "She doesn't process orders."],
+  ["Do/Does + subject + V?", "Does she contact suppliers?"],
+  [
+    "Wh-word + do/does + subject + V?",
+    "When does the supplier deliver the goods?",
+  ],
+  [
+    "Frequency adverbs before main verbs; after be",
+    "I usually check emails. The goods are usually available.",
+  ],
+  [
+    "Verb vs noun",
+    "confirm → confirmation; deliver → delivery; communicate → communication; manage → management; inform → information",
+  ],
+  ["Adjective vs adverb", "She is careful. She checks orders carefully."],
+];
+const Q = [
+  ["What do you do?", "I work as a merchandiser."],
+  ["Who do you work for?", "I work for an international company."],
+  [
+    "Which department do you work in?",
+    "I work in the merchandising department.",
+  ],
+  [
+    "What is your main responsibility?",
+    "My main responsibility is to handle customer orders.",
+  ],
+  ["What do you usually do in the morning?", "I usually check my emails."],
+  [
+    "Who do you communicate with?",
+    "I communicate with customers and suppliers.",
+  ],
+  [
+    "Do you attend meetings at work?",
+    "Yes, I do. I attend meetings with my colleagues.",
+  ],
+  ["How often do you use English at work?", "I use English every day."],
+  [
+    "What do you do when there is a problem?",
+    "I contact my manager or supplier.",
+  ],
+  [
+    "Do you enjoy your job? Why?",
+    "Yes, I do. I enjoy working with different people.",
+  ],
+  ["Who processes the orders?", "I process the orders."],
+  ["When do you contact suppliers?", "I usually contact them in the morning."],
+  ["What do you need to confirm?", "I need to confirm the quantity."],
+  ["Are the products in stock?", "Yes, they are."],
+  ["When is the delivery date?", "It is next Friday."],
+  ["What do you do when there is a delay?", "I contact the supplier."],
+];
+const E = [
+  [
+    "Review Lesson 1 – vocabulary",
+    [
+      ["công ty", "company"],
+      ["phòng ban", "department"],
+      ["vị trí công việc", "position"],
+      ["đồng nghiệp", "colleague"],
+      ["quản lý", "manager"],
+      ["khách hàng", "customer"],
+      ["nhà cung cấp", "supplier"],
+      ["trách nhiệm", "responsibility"],
+      ["đơn hàng", "order"],
+      ["thời hạn", "deadline"],
+      ["làm việc cho một công ty", "work for a company"],
+      ["làm việc tại một phòng ban", "work in a department"],
+      ["làm nhân viên merchandising", "work as a merchandiser"],
+      ["xử lý đơn hàng", "handle customer orders"],
+      ["kiểm tra thông tin đơn hàng", "check order details"],
+      ["xác nhận đơn hàng", "confirm an order"],
+      ["theo dõi đơn hàng", "track orders"],
+      ["kiểm tra email", "check emails"],
+      ["trả lời email", "reply to emails"],
+      ["liên hệ nhà cung cấp", "contact suppliers"],
+      ["trao đổi với khách hàng", "communicate with customers"],
+      ["cập nhật thông tin cho khách hàng", "update customers"],
+      ["tham gia cuộc họp", "attend meetings"],
+      ["giải quyết vấn đề", "solve problems"],
+      ["đáp ứng thời hạn", "meet deadlines"],
+    ],
+  ],
+  [
+    "Review Lesson 1 – structures",
+    [
+      [
+        "I work _____ an international company.",
+        "for",
+        ["as", "for", "in", "to"],
+      ],
+      ["I work _____ a merchandiser.", "as", ["as", "in", "for", "on"]],
+      [
+        "My job is to _____ customer orders.",
+        "handle",
+        ["handling", "handles", "handle", "handled"],
+      ],
+      [
+        "I'm responsible for _____ orders.",
+        "tracking",
+        ["track", "tracking", "tracks", "tracked"],
+      ],
+      [
+        "I usually _____ my emails in the morning.",
+        "check",
+        ["checking", "checks", "checked", "check"],
+      ],
+      [
+        "My manager _____ meetings every Monday.",
+        "attends",
+        ["attends", "attend", "attending", "to attend"],
+      ],
+      [
+        "I often communicate _____ foreign customers.",
+        "with",
+        ["at", "on", "with", "of"],
+      ],
+      [
+        "We need to _____ the deadline.",
+        "meet",
+        ["meeting", "meet", "meets", "met"],
+      ],
+      ["What _____ you do at work?", "do", ["are", "is", "does", "do"]],
+      ["Who do you usually work _____?", "with", ["with", "at", "on", "about"]],
+    ],
+  ],
+  [
+    "Vocabulary in context",
+    [
+      [
+        "I usually _____ my emails before starting work.",
+        "check",
+        ["attend", "check", "deliver", "receive"],
+      ],
+      [
+        "We need to _____ the quantity before processing the order.",
+        "confirm",
+        ["confirm", "attend", "meet", "reply"],
+      ],
+      [
+        "The customer wants to know the order _____.",
+        "status",
+        ["department", "meeting", "status", "colleague"],
+      ],
+      [
+        "The final date for completing a task is called a _____.",
+        "deadline",
+        ["shipment", "quantity", "supplier", "deadline"],
+      ],
+      [
+        "I contact the supplier to _____ on an order.",
+        "follow up",
+        ["turn off", "follow up", "look after", "put on"],
+      ],
+      [
+        "The products are available and ready to sell. They are _____.",
+        "in stock",
+        ["in stock", "on time", "at work", "in charge"],
+      ],
+      [
+        "The goods arrive later than expected. There is a _____.",
+        "delay",
+        ["document", "meeting", "delay", "quantity"],
+      ],
+      [
+        "We need to _____ the order information in the system.",
+        "update",
+        ["attend", "meet", "reply", "update"],
+      ],
+    ],
+  ],
+  [
+    "Grammar",
+    [
+      [
+        "My colleague _____ orders every morning.",
+        "processes",
+        ["process", "processes", "processing", "is process"],
+      ],
+      [
+        "We _____ contact customers directly.",
+        "don't",
+        ["doesn't", "aren't", "don't", "isn't"],
+      ],
+      [
+        "_____ your manager attend daily meetings?",
+        "Does",
+        ["Do", "Is", "Are", "Does"],
+      ],
+      [
+        "What time _____ you usually start work?",
+        "do",
+        ["do", "does", "are", "is"],
+      ],
+      [
+        "The supplier _____ deliver goods on Sundays.",
+        "doesn't",
+        ["don't", "isn't", "doesn't", "aren't"],
+      ],
+      [
+        "Each order _____ a different delivery date.",
+        "has",
+        ["have", "has", "having", "are having"],
+      ],
+      ["There _____ two shipments today.", "are", ["is", "have", "has", "are"]],
+      [
+        "Good _____ helps us work effectively.",
+        "communication",
+        ["communicate", "communication", "communicative", "communicatively"],
+      ],
+      [
+        "Please _____ the delivery date.",
+        "confirm",
+        ["confirm", "confirmation", "confirmed", "confirming"],
+      ],
+      [
+        "She checks the order information very _____.",
+        "carefully",
+        ["careful", "care", "carefully", "caring"],
+      ],
+    ],
+  ],
+  [
+    "Correct the mistakes",
+    [
+      ["She check emails every morning.", "She checks emails every morning."],
+      [
+        "My manager don't work on Sundays.",
+        "My manager doesn't work on Sundays.",
+      ],
+      [
+        "Does your colleague processes orders?",
+        "Does your colleague process orders?",
+      ],
+      [
+        "I usually am check the order status.",
+        "I usually check the order status.",
+      ],
+      [
+        "Each supplier have a different delivery date.",
+        "Each supplier has a different delivery date.",
+      ],
+      [
+        "There have three orders in the system.",
+        "There are three orders in the system.",
+      ],
+      [
+        "Good communicate is important at work.",
+        "Good communication is important at work.",
+      ],
+      [
+        "He prepares documents very careful.",
+        "He prepares documents very carefully.",
+      ],
+    ],
+  ],
+  [
+    "Sentence building",
+    [
+      [
+        "usually / I / emails / check / morning / every",
+        "I usually check emails every morning.",
+      ],
+      ["suppliers / she / contact / does / ?", "Does she contact suppliers?"],
+      [
+        "doesn't / manager / orders / my / process",
+        "My manager doesn't process orders.",
+      ],
+      [
+        "often / how / attend / you / do / meetings / ?",
+        "How often do you attend meetings?",
+      ],
+      [
+        "responsible / I / for / managing / am / orders",
+        "I am responsible for managing orders.",
+      ],
+      [
+        "the / confirms / supplier / delivery date / the",
+        "The supplier confirms the delivery date.",
+      ],
+    ],
+  ],
+  [
+    "Speaking translation",
+    [
+      [
+        "Tôi thường kiểm tra email vào buổi sáng.",
+        "I usually check emails in the morning.",
+      ],
+      [
+        "Tôi chịu trách nhiệm quản lý đơn hàng.",
+        "I am responsible for managing orders.",
+      ],
+      [
+        "Đồng nghiệp của tôi xử lý đơn hàng mỗi ngày.",
+        "My colleague processes orders every day.",
+      ],
+      ["Cô ấy không làm việc vào Chủ nhật.", "She doesn't work on Sundays."],
+      [
+        "Bạn có thường xuyên liên hệ với nhà cung cấp không?",
+        "Do you often contact suppliers?",
+      ],
+      [
+        "Khi nào nhà cung cấp giao hàng?",
+        "When does the supplier deliver the goods?",
+      ],
+      ["Tôi cần xác nhận số lượng.", "I need to confirm the quantity."],
+      [
+        "Chúng tôi cần cập nhật tình trạng đơn hàng.",
+        "We need to update the order status.",
+      ],
+    ],
+  ],
+];
+const oldBank=E[0][1].splice(10);
+E.push(['Review · workplace phrases',oldBank.slice(0,10)],['Review · daily tasks',oldBank.slice(10).concat(V.slice(2,7).map(v=>[v[2],v[0]]))]);
+E[2][1].push(['We ___ documents for customs.','prepare',['arrive','prepare','attend']],['The goods arrived exactly as scheduled, right ___ time.','on',['in','at','on']]);
+E[4][1].push(['The two shipments is late.','The two shipments are late.'],['Does he checks the labels?','Does he check the labels?']);
+E[5][1].push(['orders / we / process / daily','We process orders daily.'],['the goods / in stock / are','The goods are in stock.'],['the quantity / please / confirm','Please confirm the quantity.'],['a delay / is / there','There is a delay.']);
+E[6][1].push(['Tôi cần trả lời email.','I need to reply to emails.'],['Tôi cần xác nhận một đơn hàng.','I need to confirm an order.']);
 
-function updateListenControls(){
-  const button=document.getElementById('listenBtn');
-  if(!button)return;
-  button.disabled=busy||plays>=2;
-  button.textContent=busy?'Playing…':`Listen (${plays}/2)`;
-  document.getElementById('listenTestBtn').disabled=busy;
-  document.getElementById('listenStatus').textContent=listeningError;
+const reasons=[
+  [],
+  [
+    "Work for + công ty.",
+    "Work as + nghề nghiệp.",
+    "To handle orders là xử lý đơn hàng.",
+    "Responsible for + V-ing.",
+    "Check emails là kiểm tra thư.",
+    "My manager số ít nên attend thêm s.",
+    "Communicate with + người.",
+    "Meet a deadline là kịp hạn.",
+    "What do you do dùng trợ động từ do với you.",
+    "Work with + người cùng làm việc."
+  ],
+  [
+    "Check emails là kiểm tra thư.",
+    "Confirm the quantity là xác nhận số lượng.",
+    "Order status cho biết tình trạng đơn.",
+    "Deadline là hạn cuối.",
+    "Follow up on là theo dõi và hỏi lại.",
+    "In stock là còn hàng.",
+    "Delay chỉ việc trễ hơn dự kiến.",
+    "Update là cập nhật dữ liệu.",
+    "Prepare documents là chuẩn bị chứng từ.",
+    "On time là đúng giờ đã hẹn."
+  ],
+  [
+    "My colleague số ít nên thêm es.",
+    "We dùng do not.",
+    "Your manager số ít dùng Does.",
+    "You dùng trợ động từ do.",
+    "The supplier số ít dùng does not.",
+    "Each + danh từ số ít dùng has.",
+    "Two shipments số nhiều dùng are.",
+    "Cần danh từ sau tính từ good.",
+    "Sau please dùng V1.",
+    "Trạng từ bổ nghĩa cho checks."
+  ],
+  [
+    "She số ít nên thêm s.",
+    "Doesn’t + V1.",
+    "Does + chủ ngữ + V1.",
+    "Usually đứng trước check.",
+    "Each đi với danh từ số ít và has.",
+    "Three orders đi với are.",
+    "Good bổ nghĩa cho danh từ communication.",
+    "Carefully là trạng từ bổ nghĩa cho prepares.",
+    "Two shipments số nhiều dùng are.",
+    "Sau does dùng V1."
+  ],
+  [
+    "Usually đứng trước check.",
+    "Does + she + V1.",
+    "Phủ định với chủ ngữ số ít dùng doesn’t + V1.",
+    "How often + do + you + V1?",
+    "Responsible for + V-ing.",
+    "Supplier số ít nên thêm s.",
+    "Daily chỉ tần suất, có thể đứng cuối.",
+    "In stock là cụm chỉ tình trạng sau are.",
+    "Please + động từ nguyên mẫu.",
+    "There is + danh từ số ít."
+  ]
+];
+const D = [
+  ["I usually ...", "check emails", "I usually check emails."],
+  ["I usually ...", "track orders", "I usually track orders."],
+  ["I usually ...", "contact suppliers", "I usually contact suppliers."],
+  ["I usually ...", "attend meetings", "I usually attend meetings."],
+  ["I usually ...", "reply to emails", "I usually reply to emails."],
+  [
+    "I'm responsible for ...",
+    "handling orders",
+    "I'm responsible for handling orders.",
+  ],
+  [
+    "I'm responsible for ...",
+    "checking order details",
+    "I'm responsible for checking order details.",
+  ],
+  [
+    "I'm responsible for ...",
+    "tracking orders",
+    "I'm responsible for tracking orders.",
+  ],
+  [
+    "I'm responsible for ...",
+    "contacting suppliers",
+    "I'm responsible for contacting suppliers.",
+  ],
+  [
+    "I'm responsible for ...",
+    "updating customers",
+    "I'm responsible for updating customers.",
+  ],
+  ["I need to ...", "confirm an order", "I need to confirm an order."],
+  ["I need to ...", "reply to emails", "I need to reply to emails."],
+  ["I need to ...", "solve problems", "I need to solve problems."],
+  ["I need to ...", "meet deadlines", "I need to meet deadlines."],
+  ["I need to ...", "contact customers", "I need to contact customers."],
+  [
+    "My colleague usually ...",
+    "process orders",
+    "My colleague usually processes orders.",
+  ],
+  [
+    "My colleague usually ...",
+    "check emails",
+    "My colleague usually checks emails.",
+  ],
+  [
+    "My colleague usually ...",
+    "contact suppliers",
+    "My colleague usually contacts suppliers.",
+  ],
+];
+const R = [
+  ["What is the order number?", "PO-1025"],
+  ["What product does the customer order?", "Cotton T-shirts."],
+  ["How many pieces does the customer need?", "500 pieces."],
+  ["Who is the supplier?", "ABC Manufacturing."],
+  ["What is the order status?", "Confirmed."],
+  ["When is the delivery date?", "December 15."],
+  ["Are the products in stock?", "Yes, they are."],
+  ["Is there a delivery problem?", "No, there is not."],
+];
+const transcript =
+  "Hi, I\u2019m Sarah. I work in the merchandising department of an international company. I usually start work at eight thirty. Every morning, I check my emails and review new purchase orders. I contact suppliers to confirm quantities and delivery dates. In the afternoon, I update the order information and attend meetings with my team. I sometimes work with the shipping department when there is a delivery problem.";
+const lq = [
+  ["Which department does Sarah work in?", "The merchandising department."],
+  ["What time does she start work?", "8:30."],
+  [
+    "What does she do every morning?",
+    "She checks emails and reviews new purchase orders.",
+  ],
+  [
+    "Why does she contact suppliers?",
+    "To confirm quantities and delivery dates.",
+  ],
+  [
+    "What does she do in the afternoon?",
+    "She updates order information and attends meetings.",
+  ],
+  [
+    "When does she work with the shipping department?",
+    "When there is a delivery problem.",
+  ],
+];
+lq.push(['What kind of company does Sarah work for?','An international company.'],['What type of orders does she review?','New purchase orders.'],['Who does she attend meetings with?','Her team.'],['How often does she work with shipping?','Sometimes.']);
+const clues=[/merchandis/i,/(8[:. ]30|eight.thirty|half past eight)/i,/e-?mail.*order|order.*e-?mail/i,/quantit.*(date|deliver)|(date|deliver).*quantit/i,/updat.*meet|meet.*updat/i,/(deliver|ship).*(issue|problem|delay)|(issue|problem|delay).*(deliver|ship)/i,/international/i,/purchase order/i,/team/i,/sometimes|occasionally|from time to time/i];
+const listenWhy=['Department hỏi phòng ban, không hỏi loại công ty.','Start work chỉ giờ bắt đầu. Eight thirty là 8 giờ 30.','Every morning mở đầu hai việc cần nêu, kiểm tra email và xem đơn mua hàng.','To confirm chỉ mục đích, gồm cả số lượng và ngày giao.','In the afternoon dẫn vào việc cập nhật đơn và dự họp.','When ở đây hỏi tình huống phát sinh vấn đề giao hàng.','International bổ nghĩa cho company.','Review đi với new purchase orders.','With my team cho biết người cùng dự họp.','Sometimes là trạng từ chỉ tần suất.'];
+function checkListening(){
+ if(!complete('l',lq.length))return;
+ let points=0;
+ lq.forEach((q,i)=>{
+  const correct=clues[i].test(answers['l'+i]);
+  points+=Number(correct);
+  const note=document.getElementById('why'+i);
+  VqaPractice.mark(note.parentElement,correct);
+  note.textContent=(correct?'Đúng ý · ':'Đối chiếu · ')+q[1]+' '+listenWhy[i];
+ });
+ document.getElementById('listKey').hidden=false;
+ document.getElementById('listen-score').textContent=points+'/10 · Chấm theo từ khoá. Giáo viên có thể chấp nhận cách diễn đạt tương đương.';
+ results.listen=points;save();
 }
-
-function onListeningError(){
-  if(!busy)return;
-  busy=false;
-  restartListening=true;
-  listeningError='Audio could not play. Your attempt was not counted. Select Listen to try again.';
-  updateListenControls();
-}
-
-listeningAudio.addEventListener('ended',()=>{
-  if(!busy)return;
-  busy=false;
-  plays++;
-  updateListenControls();
-});
-listeningAudio.addEventListener('error',onListeningError);
-
-function listen(){
-  if(busy||plays>=2)return;
-  testAudio.pause();
-  window.vqaVoice.stop();
-  listeningError='';
-  busy=true;
-  updateListenControls();
-  if(restartListening){
-    restartListening=false;
-    listeningAudio.load();
+R.push(Q[12],Q[15]);
+let series=0;
+const tabs = [
+  "Vocabulary",
+  "Grammar",
+  "Practice & Review",
+  "Speaking drills",
+  "Quick response",
+  "Role-play",
+  "My working day",
+  "Progress",
+  "Listening",
+];
+let tab = 0,
+  ex = 0,
+  idx = 0,
+  mode = 0,
+  answers = {},
+  results = {},
+  marks = {},
+  timer = null;
+try {
+  ({
+    answers = {},
+    results = {},
+    marks = {},
+  } = JSON.parse(localStorage.getItem("vqa02") || "{}"));
+} catch (e) {}
+for(let j=10;j<25;j++){
+  if(answers['0-'+j]!==undefined){
+    answers[(j<20?7:8)+'-'+(j%10)]??=answers['0-'+j];delete answers['0-'+j];delete results[0];
   }
-  listeningAudio.currentTime=0;
-  listeningAudio.play().catch(onListeningError);
 }
+const app = document.getElementById("app");
+const esc = (s) =>
+  String(s).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
+  );
+function save() {
+  try {
+    localStorage.setItem("vqa02", JSON.stringify({ answers, results, marks }));
+  } catch (e) {}
+}
+function speak(t) {
 
-function playListeningTest(){
-  if(busy)return;
-  window.vqaVoice.stop();
-  testAudio.currentTime=0;
-  listeningError='';
-  updateListenControls();
-  testAudio.play().catch(()=>{
-    if(busy)return;
-    listeningError='Test audio could not play. Select Test audio to try again.';
-    updateListenControls();
-  });
+  window.vqaVoice.play(t);
 }
-const tabs=['Vocabulary','Grammar','Practice & Review','Speaking drills','Quick response','Role-play','My working day','Progress','Listening'];let tab=0,ex=0,idx=0,mode=0,answers={},results={},marks={},timer=null;try{({answers={},results={},marks={}}=JSON.parse(localStorage.getItem('vqa02')||'{}'))}catch(e){}const app=document.getElementById('app');const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){try{localStorage.setItem('vqa02',JSON.stringify({answers,results,marks}))}catch(e){}}function speak(t){if(busy)return;testAudio.pause();window.vqaVoice.play(t)}function audio(t){return `<button data-say="${esc(t)}" aria-label="Listen to ${esc(t)}">🔊</button>`}function go(n){window.vqaVoice.stop();clearInterval(timer);tab=n;idx=0;mode=0;render()}function render(){document.getElementById('nav').innerHTML=tabs.map((t,i)=>`<button class="${tab===i?'active':''}" aria-pressed="${tab===i}" onclick="go(${i})">${t}</button>`).join('');let h='';if(tab===0)h=`<section><h2>Vocabulary bank</h2><p>Listen, repeat, then mark each phrase you can use without help.</p><div class="vocabulary-list"><table><thead><tr><th scope="col">No.</th><th scope="col">Word / phrase</th><th scope="col">Meaning</th><th scope="col">Practice</th></tr></thead><tbody>${V.map((v,i)=>`<tr><td>${i+1}</td><th scope="row">${esc(v[0])}<br><small>${esc(v[1])}</small></th><td lang="vi">${esc(v[2])}</td><td>${audio(v[0])} <label><input type="checkbox" ${marks[i]?'checked':''} onchange="marks[${i}]=this.checked;save()"> Know</label></td></tr>`).join('')}</tbody></table></div><p><a class="outline" href="./vocab-review?lesson=2">Luyện từ vựng →</a></p><div class="row practice-links"><button onclick="go(4)">Practise quick responses</button><button onclick="go(1)">Review the sentence patterns</button></div></section>`;if(tab===1)h=`<section><h2>Key structures</h2><div class="card-grid">${S.map(s=>`<article class="learning-card"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${audio(s[1])}</article>`).join('')}</div><p class="compact-task"><strong>TOEIC Part 5</strong><br>Check the word that follows the gap. Then choose the form that fits the sentence.</p></section>`;if(tab===2){let e=E[ex];h=`<section><h2>Practice</h2><div class="row">${E.map((x,i)=>`<button class="${i===ex?'active':''}" onclick="ex=${i};render()">${i+1}</button>`).join('')}</div><h3>${ex+1}. ${e[0]}</h3><p>${ex===6?'Say each answer aloud, then reveal a model. Teacher checks equivalent answers.':'Complete the task, then say each complete answer aloud.'}</p>${e[1].map((q,i)=>{let k=ex+'-'+i;return `<div class="q"><b>${i+1}. ${esc(q[0])}</b><p>${ex===6?`<button onclick="this.nextElementSibling.hidden=false">Reveal model</button><span hidden> ${esc(q[1])} ${audio(q[1])}</span>`:q[2]?`<select onchange="answers['${k}']=this.value;save()"><option value="">Choose...</option>${q[2].map(o=>`<option ${answers[k]===o?'selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input type="text" value="${esc(answers[k]||'')}" oninput="answers['${k}']=this.value;save()" placeholder="Your answer">`}</p><div id="f${i}"></div></div>`}).join('')}${ex!==6?'<button class="primary" onclick="grade()">Check answers</button> <button onclick="resetEx()">Retry</button><p id="score"></p>':''}</section>`}if(tab>=3&&tab<=5){let a=tab===3?D:tab===4?Q:R;let x=a[idx];h=`<section><h2>${tabs[tab]}</h2><p>${idx+1} / ${a.length}</p>${tab===4?'<p class="compact-task"><strong>TOEIC Part 2</strong><br>Listen for what the question asks: a person, a time, a place or a detail. Then answer aloud.</p>':''}${tab===3?`<div class="row">${['Full prompt','Keyword only','No hint'].map((m,i)=>`<button class="${mode===i?'active':''}" onclick="mode=${i};render()">${m}</button>`).join('')}</div>`:''}<p class="big">${esc(tab===3?(mode===0?x[0]+' — '+x[1]:mode===1?x[1]:'Say a sentence from memory.'):x[0])}</p>${tab!==3?audio(x[0]):''}<p><button onclick="document.getElementById('model').hidden=false">Show model answer</button></p><div class="hint" id="model" hidden>${esc(x[x.length-1])} ${audio(x[x.length-1])}</div><div class="row"><button onclick="idx=Math.max(0,idx-1);render()">Previous</button><button class="primary" onclick="idx=(idx+1)%${a.length};render()">Next</button></div><p class="muted">${tab===5?'Use the order card. Then swap roles and ask the questions without prompts.':'Answer aloud before revealing the model.'}</p></section>`;if(tab===5)h+=`<section><h2>Useful expressions</h2>${['Nice to meet you.','How about you?',"That's interesting.",'Sorry, could you repeat that?','Could you speak more slowly, please?','Let me think for a second.','It was nice talking to you.'].map(x=>`<p>${esc(x)} ${audio(x)}</p>`).join('')}</section>`}if(tab===6)h=`<section><h2>My working day · Independent speaking</h2><p>Speak for 60–90 seconds. Use keywords only.</p><div class="hint big">Start time · Morning tasks · Suppliers · Afternoon tasks · Before finishing work</div><div class="row"><button onclick="startTimer(90)">90 seconds</button><button onclick="startTimer(60)">60 seconds</button><button onclick="clearInterval(timer)">Stop</button><b id="clock">Ready</b></div><p><button onclick="document.getElementById('sample').hidden=false">Reveal model</button></p><div id="sample" class="hint" hidden>I usually start work at eight. First, I check emails and review new orders. After that, I contact suppliers to confirm quantities. In the afternoon, I update order information. Before I finish work, I check the order status.</div><h3>Expand your answer</h3><p>I'm a merchandiser. → I work for an international company. → I'm responsible for handling customer orders and tracking deliveries.</p></section>`;if(tab===7)h=`<section><h2>Your progress</h2><p>Vocabulary known: ${Object.values(marks).filter(Boolean).length}/20</p>${E.slice(0,6).map((e,i)=>`<p>${i+1}. ${e[0]}: <b>${results[i]===undefined?'Not checked':results[i]+'/'+e[1].length}</b></p>`).join('')}<p>Speaking and translation are assessed by your teacher.</p><small>Progress is saved locally in this browser when storage is available.</small></section>`;if(tab===5)h='<section><h2>Order card · PO-1025</h2><p>Cotton T-shirts · 500 pieces · ABC Manufacturing</p><p>Confirmed · Delivery: December 15 · In stock · No delay</p></section>'+h;if(tab===8)h=`<section><h2>Listening · A typical working day</h2><p><strong>Before you listen:</strong> Read the questions and predict what you need to hear: a department, a time, a task or a reason.</p><p><strong>Listen and answer:</strong> Listen for the main idea first. Listen again for details and answer in complete sentences.</p><button id="listenTestBtn" onclick="playListeningTest()" ${busy?'disabled':''}>Test audio</button> <button id="listenBtn" onclick="listen()" ${plays>=2||busy?'disabled':''}>${busy?'Playing…':`Listen (${plays}/2)`}</button><p id="listenStatus" role="status">${esc(listeningError)}</p>${lq.map((q,i)=>`<div class="q">${i+1}. ${esc(q[0])}<p><input type="text" value="${esc(answers['l'+i]||'')}" oninput="answers['l${i}']=this.value;save()"></p></div>`).join('')}<button onclick="document.getElementById('listKey').hidden=false">Submit & review models</button><div id="listKey" hidden><h3>Check and retell</h3><p>Check your answers and retell Sarah’s workday in three sentences.</p><h3>Transcript</h3><p>${esc(transcript)}</p>${lq.map((q,i)=>`<p>${i+1}. ${esc(q[1])}</p>`).join('')}<p>Teacher checks equivalent answers.</p></div></section>`;app.innerHTML=h}function norm(s){return s.toLowerCase().replace(/[.!?]/g,'').replace(/’/g,"'").replace(/\bi'm\b/g,'i am').trim().replace(/\s+/g,' ')}function grade(){let n=0;E[ex][1].forEach((q,i)=>{let ok=norm(answers[ex+'-'+i]||'')===norm(q[1]);n+=ok;document.getElementById('f'+i).innerHTML=ok?'<span class="good">Correct</span>':`<span class="bad">Model: ${esc(q[1])}</span>`});results[ex]=n;save();document.getElementById('score').textContent=`${n}/${E[ex][1].length} · Open answers: teacher may accept equivalent correct wording.`}function resetEx(){E[ex][1].forEach((q,i)=>delete answers[ex+'-'+i]);delete results[ex];save();render()}function startTimer(n){clearInterval(timer);document.getElementById('clock').textContent=n+'s';timer=setInterval(()=>{n--;document.getElementById('clock').textContent=n>0?n+'s':'Time is up';if(n<=0)clearInterval(timer)},1000)}document.addEventListener('click',e=>{let b=e.target.closest('[data-say]');if(b)speak(b.dataset.say)});render();</script></body></html>
+function audio(t) {
+  return `<button data-say="${esc(t)}" aria-label="Listen to ${esc(t)}">🔊</button>`;
+}
+function go(n) {
+  window.vqaVoice.stop();
+  clearInterval(timer);
+  tab = n;series=0;
+  idx = 0;
+  mode = 0;
+  render();
+}
+function render() {
+  document.getElementById("nav").innerHTML = tabs
+    .map(
+      (t, i) =>
+        `<button class="${tab === i ? "active" : ""}" aria-pressed="${tab === i}" onclick="go(${i})">${t}</button>`,
+    )
+    .join("");
+  let h = "";
+  if (tab === 0)
+    h = `<section><h2>Vocabulary bank</h2><p>Listen, repeat, then mark each phrase you can use without help.</p><div class="vocabulary-list"><table><thead><tr><th scope="col">No.</th><th scope="col">Word / phrase</th><th scope="col">Meaning</th><th scope="col">Practice</th></tr></thead><tbody>${V.map((v, i) => `<tr><td>${i + 1}</td><th scope="row">${esc(v[0])}<br><small>${esc(v[1])}</small></th><td lang="vi">${esc(v[2])}</td><td>${audio(v[0])} <label><input type="checkbox" ${marks[i] ? "checked" : ""} onchange="marks[${i}]=this.checked;save()"> Know</label></td></tr>`).join("")}</tbody></table></div><p><a class="outline" href="./vocab-review?lesson=2">Luyện từ vựng →</a></p><div class="row practice-links"><button onclick="go(4)">Practise quick responses</button><button onclick="go(1)">Review the sentence patterns</button></div></section>`;
+  if (tab === 1)
+    h = `<section><h2>Key structures</h2><div class="card-grid">${S.map((s) => `<article class="learning-card"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${audio(s[1])}</article>`).join("")}</div><p class="compact-task"><strong>TOEIC Part 5</strong><br>Check the word that follows the gap. Then choose the form that fits the sentence.</p></section>`;
+  if (tab === 2) {
+    let e = E[ex];
+    h = `<section><h2>Practice</h2><div class="row">${E.map((x, i) => `<button class="${i === ex ? "active" : ""}" onclick="ex=${i};render()">${i + 1}</button>`).join("")}</div><h3>${ex + 1}. ${e[0]}</h3><p>${ex === 6 ? "Say each answer aloud, then reveal a model. Teacher checks equivalent answers." : "Complete the task, then say each complete answer aloud."}</p>${e[1]
+      .map((q, i) => {
+        let k = ex + "-" + i;
+        return `<div class="q"><b>${i + 1}. ${esc(q[0])}</b><p>${ex === 6 ? `<button onclick="this.nextElementSibling.hidden=false">Reveal model</button><span hidden> ${esc(q[1])} ${audio(q[1])}</span>` : q[2] ? `<select onchange="answers['${k}']=this.value;clearResult(ex);save()"><option value="">Choose...</option>${q[2].map((o) => `<option ${answers[k] === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>` : `<input type="text" value="${esc(answers[k] || "")}" oninput="answers['${k}']=this.value;clearResult(ex);save()" placeholder="Your answer">`}</p><div id="f${i}"></div></div>`;
+      })
+      .join(
+        "",
+      )}${ex !== 6 ? '<button class="primary" onclick="grade()">Check answers</button> <button onclick="resetEx()">Retry</button><p id="score"></p>' : ""}</section>`;
+  }
+  if (tab >= 3 && tab <= 5) {
+    const bank=tab===3?D:tab===4?Q:R;
+    const a=series?bank.slice(-10):bank.slice(0,10);
+    let x = a[idx];
+    h = `<section><h2>${tabs[tab]}</h2>${bank.length>10?`<div class="row"><button class="${series?'':'active'}" onclick="series=0;idx=0;render()">Set A · 10</button><button class="${series?'active':''}" onclick="series=1;idx=0;render()">Set B · 10</button></div>`:''}<p>${idx + 1} / ${a.length}</p>${tab === 4 ? '<p class="compact-task"><strong>TOEIC Part 2</strong><br>Listen for what the question asks: a person, a time, a place or a detail. Then answer aloud.</p>' : ""}${tab === 3 ? `<div class="row">${["Full prompt", "Keyword only", "No hint"].map((m, i) => `<button class="${mode === i ? "active" : ""}" onclick="mode=${i};render()">${m}</button>`).join("")}</div>` : ""}<p class="big">${esc(tab === 3 ? (mode === 0 ? x[0] + " — " + x[1] : mode === 1 ? x[1] : "Say a sentence from memory.") : x[0])}</p>${tab !== 3 ? audio(x[0]) : ""}<p><button onclick="document.getElementById('model').hidden=false">Show model answer</button></p><div class="hint" id="model" hidden>${esc(x[x.length - 1])} ${audio(x[x.length - 1])}</div><div class="row"><button onclick="idx=Math.max(0,idx-1);render()">Previous</button><button class="primary" onclick="idx=(idx+1)%${a.length};render()">Next</button></div><p class="muted">${tab === 5 ? "Use the order card. Then swap roles and ask the questions without prompts." : "Answer aloud before revealing the model."}</p></section>`;
+    if (tab === 5)
+      h += `<section><h2>Useful expressions</h2>${["Nice to meet you.", "How about you?", "That's interesting.", "Sorry, could you repeat that?", "Could you speak more slowly, please?", "Let me think for a second.", "It was nice talking to you."].map((x) => `<p>${esc(x)} ${audio(x)}</p>`).join("")}</section>`;
+  }
+  if (tab === 6)
+    h = `<section><h2>My working day · Independent speaking</h2><p>Speak for 60–90 seconds. Use keywords only.</p><div class="hint big">Start time · Morning tasks · Suppliers · Afternoon tasks · Before finishing work</div><div class="row"><button onclick="startTimer(90)">90 seconds</button><button onclick="startTimer(60)">60 seconds</button><button onclick="clearInterval(timer)">Stop</button><b id="clock">Ready</b></div><p><button onclick="document.getElementById('sample').hidden=false">Reveal model</button></p><div id="sample" class="hint" hidden>I usually start work at eight. First, I check emails and review new orders. After that, I contact suppliers to confirm quantities. In the afternoon, I update order information. Before I finish work, I check the order status.</div><h3>Expand your answer</h3><p>I'm a merchandiser. → I work for an international company. → I'm responsible for handling customer orders and tracking deliveries.</p></section>`;
+  if (tab === 7)
+    h = `<section><h2>Your progress</h2><p>Vocabulary known: ${Object.values(marks).filter(Boolean).length}/20</p>${E
+      .map(
+        (e, i) => i===6?"":
+          `<p>${i + 1}. ${e[0]}: <b>${results[i] === undefined ? "Not checked" : results[i] + "/" + e[1].length}</b></p>`,
+      )
+      .join(
+        "",
+      )}<p>Speaking and translation are assessed by your teacher.</p><small>Progress is saved locally in this browser when storage is available.</small></section>`;
+  if (tab === 5)
+    h =
+      "<section><h2>Order card · PO-1025</h2><p>Cotton T-shirts · 500 pieces · ABC Manufacturing</p><p>Confirmed · Delivery: December 15 · In stock · No delay · Recheck the quantity. If delayed, contact the supplier.</p></section>" +
+      h;
+  if (tab === 8)
+    h = `<section><h2>Listening · A typical working day</h2><p>Listen to Sarah. Answer in complete sentences.</p><audio controls preload="metadata" src="./lesson-2-listening-v3.mp3" aria-label="A typical working day"></audio>${lq.map((q,i)=>`<div class="q">${i+1}. ${esc(q[0])}<p><input type="text" value="${esc(answers["l"+i]||"")}" oninput="answers['l${i}']=this.value;clearResult('listen');save()"></p><div id="why${i}" class="vqa-reason"></div></div>`).join("")}<button onclick="checkListening()">Check answers</button><p id="listen-score"></p><div id="listKey" hidden><h3>Transcript</h3><p>${esc(transcript)}</p></div></section>`;
+  app.innerHTML = h;
+  if(tab===2&&ex!==6&&results[ex]!==undefined && E[ex][1].every((_,i)=>answers[ex+'-'+i]))grade();
+  if(tab===8 && results.listen!==undefined)checkListening();
+}
+function norm(s) {
+  return s
+    .toLowerCase()
+    .replace(/[.!?]/g, "")
+    .replace(/’/g, "'")
+    .replace(/\bi'm\b/g, "i am")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+function complete(prefix,total){
+  for(let i=0;i<total;i++){
+    if(!String(answers[prefix+i]||'').trim()){
+      document.getElementById(prefix==='l'?'listen-score':'score').textContent='Hoàn thành câu '+(i+1)+' trước khi chấm.';
+      app.querySelectorAll('.q')[i].querySelector('input,select').focus();
+      return false;
+    }
+  }
+  return true;
+}
+function clearResult(key){
+  delete results[key];
+  app.querySelectorAll('.q').forEach(row=>{VqaPractice.mark(row,null);row.lastElementChild.textContent='';});
+  const transcriptBox=document.getElementById('listKey');
+  if(transcriptBox)transcriptBox.hidden=true;
+  document.getElementById(key==='listen'?'listen-score':'score').textContent='';
+}
+function grade() {
+  if(!complete(ex+'-',10))return;
+  let n = 0;
+  E[ex][1].forEach((q, i) => {
+    let ok = norm(answers[ex + "-" + i] || "") === norm(q[1]);
+    n += ok;
+    const note=document.getElementById('f'+i);
+    VqaPractice.mark(note.parentElement,ok);
+    note.className='vqa-reason';
+    const reason=reasons[ex]?.[i] || q[0]+' = '+q[1];
+    note.textContent=(ok?'Đúng · ':'Sai · Đáp án ')+q[1]+' — '+reason;
+  });
+  results[ex] = n;
+  save();
+  document.getElementById("score").textContent =
+    `${n}/${E[ex][1].length} · Open answers: teacher may accept equivalent correct wording.`;
+}
+function resetEx() {
+  E[ex][1].forEach((q, i) => delete answers[ex + "-" + i]);
+  delete results[ex];
+  save();
+  render();
+}
+function startTimer(n) {
+  clearInterval(timer);
+  document.getElementById("clock").textContent = n + "s";
+  timer = setInterval(() => {
+    n--;
+    document.getElementById("clock").textContent =
+      n > 0 ? n + "s" : "Time is up";
+    if (n <= 0) clearInterval(timer);
+  }, 1000);
+}
+document.addEventListener("click", (e) => {
+  let b = e.target.closest("[data-say]");
+  if (b) speak(b.dataset.say);
+});
+render();
+
+</script></body></html>
 

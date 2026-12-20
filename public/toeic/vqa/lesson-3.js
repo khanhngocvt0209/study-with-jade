@@ -50,6 +50,109 @@ const quickResponses = [
   ['Colleague: The supplier needs one more day. Ask for a revised schedule and a written confirmation.', 'Could you send a revised schedule and confirm the new time in writing?'],
 ];
 
+quickResponses.push(...[["The supplier offers Friday at noon. Ask for a different day, Monday.", "Could we move the delivery to Monday?"], ["You ordered 300 pieces. The supplier says 330. Correct the quantity.", "Actually, we ordered three hundred pieces."], ["Bay Trading placed PO-316. A colleague asks if it is ours.", "No, it’s theirs. Our order is PO-315."]]);
+const classTracks = [
+  [
+    "What time will the shipment arrive?",
+    [
+      "By the loading bay.",
+      "At three p.m.",
+      "Two hundred pieces."
+    ],
+    1,
+    "What time hỏi giờ đến, nên cần một giờ cụ thể."
+  ],
+  [
+    "Which purchase order belongs to your team?",
+    [
+      "The supplier is in Leeds.",
+      "We can deliver tomorrow.",
+      "PO-705 is ours."
+    ],
+    2,
+    "Which purchase order yêu cầu xác định mã đơn của nhóm."
+  ],
+  [
+    "Who checks the shipping documents every morning?",
+    [
+      "Maya usually does.",
+      "Please use this form.",
+      "At half past nine."
+    ],
+    0,
+    "Who hỏi người kiểm chứng từ. Does thay cho checks."
+  ],
+  [
+    "Could you confirm the quantity for PO-706?",
+    [
+      "Yes, it’s one hundred and eighty pieces.",
+      "We moved it to Friday.",
+      "The warehouse is closed."
+    ],
+    0,
+    "Quantity là số lượng sản phẩm, ở đây là 180."
+  ],
+  [
+    "Why did the supplier push the delivery back?",
+    [
+      "Please call before noon.",
+      "There are three boxes.",
+      "Some items were out of stock."
+    ],
+    2,
+    "Why hỏi lý do lùi lịch. Một số mặt hàng đã hết."
+  ],
+  [
+    "Is the revised schedule yours?",
+    [
+      "We send one every week.",
+      "No, ours is the one on the left.",
+      "It was changed at ten."
+    ],
+    1,
+    "Yours hỏi quyền sở hữu. Ours thay cho our schedule."
+  ],
+  [
+    "When do we need to reply in writing?",
+    [
+      "The shirts are in stock.",
+      "By Thursday afternoon.",
+      "No, please send it to Maya."
+    ],
+    1,
+    "By Thursday afternoon cho biết hạn phản hồi bằng văn bản."
+  ],
+  [
+    "Where should I leave the delivery note?",
+    [
+      "On the desk by the entrance.",
+      "I’ll send one tomorrow.",
+      "Our order is due on Friday."
+    ],
+    0,
+    "Where yêu cầu vị trí đặt phiếu giao hàng."
+  ],
+  [
+    "Can we bring the delivery forward to Wednesday?",
+    [
+      "The order number is seven oh six.",
+      "The supplier checks it every morning.",
+      "I’ll check whether there’s an earlier slot."
+    ],
+    2,
+    "Bring forward là dời lên sớm hơn. Người nghe sẽ kiểm tra khung giờ sớm hơn."
+  ],
+  [
+    "Did you say nine a.m. or nine p.m.?",
+    [
+      "Nine a.m., before the warehouse gets busy.",
+      "Yes, it’s a large shipment.",
+      "No, the order is theirs."
+    ],
+    0,
+    "Câu hỏi cần phân biệt sáng và tối. A.m. và before the warehouse gets busy chỉ buổi sáng."
+  ]
+];
 const mode = new URLSearchParams(location.search).get('view') === 'homework' ? 'homework' : 'classroom';
 document.querySelector('#classroom').hidden = mode !== 'classroom';
 document.querySelector('#homework').hidden = mode !== 'homework';
@@ -109,25 +212,123 @@ function setUpLesson() {
       for (const other of practiceAudio) if (other !== track) other.pause();
     });
   }
-  for (const quiz of document.querySelectorAll('[data-class-quiz]')) {
-    quiz.addEventListener('submit', event => {
-      event.preventDefault();
-      const groups = [...quiz.querySelectorAll('fieldset')];
-      const result = quiz.querySelector('[data-class-result]');
-      const unanswered = groups.find(group => !group.querySelector('input:checked'));
-      if (unanswered) {
-        result.textContent = 'Choose an answer for each question first.';
-        unanswered.querySelector('input').focus();
-        return;
-      }
-      const wrong = groups.flatMap((group, index) =>
-        group.querySelector('input:checked').value === group.dataset.key ? [] : [index + 1]);
-      result.textContent = wrong.length
-        ? `${groups.length - wrong.length}/${groups.length}. Recheck question${wrong.length > 1 ? 's' : ''} ${wrong.join(', ')}.`
-        : `${groups.length}/${groups.length}. All correct.`;
-    });
+  const quizzes = document.querySelectorAll('[data-class-quiz]');
+  const extra = [
+  [
+    "What is in the shipment?",
+    [
+      "Cotton shirts",
+      "Wool jackets",
+      "Shoes"
+    ],
+    0,
+    "The shipment contains 300 cotton shirts."
+  ],
+  [
+    "How many pieces are in the shipment?",
+    [
+      "200",
+      "300",
+      "500"
+    ],
+    1,
+    "The quantity is 300, not the purchase order number."
+  ],
+  [
+    "What was the original day?",
+    [
+      "Wednesday",
+      "Friday",
+      "Tuesday"
+    ],
+    2,
+    "The original slot was Tuesday, December 22."
+  ],
+  [
+    "What was the original time?",
+    [
+      "9 a.m.",
+      "2 p.m.",
+      "9 p.m."
+    ],
+    0,
+    "At 9 a.m. describes the original slot."
+  ],
+  [
+    "When does Alex need an answer?",
+    [
+      "Next week",
+      "Today",
+      "After delivery"
+    ],
+    1,
+    "Alex asks Maya to reply today."
+  ],
+  [
+    "What should Maya confirm?",
+    [
+      "The fabric price",
+      "The payment method",
+      "Whether the new time works"
+    ],
+    2,
+    "The final request asks if the new time suits her team."
+  ],
+  [
+    "Who sent the email?",
+    [
+      "Alex",
+      "Maya",
+      "A different customer"
+    ],
+    0,
+    "Alex signs the message. Maya is the recipient."
+  ]
+];
+  for(const [i, row] of extra.entries()){
+    quizzes[0].querySelector('fieldset:last-of-type').after(buildQuestion('r'+(4+i),i+4,row));
   }
-
+  const reasons = [
+  [
+    "Alex writes to confirm the new delivery time.",
+    "Wednesday at 2 p.m. is the new slot. Tuesday was the original one.",
+    "PO-513 belongs to another customer.",
+    "The shipment contains 300 cotton shirts.",
+    "The quantity is 300, not the purchase order number.",
+    "The original slot was Tuesday, December 22.",
+    "At 9 a.m. describes the original slot.",
+    "Alex asks Maya to reply today.",
+    "The final request asks if the new time suits her team.",
+    "Alex signs the message. Maya is the recipient."
+  ],
+  [
+    "On đi với thứ, at đi với giờ.",
+    "Dùng in the morning khi không nêu ngày cụ thể.",
+    "Dùng on trước buổi có thứ cụ thể.",
+    "Ours đứng một mình, thay cho our order.",
+    "Your là tính từ sở hữu đứng trước revised schedule.",
+    "Theirs thay thế cho their documents.",
+    "The supplier là số ít nên thêm s.",
+    "Sau doesn’t dùng review nguyên mẫu.",
+    "We đi với động từ nguyên mẫu ở hiện tại đơn.",
+    "Delivery schedule là cụm danh từ chỉ lịch giao hàng."
+  ],
+  [
+    "What time hỏi giờ đến, nên cần một giờ cụ thể.",
+    "Which purchase order yêu cầu xác định mã đơn của nhóm.",
+    "Who hỏi người kiểm chứng từ. Does thay cho checks.",
+    "Quantity là số lượng sản phẩm, ở đây là 180.",
+    "Why hỏi lý do lùi lịch. Một số mặt hàng đã hết.",
+    "Yours hỏi quyền sở hữu. Ours thay cho our schedule.",
+    "By Thursday afternoon cho biết hạn phản hồi bằng văn bản.",
+    "Where yêu cầu vị trí đặt phiếu giao hàng.",
+    "Bring forward là dời lên sớm hơn. Người nghe sẽ kiểm tra khung giờ sớm hơn.",
+    "Câu hỏi cần phân biệt sáng và tối. A.m. và before the warehouse gets busy chỉ buổi sáng."
+  ]
+];
+  quizzes.forEach((quiz,index)=>{
+    attachQuiz(quiz,reasons[index],index===2?classTracks:[],quiz.querySelector('[data-class-result]'));
+  });
   const prompt = document.querySelector('#response-prompt');
   const model = document.querySelector('#response-model');
   const counter = document.querySelector('#response-number');
@@ -170,128 +371,164 @@ function setUpHomework() {
     try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
     catch { /* The learner can complete this visit without storage. */ }
   };
-  const rows = [];
-  let playing = null;
-  const letters = 'ABCD';
-
-  function refreshAudioButtons() {
-    testSoundButton.disabled = playing !== null;
-    for (const row of rows.filter(item => item.audio)) {
-      const count = saved.plays[row.id] || 0;
-      row.button.disabled = playing !== null || count >= 2 || saved.checked;
-      row.button.textContent = playing === row.id ? 'Playing…' : `Listen (${count}/2)`;
-      row.button.setAttribute('aria-label', `Question ${row.id}: ${row.button.textContent}`);
-    }
-  }
-
-  function showScore() {
-    let correct = 0;
-    for (const row of rows) {
-      const { id, item, feedback, audio } = row;
-      const right = saved.answers[id] === item.key;
-      if (right) correct += 1;
-      const options = audio ? item.responses : item.options;
-      const answer = audio ? `${letters[item.key]}. ${options[item.key]}` : options[item.key];
-      feedback.className = right ? 'feedback good' : 'feedback bad';
-      feedback.textContent = `${right ? 'Correct.' : 'Answer: ' + answer + '.'} ${item.why}`;
-      if (audio) {
-        row.transcript.hidden = false;
-        row.transcript.textContent = [item.prompt, ...options.map((option, i) => `${letters[i]}. ${option}`)].join(' ');
-      }
-    }
-    score.textContent = `Score: ${correct}/${rows.length}. Read your feedback above.`;
-    refreshAudioButtons();
-  }
-
-  function renderQuestions(target, items, start, useAudio = false) {
-    items.forEach((item, index) => {
-      const id = String(start + index);
-      const fieldset = document.createElement('fieldset');
-      fieldset.innerHTML = `
-        <legend>${id}. ${useAudio ? 'Listen and choose A, B or C.' : item.prompt}</legend>
-        ${useAudio ? '<button type="button"></button>' : ''}
-        <div>${(useAudio ? ['A', 'B', 'C'] : item.options).map((option, value) =>
-          `<label class="answer-option"><input type="radio" name="q${id}" value="${value}"> ${option}</label>`).join('')}</div>
-        <p class="feedback"></p>
-        ${useAudio ? '<p class="hint" hidden></p>' : ''}`;
-      const row = { id, item, feedback: fieldset.querySelector('.feedback') };
-      if (useAudio) {
-        row.audio = new Audio(`./lesson-3-part2-${index + 1}.mp3`);
-        row.audio.preload = 'none';
-        row.button = fieldset.querySelector('button');
-        row.transcript = fieldset.querySelector('.hint');
-        row.audio.addEventListener('ended', () => {
-          if (playing !== id) return;
-          saved.plays[id] = (saved.plays[id] || 0) + 1;
-          playing = null;
-          save();
-          refreshAudioButtons();
-        });
-        const onError = () => {
-          if (playing !== id) return;
-          playing = null;
-          soundStatus.textContent = `Question ${id} could not play. Your attempt was not counted. Try again.`;
-          refreshAudioButtons();
-        };
-        row.audio.addEventListener('error', onError);
-        row.button.addEventListener('click', () => {
-          if (playing !== null || saved.checked || (saved.plays[id] || 0) >= 2) return;
-          testAudio.pause();
-          soundStatus.textContent = '';
-          playing = id;
-          refreshAudioButtons();
-          if (row.audio.error) row.audio.load();
-          row.audio.currentTime = 0;
-          row.audio.play().catch(onError);
-        });
-      }
-      for (const input of fieldset.querySelectorAll('input')) {
-        input.checked = saved.answers[id] === Number(input.value);
-        input.addEventListener('change', () => {
-          saved.answers[id] = Number(input.value);
-          save();
-          if (saved.checked) showScore();
-          else score.textContent = '';
-        });
-      }
-      rows.push(row);
-      target.append(fieldset);
+  const lesson = 3;
+  testSoundButton.onclick=()=>{
+    
+    VqaPractice.playClip(testAudio).catch(()=>soundStatus.textContent='Please try again.');
+  };
+  const extended = (arr, additions) => arr.map(q=>[q.prompt,q.options||q.responses,q.key,q.why]).concat(additions);
+  const sets = {
+    review: extended(review,[
+  [
+    "Did you call the supplier ___ noon?",
+    [
+      "at",
+      "on",
+      "in"
+    ],
+    0,
+    "Use at for a specific point in time."
+  ],
+  [
+    "This carton is ___. My name is on it.",
+    [
+      "me",
+      "my",
+      "mine"
+    ],
+    2,
+    "Mine replaces my carton."
+  ]
+]),
+    reading: extended(reading,[
+  [
+    "Which date is correct for a reminder about a specific day? Please call ___ May 12.",
+    [
+      "in",
+      "on",
+      "at"
+    ],
+    1,
+    "On goes before a specific date."
+  ],
+  [
+    "The buyer asked for written ___.",
+    [
+      "confirm",
+      "confirmed",
+      "confirmation"
+    ],
+    2,
+    "Written describes the noun confirmation."
+  ],
+  [
+    "The warehouse ___ at eight each day.",
+    [
+      "opens",
+      "opening",
+      "open"
+    ],
+    0,
+    "The warehouse is singular and each day indicates a routine."
+  ],
+  [
+    "Please check the figures ___.",
+    [
+      "care",
+      "careful",
+      "carefully"
+    ],
+    2,
+    "The adverb describes how to check."
+  ],
+  [
+    "The driver called ___ the afternoon.",
+    [
+      "on",
+      "in",
+      "at"
+    ],
+    1,
+    "Use in the afternoon without a named day."
+  ],
+  [
+    "Is this ___ delivery note?",
+    [
+      "your",
+      "yours",
+      "you"
+    ],
+    0,
+    "Your comes before a noun."
+  ],
+  [
+    "Did she ___ the schedule yesterday?",
+    [
+      "sent",
+      "send",
+      "sending"
+    ],
+    1,
+    "Did takes the base verb."
+  ],
+  [
+    "We expect the goods ___ Friday at the latest.",
+    [
+      "for",
+      "since",
+      "by"
+    ],
+    2,
+    "By marks the deadline."
+  ]
+]),
+    listening: extended(listening,classTracks.slice(0,10-listening.length))
+  };
+  const offsets = lesson===3 ? {review:1,listening:9,reading:11} : {listening:1,review:5,reading:9};
+  const checks=[];
+  saved.groups ||= {};
+  for(const [name,items] of Object.entries(sets)){
+    const block=document.getElementById(name+'-questions');
+    const audio=name==='listening';
+    const previous={review,reading,listening}[name].length;
+    items.forEach((row,i)=>{
+      const id=i<previous?offsets[name]+i:name+i;
+      const src=audio ? (i<previous ? (lesson===3?'lesson-3-part2-':'l4-home-')+(i+1) : 'l'+lesson+'-part2-class-'+(i-previous+1))+'.mp3' : '';
+      const group=buildQuestion('q'+id,i+1,row,src);
+      block.append(group);
+      group.querySelectorAll('input').forEach((input,j)=>{
+        input.checked=saved.answers[id]===j;
+        input.onchange=()=>{saved.answers[id]=j; saved.groups[name]=false;score.textContent='';save();};
+      });
     });
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent='Check answers';
+    const output=document.createElement('output');
+    output.setAttribute('aria-live','polite');
+    block.append(button,output);
+    const check=attachQuiz(block,items.map(r=>r[3]),audio?items:[],output);
+    const run=()=>{
+      const points=check();
+      if(points!==null){ saved.groups[name]=true;save(); }
+      return points;
+    };
+    button.onclick=run;
+    checks.push(run);
+    if(saved.groups[name])check();
   }
-
-  renderQuestions(document.querySelector('#review-questions'), review, 1);
-  renderQuestions(document.querySelector('#listening-questions'), listening, 9, true);
-  renderQuestions(document.querySelector('#reading-questions'), reading, 11);
-
-  testSoundButton.addEventListener('click', () => {
-    if (playing !== null) return;
-    soundStatus.textContent = '';
-    if (testAudio.error) testAudio.load();
-    testAudio.currentTime = 0;
-    testAudio.play().catch(() => {
-      soundStatus.textContent = 'Test audio could not play. Please try again.';
-    });
-  });
-
-  form.addEventListener('submit', event => {
+  form.onsubmit=event=>{
     event.preventDefault();
-    if (playing !== null) {
-      score.textContent = 'Let the recording finish before checking.';
+    const missing=[...form.querySelectorAll('fieldset')].find(f=>!f.querySelector('input:checked'));
+    if(missing){
+      missing.closest('details').open=true;
+      missing.querySelector('input').focus();
+      score.textContent='Complete all three sets first.';
       return;
     }
-    const missing = rows.find(row => !Number.isInteger(saved.answers[row.id]));
-    if (missing) {
-      score.textContent = `Choose an answer for question ${missing.id} before checking.`;
-      const input = form.querySelector(`[name="q${missing.id}"]`);
-      input.closest('details').open = true;
-      input.focus();
-      return;
-    }
-    for (const group of form.querySelectorAll('.home-group')) group.open = true;
-    saved.checked = true;
-    save();
-    showScore();
-  });
+    form.querySelectorAll('.home-group').forEach(g=>g.open=true);
+    score.textContent=checks.reduce((sum,run)=>sum+run(),0)+'/30';
+  };
 
   for (const checkbox of document.querySelectorAll('[data-speaking]')) {
     const name = checkbox.dataset.speaking;
@@ -301,6 +538,66 @@ function setUpHomework() {
       save();
     });
   }
-  refreshAudioButtons();
-  if (saved.checked) showScore();
+}
+
+function buildQuestion(name,num,[prompt,choices,key],src=''){
+  const f=document.createElement('fieldset');
+  f.dataset.key='abcd'[key];
+  const legend=document.createElement('legend');
+  legend.textContent=num+'. '+(src?'Choose the best response.':prompt);
+  f.append(legend);
+  if(src){
+    const track=document.createElement('audio');
+    track.preload='none';
+    track.controls=true;
+    track.src='./'+src;
+    track.setAttribute('aria-label','Question '+num);
+    f.append(track);
+  }
+  choices.forEach((choice,j)=>{
+    const label=document.createElement('label');
+    label.className='answer-option';
+    const input=document.createElement('input');
+    Object.assign(input,{name,type:'radio',value:'abcd'[j]});
+    label.append(input,' '+'ABCD'[j]+(src?'':'. '+choice));
+    f.append(label);
+  });
+  return f;
+}
+function attachQuiz(block,reasons,scripts,output){
+  const fields=[...block.querySelectorAll('fieldset')];
+  const notes=fields.map(f=>{
+    const note=document.createElement('div');
+    note.className='vqa-reason vqa-script';
+    f.append(note);
+    return note;
+  });
+  function grade(){
+    const missing=fields.find(f=>!f.querySelector('input:checked'));
+    if(missing){
+      output.textContent=' Choose an answer for each question first.';
+      missing.querySelector('input').focus();
+      return null;
+    }
+    let points=0;
+    fields.forEach((f,i)=>{
+      const key=f.dataset.key;
+      const correct=f.querySelector('input:checked').value===key;
+      VqaPractice.mark(f,correct);
+      points+=Number(correct);
+      const answer=f.querySelector('input[value="'+key+'"]').closest('label').textContent.trim();
+      const script=scripts[i];
+      notes[i].textContent=(correct?'Đúng · ':'Sai · Đáp án ')+answer+' — '+reasons[i]+
+        (script?'\nTranscript · '+script[0]+'\n'+script[1].map((s,j)=>'ABCD'[j]+'. '+s).join('\n'):'');
+    });
+    output.textContent=' '+points+'/'+fields.length;
+    return points;
+  }
+  block.addEventListener('change',e=>{
+    if(e.target.type!=='radio')return;
+    fields.forEach((f,i)=>{VqaPractice.mark(f,null);notes[i].textContent='';});
+    output.textContent='';
+  });
+  if(block.tagName==='FORM')block.addEventListener('submit',e=>{e.preventDefault();grade();});
+  return grade;
 }

@@ -9,7 +9,7 @@
   <link rel="stylesheet" href="./lesson-5.css">
   <script defer src="./lesson-5-data.js"></script>
   <script defer src="./lesson-5.js"></script>
-</head>
+<link rel="stylesheet" href="./practice-tools.css"><script src="./practice-tools.js"></script></head>
 <body>
   <header class="topbar"><a class="brand" href="/#/home">Study with Jade</a></header>
   <main class="vqa-l5">
@@ -24,23 +24,16 @@
       <a href="#vocab">Từ vựng</a><a href="#model">Mẫu &amp; shadowing</a><a href="#practice">Luyện nói</a>
       <a href="#role-play">Role-play</a><a href="#toeic">TOEIC</a><a href="#homework">Homework</a>
     </nav>
-    <div class="l5-audio-settings">
-      <label for="audio-speed">Tốc độ nghe</label>
-      <select id="audio-speed">
-        <option value="0.75">0,75×</option><option value="0.9">0,9×</option>
-        <option value="1" selected>1×</option><option value="1.15">1,15×</option>
-      </select>
-    </div>
     <noscript><p>Bật JavaScript để mở từ vựng và bài tập tương tác.</p></noscript>
 
     <section class="l5-stage" id="vocab" data-l5-stage aria-labelledby="vocab-title">
       <h2 id="vocab-title">Từ và cụm từ</h2>
       <p>Nghe giọng Anh-Anh và nói lại. Các cụm in đậm sẽ dùng trong phần luyện nói.</p>
-      <ol id="l5-vocab" class="l5-vocab" aria-label="20 từ và cụm từ"></ol>
+      <div class="word-columns" aria-hidden="true"><span>STT</span><span>Từ / cụm từ</span><span>Nghĩa tiếng Việt</span><span>Ví dụ trong công việc</span><span>Nghe</span></div><ol id="l5-vocab" class="l5-vocab" aria-label="20 từ và cụm từ"></ol>
       <audio id="vocab-player" preload="none" hidden></audio>
-      <p id="vocab-status" class="l5-status" role="status"></p>
+      <p><a class="l5-pill" href="./vocab-review?lesson=5">Ghép nghĩa · Nghe và gõ · Điền cụm từ</a></p><p id="vocab-status" class="l5-status" role="status"></p>
       <details>
-        <summary>Ôn nhanh · 5 câu chọn cụm tiếng Anh</summary>
+        <summary>Ôn nhanh · 10 câu chọn cụm tiếng Anh</summary>
         <form id="vocab-quiz" class="l5-quiz"></form>
       </details>
       <details>

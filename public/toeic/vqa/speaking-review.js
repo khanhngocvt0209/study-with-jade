@@ -5,7 +5,7 @@ const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 const storageKey = 'vqa-speaking-review-v1';
 let saved = {};
 try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
-let index = 0;
+let index = 0, offset = 0;
 let attempt;
 let playingUrl;
 let detectedText = '';
@@ -37,6 +37,7 @@ function showResult(result, clarity) {
   ui.score.textContent = 'Content check: ' + result.score + '/10';
   ui.rubric.replaceChildren(...result.marks.map(({label, met}) => {
     const row = document.createElement('li');
+    VqaPractice.mark(row,met);
     row.textContent = (met ? 'Found: ' : 'Check or add: ') + label;
     return row;
   }));
@@ -53,9 +54,10 @@ function clearRecording() {
 }
 
 function render() {
+  modelPlayer?.pause();
   const q = questions[index];
   ui.question.value = index;
-  ui.position.textContent = 'Question ' + (index + 1) + ' of ' + questions.length + ' · Lesson ' + q.lesson;
+  ui.position.textContent = 'Round progress · ' + (index - offset + 1) + ' of 10' + ' · Lesson ' + q.lesson;
   ui.prompt.textContent = q.prompt;
   ui.follow.hidden = !q.follow;
   ui.follow.textContent = q.follow;
@@ -78,8 +80,9 @@ function setControls(busy) {
   ui.start.disabled = busy;
   ui.stop.disabled = !busy;
   ui.question.disabled = busy;
-  ui.previous.disabled = busy || index === 0;
-  ui.next.disabled = busy || index === questions.length - 1;
+  ui.round.disabled=busy;
+  ui.previous.disabled = busy || index === offset;
+  ui.next.disabled = busy || index === offset + 9;
   ui.recognise.disabled = busy || !Recognition;
   ui.grade.disabled = busy;
 }
@@ -131,7 +134,7 @@ async function startRecording() {
     ui.status.textContent = 'Recording is unavailable here. Open this HTTPS page in a browser with microphone support.';
     return;
   }
-  if (window.speechSynthesis) speechSynthesis.cancel();
+  modelPlayer?.pause();
   clearRecording();
   detectedText = '';
   confidence = null;
@@ -236,35 +239,34 @@ function gradeAnswer() {
   try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch {}
 }
 
-function speak(text) {
-  if (attempt) return;
-  if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
-    ui.status.textContent = 'Model playback is unavailable in this browser.';
-    return;
-  }
+let modelPlayer;
+function speak(kind) {
   ui.playback.pause();
-  speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = 'en-GB';
-  utterance.rate = .88;
-  const british = speechSynthesis.getVoices().find(voice => /^en[-_]GB$/i.test(voice.lang));
-  if (british) utterance.voice = british;
-  utterance.onerror = () => { ui.status.textContent = 'The device could not play the model voice.'; };
-  speechSynthesis.speak(utterance);
+  modelPlayer=new Audio('./'+kind+'-'+(index+1)+'.mp3');
+  
+  VqaPractice.playClip(modelPlayer).catch(()=>ui.status.textContent='Please try again.');
 }
 
-for (const [i, q] of questions.entries()) {
+function loadRound(){
+  ui.question.replaceChildren();
+  offset=Number(ui.round.value);
+  index=offset;
+  for (const [i, q] of questions.entries()) {
+  if(i<offset || i>=offset+10)continue;
   const option = document.createElement('option');
   option.value = i;
   option.textContent = 'Question ' + (i + 1) + ' · Lesson ' + q.lesson;
   ui.question.append(option);
 }
+}
+ui.round.onchange=()=>{loadRound();render();};
+loadRound();
 ui.question.addEventListener('change', () => { index = Number(ui.question.value); render(); });
 ui.previous.addEventListener('click', () => { index -= 1; render(); });
 ui.next.addEventListener('click', () => { index += 1; render(); });
 ui.start.addEventListener('click', startRecording);
 ui.stop.addEventListener('click', () => stopAttempt(attempt));
 ui.grade.addEventListener('click', gradeAnswer);
-ui.words.addEventListener('click', () => speak(questions[index].focus.join('. ')));
-ui['say-model'].addEventListener('click', () => speak(questions[index].model.replaceAll('PO-', 'P O ')));
+ui.words.addEventListener('click', () => speak('focus'));
+ui['say-model'].addEventListener('click', () => speak('say'));
 render();

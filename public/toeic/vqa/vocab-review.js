@@ -1,7 +1,7 @@
 'use strict';
 (() => {
   const {banks,context} = window.vqaReviewData;
-  const labels = {'1':'Lesson 1','2':'Lesson 2','3':'Lesson 3','4':'Lesson 4','part-1':'TOEIC Part 1'};
+  const labels = {'1':'Lesson 1','2':'Lesson 2','3':'Lesson 3','4':'Lesson 4','5':'Lesson 5','part-1':'TOEIC Part 1'};
   const names = {quick:'Luyện nhanh',match:'Ghép từ với nghĩa',spell:'Nghe và gõ',context:'Điền cụm từ',missed:'Ôn mục sai'};
   const $ = id => document.getElementById(id);
   const requested = new URL(location.href).searchParams.get('lesson');
@@ -61,7 +61,7 @@
     });
   }
   function loadAudioSet() {
-    if (bank==='part-1') return Promise.resolve();
+    if (bank==='part-1'||bank==='5') return Promise.resolve();
     if (bank==='4') return window.l4Vocab?Promise.resolve():loadScript('./l4-vocab.js');
     if (bank==='3' ? window.vqaReviewLesson3Ready : window.vqaReviewBaseReady) return Promise.resolve();
     const base=window.vqaReviewBaseReady?Promise.resolve():Promise.all([1,2,3,4].map(i=>loadScript('./vqa-vocab-mp3-'+i+'.js'))).then(()=>{window.vqaReviewBaseReady=true;});
@@ -69,13 +69,13 @@
   }
   function stopAudio() {
     request++;
-    if (audio) {audio.pause();audio=null;}
+    if (audio) {audio.pause();const dock=audio.closest('.vqa-dock');if(dock)dock.hidden=true;audio=null;}
     if (audioUrl) {URL.revokeObjectURL(audioUrl);audioUrl=null;}
   }
   function playWord(word) {
     stopAudio();
     let url=word.clip;
-    if (bank!=='part-1') {
+    if (bank!=='part-1'&&bank!=='5') {
       const clip=bank==='4'?window.l4Vocab?.[word.clip]:window.vqaVocabMp3?.[word.clip];
       if (!clip) { $('feedback').textContent='Chưa tải được âm thanh. Bạn có thể thử lại.';return; }
       const bytes=Uint8Array.from(atob(clip),c=>c.charCodeAt(0));
@@ -84,9 +84,10 @@
     }
     const id=request;
     audio=new Audio(url);
-    audio.play().catch(()=>{if(id===request)$('feedback').textContent='Âm thanh chưa phát được. Bấm Nghe lại để thử lại.';});
+    VqaPractice.playClip(audio).catch(()=>{if(id===request)$('feedback').textContent='Âm thanh chưa phát được. Bấm Nghe lại để thử lại.';});
   }
   function record(word,kind,correct) {
+    round.history.push({correct,word,kind});
     const i=state.missed.findIndex(item=>item.word===word.en&&item.kind===kind);
     if (!correct&&i===-1) state.missed.push({word:word.en,kind});
     if (correct&&i!==-1) state.missed.splice(i,1);
@@ -108,13 +109,18 @@
       const applied=contexts.filter(item=>!used.has(item.word.en)).slice(0,4);
       for (const item of applied) used.add(item.word.en);
       queue=[{kind:'pairs',items:pairs},...items('spell').filter(item=>!used.has(item.word.en)).slice(0,3),...applied];
-    } else if (mode==='match') queue=[{kind:'pairs',items:items('match').slice(0,5)}];
-    else if (mode==='context') queue=contexts;
-    else if (mode==='spell') queue=items('spell').slice(0,8);
+    } else if (mode==='match') queue=[{kind:'pairs',items:items('match').slice(0,10)}];
+    else if (mode==='context') queue=contexts.slice(0,10);
+    else if (mode==='spell') queue=items('spell').slice(0,10);
     else {
       queue=state.missed.map(({kind,word})=>({kind,word:byWord(words,word),row:definitions.find(row=>row[0]===word)})).filter(item=>item.word&&(item.kind!=='context'||item.row));
     }
-    round={mode,queue,index:0,right:0,answered:0,total:queue.reduce((sum,item)=>sum+(item.items?.length||1),0)};
+    if(mode==='missed' && queue.length){
+      const missed=queue.slice(0,10);
+      const rest=items('meaning').filter(item=>!missed.some(m=>m.word.en===item.word.en));
+      queue=missed.concat(rest.slice(0,10-missed.length));
+    }
+    round={history:[],mode,queue,index:0,right:0,answered:0,total:queue.reduce((sum,item)=>sum+(item.items?.length||1),0)};
     $('exercise').hidden=false;
     render(true);
     $('exercise').scrollIntoView({block:'start'});
@@ -126,6 +132,7 @@
   }
   function render(focus=false) {
     const item=round.queue[round.index];
+    VqaPractice.mark($('feedback'),null);
     $('task').replaceChildren();
     $('controls').replaceChildren();
     $('feedback').textContent='';
@@ -133,6 +140,17 @@
     if (!item) {
       $('round-title').textContent=round.total?`Kết quả: ${round.right}/${round.total}`:'Chưa có mục nào cần ôn';
       if (round.total) {
+        const list=element('ol','');
+        round.history.forEach(({word,correct,kind})=>{
+          const line=element('li',(correct?'Đúng · ':'Cần ôn · ')+word.en+' — '+word.vi);
+          if(kind==='context'){
+            const q=context[bank].find(row=>row[0]===word.en);
+            if(q)line.append(element('p',q[1].replace(/_{2,}/,q[2])));
+          }
+          VqaPractice.mark(line,correct);
+          list.append(line);
+        });
+        $('task').append(list);
         state.last={mode:round.mode,right:round.right,total:round.total};
         save();
         $('task').append(element('p',state.missed.length?`Còn ${state.missed.length} mục luyện sai để làm lại.`:'Bạn đã xử lý hết các mục sai của bộ từ này.'));
@@ -150,7 +168,8 @@
   function showAnswer(item,correct,message) {
     record(item.word,item.kind,correct);
     $('progress').textContent=round.answered+' / '+round.total+' câu đã làm';
-    $('feedback').textContent=message;
+    VqaPractice.mark($('feedback'),correct);
+    $('feedback').textContent=message+' '+item.word.en+' — '+item.word.vi+(item.row?' · '+item.row[1].replace(/_{2,}/,item.row[2]):'');
     $('controls').replaceChildren(button('Tiếp tục',next,true));
   }
   function renderChoices(item) {
@@ -169,7 +188,7 @@
     for(const option of random([correct,...wrong])) {
       const choice=button(option,()=>{
         for(const b of choices.children)b.disabled=true;
-        showAnswer(item,option===correct,option===correct?'Đúng.':'Đáp án: '+correct+'.');
+        VqaPractice.mark(choice,option===correct);showAnswer(item,option===correct,option===correct?'Đúng.':'Đáp án: '+correct+'.');
       });
       choice.lang=row?'en':'vi';
       choices.append(choice);
@@ -202,7 +221,7 @@
       input.disabled=submit.disabled=skip.disabled=true;
       const clue=tryAnswer&&!correct?` Khác từ ký tự thứ ${point+1}.`:'';
       const message=correct?'Đúng chính tả.':'Đáp án: '+item.word.en+'.'+clue;
-      if (checked) $('feedback').textContent=message;
+      if (checked) {VqaPractice.mark($('feedback'),correct);$('feedback').textContent=message+' '+item.word.vi;}
       else showAnswer(item,correct,message);
       checked=true;
       retry.hidden=correct;
@@ -256,7 +275,8 @@
         a.node.disabled=b.node.disabled=true;
         done.add(a.item);
       }
-      $('feedback').textContent=correct?'Đúng cặp.':'Cặp này chưa khớp. Chọn lại hai ô.';
+      [a.node,b.node,$('feedback')].forEach(node=>VqaPractice.mark(node,correct));
+      $('feedback').textContent=(correct?'Đúng. ':'Chọn lại. ')+a.item.word.en+' — '+a.item.word.vi;
       $('progress').textContent=round.answered+' / '+round.total+' câu đã làm';
       selected.fill(null);
       if(done.size===items.length)$('controls').append(button('Tiếp tục',next,true));

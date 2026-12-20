@@ -12,7 +12,121 @@
   const mixStatus = document.querySelector('#mix-status');
   const mixQuiz = document.querySelector('#mix-quiz');
   const byId = new Map();
-  const catalog = bank.map(tense => {
+  const catalog = bank.map((tense,i) => {
+    const more = [
+  [
+    "Our team ___ stock every Monday.",
+    "checks",
+    "check",
+    "checking",
+    "has check",
+    "Every Monday diễn tả thói quen. Team dùng số ít ở đây."
+  ],
+  [
+    "How often does Ben ___ the carrier?",
+    "call",
+    "calls",
+    "called",
+    "calling",
+    "Sau does dùng động từ nguyên mẫu."
+  ],
+  [
+    "Look! They ___ the van.",
+    "are loading",
+    "loads",
+    "is loading",
+    "loaded",
+    "Look cho biết hành động đang diễn ra. They đi với are."
+  ],
+  [
+    "I ___ the labels right now.",
+    "am checking",
+    "checking",
+    "checked",
+    "checks",
+    "Right now dùng am + V-ing với I."
+  ],
+  [
+    "The driver ___ the boxes yesterday.",
+    "brought",
+    "brings",
+    "has brought",
+    "bringing",
+    "Yesterday là mốc quá khứ đã kết thúc."
+  ],
+  [
+    "Did you ___ the parcel last night?",
+    "send",
+    "sent",
+    "sending",
+    "sends",
+    "Sau did dùng V1."
+  ],
+  [
+    "We ___ the goods when the lights went out.",
+    "were counting",
+    "was counting",
+    "count",
+    "have counted",
+    "Hành động đang diễn ra khi điện tắt. We đi với were."
+  ],
+  [
+    "At noon yesterday, Ann ___ still sorting returns.",
+    "was",
+    "were",
+    "is",
+    "has",
+    "Hành động đang diễn ra ở một thời điểm quá khứ. Ann đi với was."
+  ],
+  [
+    "She ___ three claims so far this week.",
+    "has processed",
+    "process",
+    "processing",
+    "had process",
+    "So far tính từ đầu tuần đến hiện tại."
+  ],
+  [
+    "Have you ___ the new carrier yet?",
+    "chosen",
+    "chose",
+    "choose",
+    "choosing",
+    "Have + V3. Choose → chosen."
+  ],
+  [
+    "By the time we arrived, the truck ___ already left.",
+    "had",
+    "has",
+    "was",
+    "is",
+    "Xe đi trước khi chúng tôi đến. Dùng had + V3."
+  ],
+  [
+    "They had ___ the report before the call began.",
+    "written",
+    "wrote",
+    "write",
+    "writing",
+    "Sau had dùng V3 để kể việc xảy ra trước cuộc gọi."
+  ],
+  [
+    "I promise I ___ you back tomorrow.",
+    "will call",
+    "called",
+    "calling",
+    "have called",
+    "Will + V1 dùng cho lời hứa."
+  ],
+  [
+    "Will the driver ___ here by noon tomorrow?",
+    "be",
+    "is",
+    "was",
+    "been",
+    "Sau will và chủ ngữ cần động từ nguyên mẫu be."
+  ]
+].slice(2*i,2*i+2);
     const entry = (question, index) => {
       const [prompt, correct, ...tail] = question;
       const id = tense.id + '-' + index;
@@ -23,8 +137,8 @@
     };
     return {
       ...tense,
-      practice: tense.questions.map(entry),
-      mixed: mixedQuestions[tense.id].map((question, index) => entry(question, tense.questions.length + index))
+      practice: [...tense.questions, ...mixedQuestions[tense.id], ...more].map(entry),
+      mixed: []
     };
   });
   let saved = {};
@@ -75,6 +189,7 @@
       items.forEach((item, index) => {
         const right = answers[index] === '0';
         correct += Number(right);
+        VqaPractice.mark(feedback[index].closest("fieldset"),right);
         feedback[index].textContent = (right ? 'Đúng' : 'Đáp án: ' + item.options[0]) +
           (showTense ? ' · ' + item.tense : '') + '. ' + item.explanation;
       });
@@ -106,7 +221,7 @@
       save();
       form.querySelectorAll('input').forEach(input => { input.disabled = false; });
       submit.hidden = false;
-      feedback.forEach(element => { element.textContent = ''; });
+      feedback.forEach(element => { VqaPractice.mark(element.closest('fieldset'),null); element.textContent = ''; });
       score.textContent = '';
     });
     container.replaceChildren(form);
@@ -126,7 +241,7 @@
   )).join('');
 
   practice.innerHTML = catalog.map(tense => '<details id="practice-' + tense.id + '"><summary>' + tense.name +
-    ' <span>6 câu</span></summary><div id="quiz-' + tense.id + '"></div></details>').join('');
+    ' <span>10 câu</span></summary><div id="quiz-' + tense.id + '"></div></details>').join('');
   catalog.forEach(tense => {
     renderQuiz(document.querySelector('#quiz-' + tense.id), tense.practice, tense.id);
   });
@@ -156,7 +271,7 @@
   function updateCounts(preference = 10) {
     const selected = selectedTenses();
     const available = selected.reduce((sum, tense) => sum + tense.practice.length + tense.mixed.length, 0);
-    const counts = [5, 10, 15, 20].filter(count => count >= selected.length && count <= available);
+    const counts = [10].filter(count => count >= selected.length && count <= available);
     mixCount.innerHTML = counts.map(count => '<option value="' + count + '">' + count + ' câu</option>').join('');
     mixCount.disabled = counts.length === 0;
     mixCount.value = String(counts.includes(preference) ? preference : counts[0] ?? '');
@@ -175,7 +290,7 @@
   }
 
   const restored = Array.isArray(saved.mixIds) ? saved.mixIds.map(id => byId.get(id)) : [];
-  if (restored.length && restored.every(Boolean)) showMix(restored);
+  if (restored.length===10 && restored.every(Boolean)) showMix(restored);
 
   mixSettings.addEventListener('submit', event => {
     event.preventDefault();

@@ -1,0 +1,74 @@
+body .vqa-player {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  margin: 9px 0;
+}
+body .vqa-player audio[controls] {
+  display: block;
+  flex: 1 1 205px;
+  min-width: 0;
+  width: 100%;
+  max-width: 32rem;
+  height: 46px;
+  margin: 0;
+}
+body .vqa-player select {
+  min-height: 42px;
+  font: 600 15px/1.3 system-ui,sans-serif;
+  color: #24495d;
+  background: #fff;
+  border: 1px solid #abc9d5;
+  border-radius: 10px;
+  padding: 5px;
+  width: 80px;
+}
+body .vqa-dock:not([hidden]) {
+  position: sticky;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  bottom: 0;
+  margin: 0 auto;
+  width: min(100%,640px);
+  padding: 4px 10px calc(4px + env(safe-area-inset-bottom));
+  background: #fffefa;
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -5px 22px #223a4c26;
+}
+.vqa-dock button { color: #215572; font: 600 14px system-ui; background: none; border: none; min-height:44px; }
+body .vqa-correct, body .vqa-wrong {
+  background: var(--mark-bg) !important;
+  border-color: var(--mark-color) !important;
+  box-shadow: inset 4px 0 var(--mark-color);
+  padding: 12px 15px !important;
+  border-radius: 10px;
+  opacity: 1 !important;
+}
+body .vqa-correct { --mark-bg: #e3f6e9; --mark-color: #177341; }
+body .vqa-wrong { --mark-bg: #fff0f0; --mark-color: #ae2c37; }
+body :is(.vqa-correct,.vqa-wrong) :is(.feedback,.l5-feedback,.tense-feedback,.vqa-reason) {
+  color: var(--mark-color);
+  background: transparent;
+  margin: 6px 0 0;
+}
+body .vqa-script { margin: 9px 0; line-height: 1.55; white-space: pre-line; }
+body fieldset { min-inline-size: 0; }
+body [hidden] { display:none !important; }
+body .vqa-player:has(audio[hidden]) { display:none }
+body .vqa-player audio[hidden]{ display:none!important }
+body .vqa-dock {box-sizing:border-box}
+body .vqa-player select {flex:0 0 80px}
+.vqa-reason:empty{display:none}
+body .vqa-player select,body .vqa-player audio{max-width:100%}
+body .vqa-reason{font-size:1rem;line-height:1.52}
+body .vqa-dock .vqa-player {margin:0}
+@media(max-width:460px){
+ body .vqa-dock .vqa-player audio {flex-basis:190px}
+ body .vqa-player audio[controls] {flex-basis:100%}
+ body .vqa-player select {min-height:36px}
+}

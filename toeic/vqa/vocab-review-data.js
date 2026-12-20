@@ -619,6 +619,108 @@ window.vqaReviewData = {
         "vi": "được đỗ cạnh nhau",
         "clip": "./part-1-word-20.mp3"
       }
+    ],
+    "5": [
+      {
+        "en": "a defect",
+        "vi": "lỗi sản phẩm",
+        "clip": "./lesson-5-audio/vocab-01.mp3"
+      },
+      {
+        "en": "a broken zip",
+        "vi": "khoá kéo bị hỏng",
+        "clip": "./lesson-5-audio/vocab-02.mp3"
+      },
+      {
+        "en": "loose stitching",
+        "vi": "đường chỉ may bị lỏng",
+        "clip": "./lesson-5-audio/vocab-03.mp3"
+      },
+      {
+        "en": "a colour mismatch",
+        "vi": "màu không khớp",
+        "clip": "./lesson-5-audio/vocab-04.mp3"
+      },
+      {
+        "en": "sample size",
+        "vi": "số lượng mẫu kiểm",
+        "clip": "./lesson-5-audio/vocab-05.mp3"
+      },
+      {
+        "en": "inspect a sample",
+        "vi": "kiểm tra mẫu",
+        "clip": "./lesson-5-audio/vocab-06.mp3"
+      },
+      {
+        "en": "an inspection report",
+        "vi": "báo cáo kiểm tra",
+        "clip": "./lesson-5-audio/vocab-07.mp3"
+      },
+      {
+        "en": "an accurate count",
+        "vi": "số lượng kiểm đếm chính xác",
+        "clip": "./lesson-5-audio/vocab-08.mp3"
+      },
+      {
+        "en": "record the quantity accurately",
+        "vi": "ghi số lượng chính xác",
+        "clip": "./lesson-5-audio/vocab-09.mp3"
+      },
+      {
+        "en": "photographic evidence",
+        "vi": "ảnh làm bằng chứng",
+        "clip": "./lesson-5-audio/vocab-10.mp3"
+      },
+      {
+        "en": "reject faulty items",
+        "vi": "loại hoặc từ chối nhận hàng lỗi",
+        "clip": "./lesson-5-audio/vocab-11.mp3"
+      },
+      {
+        "en": "a batch number",
+        "vi": "mã lô hàng",
+        "clip": "./lesson-5-audio/vocab-12.mp3"
+      },
+      {
+        "en": "request a replacement",
+        "vi": "yêu cầu hàng thay thế",
+        "clip": "./lesson-5-audio/vocab-13.mp3"
+      },
+      {
+        "en": "issue a credit note",
+        "vi": "lập chứng từ ghi giảm số tiền phải trả",
+        "clip": "./lesson-5-audio/vocab-14.mp3"
+      },
+      {
+        "en": "authorise a return",
+        "vi": "duyệt việc trả hàng",
+        "clip": "./lesson-5-audio/vocab-15.mp3"
+      },
+      {
+        "en": "a return label",
+        "vi": "nhãn gửi trả hàng",
+        "clip": "./lesson-5-audio/vocab-16.mp3"
+      },
+      {
+        "en": "the root cause",
+        "vi": "nguyên nhân gốc",
+        "clip": "./lesson-5-audio/vocab-17.mp3"
+      },
+      {
+        "en": "take corrective action",
+        "vi": "thực hiện biện pháp khắc phục",
+        "clip": "./lesson-5-audio/vocab-18.mp3"
+      },
+      {
+        "en": "quality standards",
+        "vi": "tiêu chuẩn chất lượng",
+        "clip": "./lesson-5-audio/vocab-19.mp3"
+      },
+      {
+        "en": "resolve a complaint",
+        "vi": "xử lý khiếu nại",
+        "clip": "./lesson-5-audio/vocab-20.mp3"
+      }
     ]
   },
   "context": {
@@ -685,6 +787,33 @@ window.vqaReviewData = {
           "attend meetings",
           "reply to emails"
         ]
+      ],
+      [
+        "deadline",
+        "Friday is the last day to submit the form. It is the ___.",
+        "deadline",
+        [
+          "company",
+          "supplier"
+        ]
+      ],
+      [
+        "attend meetings",
+        "Every Monday we ___ to discuss sales with the team.",
+        "attend meetings",
+        [
+          "track orders",
+          "check emails"
+        ]
+      ],
+      [
+        "customer",
+        "The person who buys our products is a ___.",
+        "customer",
+        [
+          "manager",
+          "supplier"
+        ]
       ]
     ],
     "2": [
@@ -749,6 +878,33 @@ window.vqaReviewData = {
         [
           "attend meetings",
           "check emails"
+        ]
+      ],
+      [
+        "delivery date",
+        "The customer asks when the goods will arrive. Confirm the ___.",
+        "delivery date",
+        [
+          "quantity",
+          "order status"
+        ]
+      ],
+      [
+        "delay",
+        "The truck broke down, causing a two-hour ___.",
+        "delay",
+        [
+          "shipment",
+          "deadline"
+        ]
+      ],
+      [
+        "on time",
+        "The goods arrived at exactly the agreed time. They were ___.",
+        "on time",
+        [
+          "in stock",
+          "available"
         ]
       ]
     ],
@@ -815,6 +971,33 @@ window.vqaReviewData = {
           "bring the delivery forward",
           "confirm the quantity"
         ]
+      ],
+      [
+        "check the order status",
+        "To see whether PO-315 is still being packed, please ___.",
+        "check the order status",
+        [
+          "reschedule the delivery",
+          "confirm the quantity"
+        ]
+      ],
+      [
+        "new delivery slot",
+        "Tuesday was cancelled. Wednesday at noon is the ___.",
+        "new delivery slot",
+        [
+          "original delivery slot",
+          "delivery delay"
+        ]
+      ],
+      [
+        "send a revised schedule",
+        "The dates have changed. Please email the new timetable and ___.",
+        "send a revised schedule",
+        [
+          "confirm the quantity",
+          "bring the delivery forward"
+        ]
       ]
     ],
     "4": [
@@ -879,6 +1062,33 @@ window.vqaReviewData = {
         [
           "a backlog of orders",
           "an estimated arrival time"
+        ]
+      ],
+      [
+        "transit time",
+        "The journey from the warehouse to the buyer takes three days. This is the ___.",
+        "transit time",
+        [
+          "lead time",
+          "delivery surcharge"
+        ]
+      ],
+      [
+        "use an alternative carrier",
+        "Our courier has no vans left, so we will ___.",
+        "use an alternative carrier",
+        [
+          "set aside 180 units",
+          "dispatch the goods"
+        ]
+      ],
+      [
+        "at no extra cost",
+        "We will upgrade your shipping for free, meaning ___.",
+        "at no extra cost",
+        [
+          "pending approval",
+          "a backlog of orders"
         ]
       ]
     ],
@@ -946,6 +1156,125 @@ window.vqaReviewData = {
         [
           "are spread across a table",
           "are stacked on shelves"
+        ]
+      ],
+      [
+        "pull a suitcase",
+        "The traveller is holding a handle and starting to ___ behind her.",
+        "pull a suitcase",
+        [
+          "load a trolley",
+          "seal a carton"
+        ]
+      ],
+      [
+        "sit on a bench",
+        "The passengers need a rest, so they decide to ___ in the park.",
+        "sit on a bench",
+        [
+          "walk through a concourse",
+          "stack boxes"
+        ]
+      ],
+      [
+        "review a document",
+        "Before signing the contract, the buyer needs to ___.",
+        "review a document",
+        [
+          "load a trolley",
+          "pack an order"
+        ]
+      ]
+    ],
+    "5": [
+      [
+        "a broken zip",
+        "The jacket will not close. It has ___.",
+        "a broken zip",
+        [
+          "a colour mismatch",
+          "photographic evidence"
+        ]
+      ],
+      [
+        "loose stitching",
+        "The seams are coming apart. The inspector noticed ___.",
+        "loose stitching",
+        [
+          "photographic evidence",
+          "request a replacement"
+        ]
+      ],
+      [
+        "a colour mismatch",
+        "The sample is blue, but the goods are green. This is ___.",
+        "a colour mismatch",
+        [
+          "a broken zip",
+          "an accurate count"
+        ]
+      ],
+      [
+        "sample size",
+        "We checked 50 shirts out of 500. The ___ was 50.",
+        "sample size",
+        [
+          "photographic evidence",
+          "the root cause"
+        ]
+      ],
+      [
+        "an inspection report",
+        "Please send the document listing the results of the checks. We need ___.",
+        "an inspection report",
+        [
+          "a broken zip",
+          "a return label"
+        ]
+      ],
+      [
+        "photographic evidence",
+        "Please take clear pictures. We need ___ of the damage.",
+        "photographic evidence",
+        [
+          "loose stitching",
+          "quality standards"
+        ]
+      ],
+      [
+        "a batch number",
+        "Use ___ to trace the production run.",
+        "a batch number",
+        [
+          "a return label",
+          "an accurate count"
+        ]
+      ],
+      [
+        "request a replacement",
+        "I need a new jacket instead of the faulty one. I want to ___.",
+        "request a replacement",
+        [
+          "issue a credit note",
+          "inspect a sample"
+        ]
+      ],
+      [
+        "a return label",
+        "Attach ___ to the parcel before sending it back.",
+        "a return label",
+        [
+          "a colour mismatch",
+          "a batch number"
+        ]
+      ],
+      [
+        "the root cause",
+        "We need to find out why the defect keeps recurring. Please investigate ___.",
+        "the root cause",
+        [
+          "a batch number",
+          "sample size"
         ]
       ]
     ]

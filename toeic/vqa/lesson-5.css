@@ -113,3 +113,30 @@
   .l5-facts dd + dt { margin-top: .4rem; }
   .l5-tabs a { padding-inline: .62rem; }
 }
+
+.vqa-l5 {max-width:78rem;padding-top:1rem}
+.l5-hero h1 {font-size:clamp(2rem,3.7vw,3.45rem)}
+.l5-stage .l5-card,.l5-stage > *, .l5-grid > * { min-width:0 }
+.word-columns {display:none}
+.l5-stage ol.l5-vocab {margin-top:0}
+.l5-stage ol.l5-vocab li {margin:0;border-radius:0;border:0;border-bottom:1px solid var(--l5-line)}
+.l5-stage ol.l5-vocab li:nth-child(even){background:#f6fafc}
+.l5-stage ol.l5-vocab li:hover{background:#fef3f4}
+@media(min-width:850px) {
+ .l5-hero{display:grid;grid-template-columns:1fr auto;align-items:center;padding:1.25rem 1.6rem;column-gap:1.2rem}
+ .l5-hero .l5-pill{grid-column:2;grid-row:1/4}
+ .l5-stage ol.l5-vocab li,.word-columns{display:grid;align-items:center;grid-template-columns:2.35rem 1fr 1fr 1.65fr 46px;gap:1rem;padding:.68rem 1rem}
+ .l5-stage ol.l5-vocab li>div{display:contents}
+ .l5-stage ol.l5-vocab li span{margin:0;padding:0}
+ .word-columns{background:#dfeff6;border-radius:14px 14px 0 0;color:#25566d;font:600 .94rem/1.5 system-ui}
+ .l5-stage:is(#model,#role-play,#toeic,#homework){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1.1rem;align-items:start}
+ .l5-stage > :is(h2,p,h3,details),#model>.l5-card:last-of-type,#homework>.l5-card:last-of-type,#role-play>.l5-card:last-of-type{grid-column:1/-1}
+ #role-play .l5-deliveries {grid-template-columns:1fr}
+ #practice-drills{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:849px){
+ .l5-stage ol.l5-vocab li{padding:.85rem .18rem;gap:.45rem}
+ .l5-stage .l5-vocab .l5-example{margin-top:.35rem}
+ .l5-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:.28rem}
+ .l5-tabs a{padding:.45rem .2rem;text-align:center;font-size:.9rem;white-space:normal;align-content:center}
+}

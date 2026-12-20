@@ -171,6 +171,56 @@ window.vqaLesson5 = {
       ],
       0,
       "record the quantity accurately — ghi số lượng chính xác."
+    ],
+    [
+      "Loại hoặc từ chối nhận hàng lỗi",
+      [
+        "issue a credit note",
+        "a return label",
+        "reject faulty items"
+      ],
+      2,
+      "reject faulty items — loại hoặc từ chối nhận hàng lỗi. We reject faulty items before they go to the customer."
+    ],
+    [
+      "Mã lô hàng",
+      [
+        "a batch number",
+        "authorise a return",
+        "the root cause"
+      ],
+      0,
+      "a batch number — mã lô hàng. Could you read out the batch number?"
+    ],
+    [
+      "Yêu cầu hàng thay thế",
+      [
+        "a return label",
+        "request a replacement",
+        "take corrective action"
+      ],
+      1,
+      "request a replacement — yêu cầu hàng thay thế. We need to request a replacement for each faulty shirt."
+    ],
+    [
+      "Lập chứng từ ghi giảm số tiền phải trả",
+      [
+        "the root cause",
+        "quality standards",
+        "issue a credit note"
+      ],
+      2,
+      "issue a credit note — lập chứng từ ghi giảm số tiền phải trả. The supplier agreed to issue a credit note."
+    ],
+    [
+      "Duyệt việc trả hàng",
+      [
+        "authorise a return",
+        "take corrective action",
+        "resolve a complaint"
+      ],
+      0,
+      "authorise a return — duyệt việc trả hàng. Can your manager authorise a return?"
     ]
   ],
   "note": "PO-504 is our order. On Monday, 14 December, we inspected 20 jackets and found four with broken zips. We took two photos. We need four replacement jackets by noon on Wednesday, 16 December.",
@@ -245,6 +295,18 @@ window.vqaLesson5 = {
       "We didn’t dispatch six shirts because … / the stitching / loose",
       "We didn’t dispatch six shirts because the stitching was loose.",
       "Because đi với một mệnh đề. Chọn was vì đang kể sự việc đã qua."
+    ],
+    [
+      "Ask about evidence",
+      "Ask whether the supplier received the photos.",
+      "Did you receive the photos I sent?",
+      "Sau Did dùng receive. Sent mô tả việc đã gửi trước đó."
+    ],
+    [
+      "Read back the time",
+      "Confirm four replacements / Friday / 11 a.m.",
+      "Just to confirm, four replacements on Friday at eleven a.m.",
+      "Dùng on cho thứ và at cho giờ cụ thể."
     ]
   ],
   "part2": [
@@ -256,7 +318,7 @@ window.vqaLesson5 = {
         "By noon tomorrow."
       ],
       0,
-      "Đã gửi hai ảnh thì đã có ảnh. Cách đáp gián tiếp vẫn trả lời được câu hỏi Yes/No."
+      "“I sent two” nghĩa là đã gửi hai tấm ảnh. Người nói gián tiếp xác nhận mình đã chụp ảnh mà không cần nói “Yes”."
     ],
     [
       "When did the team inspect PO-526?",
@@ -277,6 +339,76 @@ window.vqaLesson5 = {
       ],
       1,
       "Cần đáp lại một lời nhờ, bao gồm hành động và hạn gửi."
+    ],
+    [
+      "How many shirts had loose stitching?",
+      [
+        "Six out of thirty.",
+        "At the warehouse.",
+        "On Wednesday afternoon."
+      ],
+      0,
+      "How many hỏi số áo có đường chỉ lỏng, nên chọn số lượng."
+    ],
+    [
+      "Where did you put the faulty jackets?",
+      [
+        "By ten tomorrow.",
+        "The zip was broken.",
+        "In the box beside my desk."
+      ],
+      2,
+      "Where hỏi vị trí. In the box chỉ nơi cất áo."
+    ],
+    [
+      "Who checked the samples yesterday?",
+      [
+        "At two o’clock.",
+        "Our quality inspector did.",
+        "Twenty samples."
+      ],
+      1,
+      "Who hỏi người kiểm. Did thay cho checked the samples."
+    ],
+    [
+      "Why did you reject this batch?",
+      [
+        "The colours didn’t match.",
+        "In the second carton.",
+        "Just before noon."
+      ],
+      0,
+      "Why cần lý do từ chối lô hàng. Màu không khớp là lỗi sản phẩm."
+    ],
+    [
+      "When can we expect the replacements?",
+      [
+        "A return label.",
+        "I spoke to the buyer.",
+        "By noon on Friday."
+      ],
+      2,
+      "When hỏi thời điểm dự kiến. By noon là muộn nhất vào buổi trưa."
+    ],
+    [
+      "Could you email the inspection report?",
+      [
+        "The fabric is blue.",
+        "I’ll send it after lunch.",
+        "It took thirty minutes."
+      ],
+      1,
+      "Lời hứa gửi sau bữa trưa đáp lại yêu cầu gửi email."
+    ],
+    [
+      "Did we agree on a refund or a replacement?",
+      [
+        "The supplier will send a new one.",
+        "The price is lower.",
+        "It arrived last month."
+      ],
+      0,
+      "Send a new one tương đương với gửi sản phẩm thay thế."
     ]
   ],
   "part5": [
@@ -312,6 +444,83 @@ window.vqaLesson5 = {
       ],
       0,
       "Sau could you cần động từ nguyên mẫu replace."
+    ],
+    [
+      "The ___ took nearly two hours.",
+      [
+        "inspect",
+        "inspected",
+        "inspection",
+        "inspectors"
+      ],
+      2,
+      "The và took cho thấy cần danh từ chỉ sự kiện. Inspection là việc kiểm hàng."
+    ],
+    [
+      "We did not ___ the damaged batch.",
+      [
+        "dispatch",
+        "dispatched",
+        "dispatching",
+        "dispatches"
+      ],
+      0,
+      "Sau did not dùng động từ nguyên mẫu."
+    ],
+    [
+      "Please keep the ___ label on the carton.",
+      [
+        "returns to",
+        "returned to",
+        "returning to",
+        "return"
+      ],
+      3,
+      "Return label là nhãn để gửi hàng lại."
+    ],
+    [
+      "Two cartons ___ damaged when they arrived.",
+      [
+        "was",
+        "were",
+        "are",
+        "be"
+      ],
+      1,
+      "Two cartons là số nhiều và arrived đặt câu trong quá khứ."
+    ],
+    [
+      "A ___ inspector checked the final sample.",
+      [
+        "qualified",
+        "qualification",
+        "qualify",
+        "qualifies"
+      ],
+      0,
+      "Qualified là tính từ mô tả người có đủ chuyên môn."
+    ],
+    [
+      "The buyer requested a ___ for the faulty jacket.",
+      [
+        "replace",
+        "replaced",
+        "replacement",
+        "replacing"
+      ],
+      2,
+      "Sau a cần danh từ đếm được chỉ sản phẩm thay thế."
+    ],
+    [
+      "The factory stopped production ___ the stitching was loose.",
+      [
+        "because of",
+        "because",
+        "due to",
+        "despite"
+      ],
+      1,
+      "Sau because là mệnh đề có chủ ngữ the stitching và động từ was."
     ]
   ],
   "homeworkPrompts": [
@@ -371,6 +580,56 @@ window.vqaLesson5 = {
       ],
       1,
       "At + giờ. On + thứ."
+    ],
+    [
+      "When did you inspect the jackets?",
+      [
+        "On Tuesday",
+        "On Thursday",
+        "On Wednesday"
+      ],
+      1,
+      "Thẻ ghi Thursday, 17 December, at 10 a.m."
+    ],
+    [
+      "How many photos did you take?",
+      [
+        "Two",
+        "Five",
+        "Three"
+      ],
+      2,
+      "Ba ảnh là bằng chứng cho năm sản phẩm sai màu."
+    ],
+    [
+      "I ___ photos of the faulty jackets yesterday.",
+      [
+        "took",
+        "taken",
+        "take"
+      ],
+      0,
+      "Yesterday đi với V2. Take chuyển thành took."
+    ],
+    [
+      "The ___ report is still on my desk.",
+      [
+        "inspects",
+        "inspection",
+        "inspect"
+      ],
+      1,
+      "Inspection report là báo cáo kiểm tra. Danh từ inspection đứng trước report."
+    ],
+    [
+      "Why is Option A too late?",
+      [
+        "It adds a surcharge.",
+        "It offers only two jackets.",
+        "The customer needs three on Tuesday."
+      ],
+      2,
+      "Giao cả năm áo vào thứ Tư làm trễ đợt đầu vào thứ Ba."
     ]
   ]
 };

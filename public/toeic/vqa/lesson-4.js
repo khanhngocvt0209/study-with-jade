@@ -235,6 +235,109 @@ const quickResponses = [
   ]
 ];
 
+quickResponses.push(...[["The order is 20 units short. Tell your manager.", "We have a shortfall of twenty units."], ["The courier charges more for urgent delivery. Ask how much.", "How much is the delivery surcharge?"], ["The pickup is booked for 3 p.m. Read it back.", "Just to confirm, pickup is at three p.m."], ["The order is urgent. Ask the team to speed up the shipment.", "Could you expedite the shipment?"], ["The manager has not approved the new date yet. Update the customer.", "The new date is still pending approval."]]);
+const classTracks = [
+  [
+    "Why is the shipment late?",
+    [
+      "At ten a.m.",
+      "There is a bottleneck in packing.",
+      "About one hundred and twenty units."
+    ],
+    1,
+    "Why hỏi nguyên nhân. Bottleneck in packing là điểm nghẽn ở khâu đóng gói."
+  ],
+  [
+    "Can you set aside one hundred and eighty units first?",
+    [
+      "The order was due yesterday.",
+      "It is in the warehouse.",
+      "Yes, I can reserve them for you."
+    ],
+    2,
+    "Reserve đồng nghĩa với set aside, tức để riêng hàng."
+  ],
+  [
+    "When is the estimated arrival time?",
+    [
+      "Friday at ten a.m.",
+      "By the loading bay.",
+      "There is a surcharge."
+    ],
+    0,
+    "When hỏi thời điểm, cần ngày và giờ dự kiến."
+  ],
+  [
+    "Who will give the customer a heads-up?",
+    [
+      "By noon.",
+      "Linh will.",
+      "In two shipments."
+    ],
+    1,
+    "Who hỏi người sẽ báo trước cho khách."
+  ],
+  [
+    "How many units can you dispatch first?",
+    [
+      "Through our usual carrier.",
+      "At no extra cost.",
+      "One hundred and eighty."
+    ],
+    2,
+    "How many hỏi số lượng hàng có thể gửi trước."
+  ],
+  [
+    "Could you reserve a pickup slot for Thursday?",
+    [
+      "Yes, I will book it for the morning.",
+      "It is a written confirmation.",
+      "Two days in transit."
+    ],
+    0,
+    "Book a slot nghĩa là đặt khung giờ, đáp ứng lời nhờ reserve."
+  ],
+  [
+    "Can we still meet the Friday deadline?",
+    [
+      "The customer called yesterday.",
+      "Only if we dispatch the goods today.",
+      "The order number is six two four."
+    ],
+    1,
+    "Only if nêu điều kiện kịp hạn là gửi hàng hôm nay."
+  ],
+  [
+    "What time is the carrier cut-off?",
+    [
+      "At eleven a.m.",
+      "At the main warehouse.",
+      "The remaining units."
+    ],
+    0,
+    "Cut-off là giờ chót. Câu hỏi cần một mốc giờ."
+  ],
+  [
+    "Is there a delivery surcharge?",
+    [
+      "One day in transit.",
+      "The pickup slot is at noon.",
+      "No, it is at no extra cost."
+    ],
+    2,
+    "At no extra cost nghĩa là không phát sinh phụ phí."
+  ],
+  [
+    "What is our fallback option?",
+    [
+      "We can use an alternative carrier.",
+      "The customer has the order number.",
+      "At two p.m."
+    ],
+    0,
+    "Fallback option là phương án dự phòng, ở đây là đổi đơn vị vận chuyển."
+  ]
+];
 const mode = new URLSearchParams(location.search).get('view') === 'homework' ? 'homework' : 'classroom';
 document.querySelector('#classroom').hidden = mode !== 'classroom';
 document.querySelector('#homework').hidden = mode !== 'homework';
@@ -273,6 +376,7 @@ function setUpLesson() {
     pronunciation?.pause();
     pronunciation = new Audio('data:audio/mpeg;base64,' + clip);
     status.textContent = '';
+    VqaPractice.showPlayer(pronunciation);
     pronunciation.play().catch(() => {
       status.textContent = 'This phrase could not play. Please try again.';
     });
@@ -308,25 +412,123 @@ function setUpLesson() {
       for (const other of practiceAudio) if (other !== track) other.pause();
     });
   }
-  for (const quiz of document.querySelectorAll('[data-class-quiz]')) {
-    quiz.addEventListener('submit', event => {
-      event.preventDefault();
-      const groups = [...quiz.querySelectorAll('fieldset')];
-      const result = quiz.querySelector('[data-class-result]');
-      const unanswered = groups.find(group => !group.querySelector('input:checked'));
-      if (unanswered) {
-        result.textContent = 'Choose an answer for each question first.';
-        unanswered.querySelector('input').focus();
-        return;
-      }
-      const wrong = groups.flatMap((group, index) =>
-        group.querySelector('input:checked').value === group.dataset.key ? [] : [index + 1]);
-      result.textContent = wrong.length
-        ? `${groups.length - wrong.length}/${groups.length}. Recheck question${wrong.length > 1 ? 's' : ''} ${wrong.join(', ')}.`
-        : `${groups.length}/${groups.length}. All correct.`;
-    });
+  const quizzes = document.querySelectorAll('[data-class-quiz]');
+  const extra = [
+  [
+    "Which order is affected?",
+    [
+      "PO-620",
+      "PO-622",
+      "PO-641"
+    ],
+    1,
+    "The subject line identifies PO-622."
+  ],
+  [
+    "How many units are in the first shipment?",
+    [
+      "80",
+      "200",
+      "120"
+    ],
+    2,
+    "The proposed Thursday dispatch is for 120 units."
+  ],
+  [
+    "How many units are left for Friday?",
+    [
+      "80",
+      "120",
+      "200"
+    ],
+    0,
+    "Remaining means left after the first 120 units."
+  ],
+  [
+    "How many units are there in total?",
+    [
+      "180",
+      "200",
+      "220"
+    ],
+    1,
+    "120 units plus 80 units gives 200."
+  ],
+  [
+    "What is the extra charge for the second delivery?",
+    [
+      "A fuel fee",
+      "A packing fee",
+      "There is no extra charge."
+    ],
+    2,
+    "At no extra cost means there is no surcharge."
+  ],
+  [
+    "What is the deadline for the second batch?",
+    [
+      "By noon on Friday",
+      "By noon on Thursday",
+      "By three today"
+    ],
+    0,
+    "Friday by noon applies to the remaining 80 units."
+  ],
+  [
+    "Who is being asked to reply?",
+    [
+      "The driver",
+      "Linh",
+      "Alex"
+    ],
+    1,
+    "Hi Linh identifies the recipient. Alex asks her to reply."
+  ]
+];
+  for(const [i, row] of extra.entries()){
+    quizzes[0].querySelector('fieldset:last-of-type').after(buildQuestion('r'+(4+i),i+4,row));
   }
-
+  const reasons = [
+  [
+    "The message states a bottleneck in packing.",
+    "The ETA for the first batch is ten a.m. on Thursday.",
+    "Alex needs a reply to reserve the pickup slot.",
+    "The subject line identifies PO-622.",
+    "The proposed Thursday dispatch is for 120 units.",
+    "Remaining means left after the first 120 units.",
+    "120 units plus 80 units gives 200.",
+    "At no extra cost means there is no surcharge.",
+    "Friday by noon applies to the remaining 80 units.",
+    "Hi Linh identifies the recipient. Alex asks her to reply."
+  ],
+  [
+    "On dùng trước thứ trong tuần.",
+    "At đứng trước giờ cụ thể.",
+    "By noon nghĩa là muộn nhất vào trưa.",
+    "Because đứng trước mệnh đề the labels are missing.",
+    "Because of đứng trước cụm danh từ a bottleneck.",
+    "Due to đi với cụm danh từ a shortfall in stock.",
+    "Sau could dùng động từ nguyên mẫu reserve.",
+    "Can đi với cụm động từ nguyên mẫu set aside.",
+    "Can theo sau là động từ nguyên mẫu use.",
+    "Estimated arrival time là giờ đến dự kiến."
+  ],
+  [
+    "Why hỏi nguyên nhân. Bottleneck in packing là điểm nghẽn ở khâu đóng gói.",
+    "Reserve đồng nghĩa với set aside, tức để riêng hàng.",
+    "When hỏi thời điểm, cần ngày và giờ dự kiến.",
+    "Who hỏi người sẽ báo trước cho khách.",
+    "How many hỏi số lượng hàng có thể gửi trước.",
+    "Book a slot nghĩa là đặt khung giờ, đáp ứng lời nhờ reserve.",
+    "Only if nêu điều kiện kịp hạn là gửi hàng hôm nay.",
+    "Cut-off là giờ chót. Câu hỏi cần một mốc giờ.",
+    "At no extra cost nghĩa là không phát sinh phụ phí.",
+    "Fallback option là phương án dự phòng, ở đây là đổi đơn vị vận chuyển."
+  ]
+];
+  quizzes.forEach((quiz,index)=>{
+    attachQuiz(quiz,reasons[index],index===2?classTracks:[],quiz.querySelector('[data-class-result]'));
+  });
   const prompt = document.querySelector('#response-prompt');
   const model = document.querySelector('#response-model');
   const counter = document.querySelector('#response-number');
@@ -369,128 +571,204 @@ function setUpHomework() {
     try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
     catch { /* The learner can complete this visit without storage. */ }
   };
-  const rows = [];
-  let playing = null;
-  const letters = 'ABCD';
-
-  function refreshAudioButtons() {
-    testSoundButton.disabled = playing !== null;
-    for (const row of rows.filter(item => item.audio)) {
-      const count = saved.plays[row.id] || 0;
-      row.button.disabled = playing !== null || count >= 2 || saved.checked;
-      row.button.textContent = playing === row.id ? 'Playing…' : `Listen (${count}/2)`;
-      row.button.setAttribute('aria-label', `Question ${row.id}: ${row.button.textContent}`);
-    }
-  }
-
-  function showScore() {
-    let correct = 0;
-    for (const row of rows) {
-      const { id, item, feedback, audio } = row;
-      const right = saved.answers[id] === item.key;
-      if (right) correct += 1;
-      const options = audio ? item.responses : item.options;
-      const answer = audio ? `${letters[item.key]}. ${options[item.key]}` : options[item.key];
-      feedback.className = right ? 'feedback good' : 'feedback bad';
-      feedback.textContent = `${right ? 'Correct.' : 'Answer: ' + answer + '.'} ${item.why}`;
-      if (audio) {
-        row.transcript.hidden = false;
-        row.transcript.textContent = [item.prompt, ...options.map((option, i) => `${letters[i]}. ${option}`)].join(' ');
-      }
-    }
-    score.textContent = `Score: ${correct}/${rows.length}. Read your feedback above.`;
-    refreshAudioButtons();
-  }
-
-  function renderQuestions(target, items, start, useAudio = false) {
-    items.forEach((item, index) => {
-      const id = String(start + index);
-      const fieldset = document.createElement('fieldset');
-      fieldset.innerHTML = `
-        <legend>${id}. ${useAudio ? 'Listen and choose A, B or C.' : item.prompt}</legend>
-        ${useAudio ? '<button type="button"></button>' : ''}
-        <div>${(useAudio ? ['A', 'B', 'C'] : item.options).map((option, value) =>
-          `<label class="answer-option"><input type="radio" name="q${id}" value="${value}"> ${option}</label>`).join('')}</div>
-        <p class="feedback"></p>
-        ${useAudio ? '<p class="hint" hidden></p>' : ''}`;
-      const row = { id, item, feedback: fieldset.querySelector('.feedback') };
-      if (useAudio) {
-        row.audio = new Audio(`./l4-home-${index + 1}.mp3`);
-        row.audio.preload = 'none';
-        row.button = fieldset.querySelector('button');
-        row.transcript = fieldset.querySelector('.hint');
-        row.audio.addEventListener('ended', () => {
-          if (playing !== id) return;
-          saved.plays[id] = (saved.plays[id] || 0) + 1;
-          playing = null;
-          save();
-          refreshAudioButtons();
-        });
-        const onError = () => {
-          if (playing !== id) return;
-          playing = null;
-          soundStatus.textContent = `Question ${id} could not play. Your attempt was not counted. Try again.`;
-          refreshAudioButtons();
-        };
-        row.audio.addEventListener('error', onError);
-        row.button.addEventListener('click', () => {
-          if (playing !== null || saved.checked || (saved.plays[id] || 0) >= 2) return;
-          testAudio.pause();
-          soundStatus.textContent = '';
-          playing = id;
-          refreshAudioButtons();
-          if (row.audio.error) row.audio.load();
-          row.audio.currentTime = 0;
-          row.audio.play().catch(onError);
-        });
-      }
-      for (const input of fieldset.querySelectorAll('input')) {
-        input.checked = saved.answers[id] === Number(input.value);
-        input.addEventListener('change', () => {
-          saved.answers[id] = Number(input.value);
-          save();
-          if (saved.checked) showScore();
-          else score.textContent = '';
-        });
-      }
-      rows.push(row);
-      target.append(fieldset);
+  const lesson = 4;
+  testSoundButton.onclick=()=>{
+    
+    VqaPractice.playClip(testAudio).catch(()=>soundStatus.textContent='Please try again.');
+  };
+  const extended = (arr, additions) => arr.map(q=>[q.prompt,q.options||q.responses,q.key,q.why]).concat(additions);
+  const sets = {
+    review: extended(review,[
+  [
+    "We ___ collect the goods on Friday if the driver is available.",
+    [
+      "can",
+      "are",
+      "has"
+    ],
+    0,
+    "Can + base verb expresses a possible action."
+  ],
+  [
+    "The truck is late ___ heavy traffic.",
+    [
+      "because",
+      "due to",
+      "since"
+    ],
+    1,
+    "Heavy traffic is a noun phrase after due to."
+  ],
+  [
+    "The pickup is ___ Monday morning.",
+    [
+      "in",
+      "at",
+      "on"
+    ],
+    2,
+    "Use on for a named day."
+  ],
+  [
+    "Could we ___ a different carrier?",
+    [
+      "use",
+      "used",
+      "using"
+    ],
+    0,
+    "Could we takes the base verb use."
+  ],
+  [
+    "The final batch must arrive ___ six at the latest.",
+    [
+      "since",
+      "by",
+      "for"
+    ],
+    1,
+    "By introduces the latest acceptable time."
+  ],
+  [
+    "The dispatch was delayed because the machine ___.",
+    [
+      "break",
+      "breaking",
+      "broke down"
+    ],
+    2,
+    "Because introduces a clause with a finite past verb."
+  ]
+]),
+    reading: extended(reading,[
+  [
+    "Which pickup is being considered?",
+    [
+      "Thursday",
+      "Friday",
+      "Wednesday"
+    ],
+    0,
+    "The opening sentence names Thursday."
+  ],
+  [
+    "Which step must come first?",
+    [
+      "Delivery",
+      "Approval",
+      "Payment"
+    ],
+    1,
+    "Dispatch depends on approval."
+  ],
+  [
+    "What time can the goods leave if approved?",
+    [
+      "Noon",
+      "Nine a.m.",
+      "Eleven a.m."
+    ],
+    2,
+    "The time after dispatch is eleven a.m."
+  ],
+  [
+    "What does transit time refer to?",
+    [
+      "Time spent travelling",
+      "Time waiting for approval",
+      "Time packing goods"
+    ],
+    0,
+    "In transit means on the way to the destination."
+  ],
+  [
+    "How is the duration measured?",
+    [
+      "Calendar months",
+      "Working days",
+      "Hours"
+    ],
+    1,
+    "The note specifies two working days."
+  ],
+  [
+    "What additional delivery charge is mentioned?",
+    [
+      "A fuel charge",
+      "A weekend charge",
+      "None"
+    ],
+    2,
+    "There is no delivery surcharge."
+  ],
+  [
+    "Which statement is accurate?",
+    [
+      "Dispatch is conditional.",
+      "The goods arrived.",
+      "The order was cancelled."
+    ],
+    0,
+    "If approved makes dispatch conditional."
+  ],
+  [
+    "Which order does the note concern?",
+    [
+      "PO-622",
+      "PO-641",
+      "PO-620"
+    ],
+    1,
+    "The heading says Pickup for PO-641."
+  ]
+]),
+    listening: extended(listening,classTracks.slice(0,10-listening.length))
+  };
+  const offsets = lesson===3 ? {review:1,listening:9,reading:11} : {listening:1,review:5,reading:9};
+  const checks=[];
+  saved.groups ||= {};
+  for(const [name,items] of Object.entries(sets)){
+    const block=document.getElementById(name+'-questions');
+    const audio=name==='listening';
+    const previous={review,reading,listening}[name].length;
+    items.forEach((row,i)=>{
+      const id=i<previous?offsets[name]+i:name+i;
+      const src=audio ? (i<previous ? (lesson===3?'lesson-3-part2-':'l4-home-')+(i+1) : 'l'+lesson+'-part2-class-'+(i-previous+1))+'.mp3' : '';
+      const group=buildQuestion('q'+id,i+1,row,src);
+      block.append(group);
+      group.querySelectorAll('input').forEach((input,j)=>{
+        input.checked=saved.answers[id]===j;
+        input.onchange=()=>{saved.answers[id]=j; saved.groups[name]=false;score.textContent='';save();};
+      });
     });
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent='Check answers';
+    const output=document.createElement('output');
+    output.setAttribute('aria-live','polite');
+    block.append(button,output);
+    const check=attachQuiz(block,items.map(r=>r[3]),audio?items:[],output);
+    const run=()=>{
+      const points=check();
+      if(points!==null){ saved.groups[name]=true;save(); }
+      return points;
+    };
+    button.onclick=run;
+    checks.push(run);
+    if(saved.groups[name])check();
   }
-
-  renderQuestions(document.querySelector('#review-questions'), review, 5);
-  renderQuestions(document.querySelector('#listening-questions'), listening, 1, true);
-  renderQuestions(document.querySelector('#reading-questions'), reading, 9);
-
-  testSoundButton.addEventListener('click', () => {
-    if (playing !== null) return;
-    soundStatus.textContent = '';
-    if (testAudio.error) testAudio.load();
-    testAudio.currentTime = 0;
-    testAudio.play().catch(() => {
-      soundStatus.textContent = 'Test audio could not play. Please try again.';
-    });
-  });
-
-  form.addEventListener('submit', event => {
+  form.onsubmit=event=>{
     event.preventDefault();
-    if (playing !== null) {
-      score.textContent = 'Let the recording finish before checking.';
+    const missing=[...form.querySelectorAll('fieldset')].find(f=>!f.querySelector('input:checked'));
+    if(missing){
+      missing.closest('details').open=true;
+      missing.querySelector('input').focus();
+      score.textContent='Complete all three sets first.';
       return;
     }
-    const missing = rows.find(row => !Number.isInteger(saved.answers[row.id]));
-    if (missing) {
-      score.textContent = `Choose an answer for question ${missing.id} before checking.`;
-      const input = form.querySelector(`[name="q${missing.id}"]`);
-      input.closest('details').open = true;
-      input.focus();
-      return;
-    }
-    for (const group of form.querySelectorAll('.home-group')) group.open = true;
-    saved.checked = true;
-    save();
-    showScore();
-  });
+    form.querySelectorAll('.home-group').forEach(g=>g.open=true);
+    score.textContent=checks.reduce((sum,run)=>sum+run(),0)+'/30';
+  };
 
   for (const checkbox of document.querySelectorAll('[data-speaking]')) {
     const name = checkbox.dataset.speaking;
@@ -500,6 +778,66 @@ function setUpHomework() {
       save();
     });
   }
-  refreshAudioButtons();
-  if (saved.checked) showScore();
+}
+
+function buildQuestion(name,num,[prompt,choices,key],src=''){
+  const f=document.createElement('fieldset');
+  f.dataset.key='abcd'[key];
+  const legend=document.createElement('legend');
+  legend.textContent=num+'. '+(src?'Choose the best response.':prompt);
+  f.append(legend);
+  if(src){
+    const track=document.createElement('audio');
+    track.preload='none';
+    track.controls=true;
+    track.src='./'+src;
+    track.setAttribute('aria-label','Question '+num);
+    f.append(track);
+  }
+  choices.forEach((choice,j)=>{
+    const label=document.createElement('label');
+    label.className='answer-option';
+    const input=document.createElement('input');
+    Object.assign(input,{name,type:'radio',value:'abcd'[j]});
+    label.append(input,' '+'ABCD'[j]+(src?'':'. '+choice));
+    f.append(label);
+  });
+  return f;
+}
+function attachQuiz(block,reasons,scripts,output){
+  const fields=[...block.querySelectorAll('fieldset')];
+  const notes=fields.map(f=>{
+    const note=document.createElement('div');
+    note.className='vqa-reason vqa-script';
+    f.append(note);
+    return note;
+  });
+  function grade(){
+    const missing=fields.find(f=>!f.querySelector('input:checked'));
+    if(missing){
+      output.textContent=' Choose an answer for each question first.';
+      missing.querySelector('input').focus();
+      return null;
+    }
+    let points=0;
+    fields.forEach((f,i)=>{
+      const key=f.dataset.key;
+      const correct=f.querySelector('input:checked').value===key;
+      VqaPractice.mark(f,correct);
+      points+=Number(correct);
+      const answer=f.querySelector('input[value="'+key+'"]').closest('label').textContent.trim();
+      const script=scripts[i];
+      notes[i].textContent=(correct?'Đúng · ':'Sai · Đáp án ')+answer+' — '+reasons[i]+
+        (script?'\nTranscript · '+script[0]+'\n'+script[1].map((s,j)=>'ABCD'[j]+'. '+s).join('\n'):'');
+    });
+    output.textContent=' '+points+'/'+fields.length;
+    return points;
+  }
+  block.addEventListener('change',e=>{
+    if(e.target.type!=='radio')return;
+    fields.forEach((f,i)=>{VqaPractice.mark(f,null);notes[i].textContent='';});
+    output.textContent='';
+  });
+  if(block.tagName==='FORM')block.addEventListener('submit',e=>{e.preventDefault();grade();});
+  return grade;
 }

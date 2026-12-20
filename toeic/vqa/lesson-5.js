@@ -28,6 +28,7 @@
   const links = [...document.querySelectorAll('.l5-tabs a')];
   const stages = [...document.querySelectorAll('[data-l5-stage]')];
   function activate(target) {
+    document.querySelectorAll('audio').forEach(a=>a.pause());
     const active = stages.find(stage => '#' + stage.id === target) || stages[0];
     stages.forEach(stage => { stage.hidden = stage !== active; });
     links.forEach(link => {
@@ -51,19 +52,6 @@
   )).join('');
 
   const vocabPlayer = $('vocab-player');
-  const speed = $('audio-speed');
-  if ([...speed.options].some(option => option.value === saved.speed)) speed.value = saved.speed;
-  function applySpeed(audio) {
-    if (audio.id === 'record-audio') return;
-    const rate = Number(speed.value);
-    audio.defaultPlaybackRate = rate;
-    audio.playbackRate = rate;
-  }
-  speed.addEventListener('change', () => {
-    saved.speed = speed.value;
-    document.querySelectorAll('.vqa-l5 audio').forEach(applySpeed);
-    storeProgress();
-  });
   let vocabButton;
   $('l5-vocab').addEventListener('click', async event => {
     const button = event.target.closest('button[data-vocab-index]');
@@ -77,9 +65,9 @@
     $('vocab-status').textContent = '';
     const name = String(Number(button.dataset.vocabIndex) + 1).padStart(2, '0');
     vocabPlayer.src = audioDir + 'vocab-' + name + '.mp3';
-    applySpeed(vocabPlayer);
+    
     try {
-      await vocabPlayer.play();
+      await VqaPractice.playClip(vocabPlayer);
       if (button === vocabButton && !vocabPlayer.paused) button.setAttribute('aria-pressed', 'true');
     } catch (error) {
       if (button === vocabButton && error.name !== 'AbortError') {
@@ -98,10 +86,6 @@
       if (audio !== event.target && !audio.paused) audio.pause();
     });
   }, true);
-  document.addEventListener('loadedmetadata', event => {
-    if (event.target instanceof HTMLAudioElement) applySpeed(event.target);
-  }, true);
-
   $('model-note').textContent = data.note;
   $('model-dialogue').innerHTML = data.dialogue.map(([who, line]) =>
     '<p><b>' + escape(who) + '</b> · ' + escape(line) + '</p>'
@@ -168,28 +152,30 @@
       questions.forEach(([, choices, right, why], index) => {
         const correct = Number(answers[index]) === right && answers[index] !== '';
         score += Number(correct);
-        feedback[index].textContent = (correct ? 'Đúng. ' : 'Đáp án ' + 'ABCD'[right] + ' · ' + choices[right] + '. ') + why;
+        VqaPractice.mark(feedback[index].closest('fieldset'),correct);
+        feedback[index].textContent = (correct ? 'Đúng. ' : 'Đáp án ' + 'ABCD'[right] + ' · ' + choices[right].replace(/[.]$/, '') + '. ') + why;
       });
       output.textContent = 'Kết quả: ' + score + '/' + questions.length;
-      if (transcript) transcript.hidden = false;
+      if (transcript) { transcript.hidden = false; transcript.open = true; }
     }
     function clearGrade() {
       output.textContent = '';
-      feedback.forEach(p => { p.textContent = ''; });
+      feedback.forEach(p => { VqaPractice.mark(p.closest('fieldset'),null); p.textContent = ''; });
       if (transcript) {
         transcript.open = false;
         transcript.hidden = true;
       }
     }
-    if (Array.isArray(first?.answers) && first.answers.length === questions.length) {
+    if (Array.isArray(first?.answers) && first.answers.length <= questions.length) {
       first.answers.forEach((answer, index) => {
         form.querySelectorAll('input[name="' + id + '-' + index + '"]').forEach(input => {
           input.checked = input.value === answer;
         });
       });
-      if (first.graded) showGrade(getAnswers());
+      if (first.graded && first.answers.length === questions.length) showGrade(getAnswers());
     }
-    form.addEventListener('change', () => {
+    form.addEventListener('change', event => {
+      if(event.target.type!=='radio')return;
       saved.quizzes[id] = {answers: getAnswers(), graded: false};
       clearGrade();
       storeProgress();
@@ -312,7 +298,7 @@
       };
       capture = recorder;
       recorder.start();
-      document.querySelectorAll('.vqa-l5 audio').forEach(audio => audio.pause());
+      document.querySelectorAll('audio').forEach(audio => audio.pause());
       status.textContent = 'Đang thu âm…';
       recordStop.disabled = false;
     } catch {
