@@ -1,3 +1,4 @@
+import { enhanceReview } from './review/install.mjs';
 import { createDecipheriv, createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import { cpSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -39,6 +40,9 @@ try {
   const reviewPatch=Buffer.from(readFileSync('npl-release/review-ui.txt','utf8').trim(),'base64');
   const reviewFiles=JSON.parse(gunzipSync(decrypt(reviewPatch)).toString('utf8'));
   addNplAudioControls(reviewFiles);
+  enhanceReview(reviewFiles);
+  const media=spawnSync("tar",["-xzf","npl-release/listening-media.tgz","-C",join(unpack,"review")],{stdio:"inherit"});
+  if(media.status!==0) throw Error("Could not install listening media");
   for (const name of ['app.js','data.js','style.css','index.html']) {
     if (typeof reviewFiles[name] !== 'string') throw new Error('NPL review update is missing '+name);
     writeFileSync(join(unpack,'review',name),reviewFiles[name]);
