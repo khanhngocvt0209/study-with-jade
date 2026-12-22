@@ -48,7 +48,7 @@ try {
   if(spawnSync('tar',['-xzf','-','-C',join(unpack,'review')],{input:pages}).status!==0) throw Error('Speaking pictures missing');
   addNplAudioControls(reviewFiles);
   enhanceReview(reviewFiles);
-  for(const name of ["listening-media","practice-media","prompt-media","model-media"]){
+  for(const name of ["listening-media","practice-media","prompt-media","model-media","extra-media","more-media"]){
   const media=spawnSync("tar",["-xzf","npl-release/"+name+".tgz","-C",join(unpack,"review")],{stdio:"inherit"});
   if(media.status!==0) throw Error("Could not install listening media");
   }

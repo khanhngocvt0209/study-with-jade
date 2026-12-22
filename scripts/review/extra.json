@@ -1,0 +1,1728 @@
+{
+ "bank": [
+  {
+   "prompt": "Which letter?",
+   "answer": "D",
+   "options": [
+    "D",
+    "B",
+    "G"
+   ],
+   "audio": "sounds/120",
+   "tip": "D"
+  },
+  {
+   "prompt": "Which letter?",
+   "answer": "F",
+   "options": [
+    "F",
+    "E",
+    "S"
+   ],
+   "audio": "sounds/121",
+   "tip": "F"
+  },
+  {
+   "prompt": "Which letter?",
+   "answer": "L",
+   "options": [
+    "L",
+    "I",
+    "N"
+   ],
+   "audio": "sounds/122",
+   "tip": "L"
+  },
+  {
+   "prompt": "Which letter?",
+   "answer": "P",
+   "options": [
+    "P",
+    "B",
+    "T"
+   ],
+   "audio": "sounds/123",
+   "tip": "P"
+  },
+  {
+   "prompt": "Which letter?",
+   "answer": "R",
+   "options": [
+    "R",
+    "M",
+    "V"
+   ],
+   "audio": "sounds/124",
+   "tip": "R"
+  },
+  {
+   "prompt": "Which letters?",
+   "answer": "GIT",
+   "options": [
+    "GIT",
+    "TIG",
+    "ITG"
+   ],
+   "audio": "sounds/125",
+   "tip": "G – I – T"
+  },
+  {
+   "prompt": "Which letters?",
+   "answer": "NMY",
+   "options": [
+    "NMY",
+    "YMN",
+    "MYN"
+   ],
+   "audio": "sounds/126",
+   "tip": "N – M – Y"
+  },
+  {
+   "prompt": "Which letters?",
+   "answer": "RAE",
+   "options": [
+    "RAE",
+    "EAR",
+    "AER"
+   ],
+   "audio": "sounds/127",
+   "tip": "R – A – E"
+  },
+  {
+   "prompt": "Which letters?",
+   "answer": "KPD",
+   "options": [
+    "KPD",
+    "DPK",
+    "PDK"
+   ],
+   "audio": "sounds/128",
+   "tip": "K – P – D"
+  },
+  {
+   "prompt": "Which letters?",
+   "answer": "OXS",
+   "options": [
+    "OXS",
+    "SXO",
+    "XSO"
+   ],
+   "audio": "sounds/129",
+   "tip": "O – X – S"
+  },
+  {
+   "prompt": "Which letters?",
+   "answer": "HAND",
+   "options": [
+    "HAND",
+    "DNAH",
+    "ANDH"
+   ],
+   "audio": "sounds/130",
+   "tip": "H – A – N – D"
+  },
+  {
+   "prompt": "Which letters?",
+   "answer": "MILK",
+   "options": [
+    "MILK",
+    "KLIM",
+    "ILKM"
+   ],
+   "audio": "sounds/131",
+   "tip": "M – I – L – K"
+  },
+  {
+   "prompt": "Which letters?",
+   "answer": "DUCK",
+   "options": [
+    "DUCK",
+    "KCUD",
+    "UCKD"
+   ],
+   "audio": "sounds/132",
+   "tip": "D – U – C – K"
+  },
+  {
+   "prompt": "Which letters?",
+   "answer": "TREE",
+   "options": [
+    "TREE",
+    "EERT",
+    "REET"
+   ],
+   "audio": "sounds/133",
+   "tip": "T – R – E – E"
+  },
+  {
+   "prompt": "Which letters?",
+   "answer": "PINK",
+   "options": [
+    "PINK",
+    "KNIP",
+    "INKP"
+   ],
+   "audio": "sounds/134",
+   "tip": "P – I – N – K"
+  },
+  {
+   "prompt": "Which number?",
+   "answer": "1",
+   "options": [
+    "1",
+    "10",
+    "2"
+   ],
+   "audio": "sounds/135",
+   "tip": "One."
+  },
+  {
+   "prompt": "Which number?",
+   "answer": "2",
+   "options": [
+    "2",
+    "1",
+    "3"
+   ],
+   "audio": "sounds/136",
+   "tip": "Two."
+  },
+  {
+   "prompt": "Which number?",
+   "answer": "5",
+   "options": [
+    "5",
+    "4",
+    "6"
+   ],
+   "audio": "sounds/137",
+   "tip": "Five."
+  },
+  {
+   "prompt": "Which number?",
+   "answer": "6",
+   "options": [
+    "6",
+    "5",
+    "7"
+   ],
+   "audio": "sounds/138",
+   "tip": "Six."
+  },
+  {
+   "prompt": "Which number?",
+   "answer": "8",
+   "options": [
+    "8",
+    "7",
+    "9"
+   ],
+   "audio": "sounds/139",
+   "tip": "Eight."
+  },
+  {
+   "prompt": "Which number?",
+   "answer": "11",
+   "options": [
+    "11",
+    "10",
+    "12"
+   ],
+   "audio": "sounds/140",
+   "tip": "Eleven."
+  },
+  {
+   "prompt": "Which number?",
+   "answer": "12",
+   "options": [
+    "12",
+    "11",
+    "13"
+   ],
+   "audio": "sounds/141",
+   "tip": "Twelve."
+  },
+  {
+   "prompt": "Which number?",
+   "answer": "14",
+   "options": [
+    "14",
+    "13",
+    "15"
+   ],
+   "audio": "sounds/142",
+   "tip": "Fourteen."
+  },
+  {
+   "prompt": "Which number?",
+   "answer": "17",
+   "options": [
+    "17",
+    "16",
+    "18"
+   ],
+   "audio": "sounds/143",
+   "tip": "Seventeen."
+  },
+  {
+   "prompt": "Which number?",
+   "answer": "19",
+   "options": [
+    "19",
+    "18",
+    "20"
+   ],
+   "audio": "sounds/144",
+   "tip": "Nineteen."
+  },
+  {
+   "prompt": "How old is Sue?",
+   "answer": "12",
+   "options": [
+    "12",
+    "10",
+    "2"
+   ],
+   "audio": "sounds/145",
+   "tip": "Sue is twelve. Her brother is ten."
+  },
+  {
+   "prompt": "How many dogs?",
+   "answer": "6",
+   "options": [
+    "6",
+    "3",
+    "9"
+   ],
+   "audio": "sounds/146",
+   "tip": "I have six dogs and three cats."
+  },
+  {
+   "prompt": "How many balls?",
+   "answer": "17",
+   "options": [
+    "17",
+    "7",
+    "10"
+   ],
+   "audio": "sounds/147",
+   "tip": "There are seven bats and seventeen balls."
+  },
+  {
+   "prompt": "Which bus?",
+   "answer": "8",
+   "options": [
+    "8",
+    "18",
+    "10"
+   ],
+   "audio": "sounds/148",
+   "tip": "Take bus eight, not bus eighteen."
+  },
+  {
+   "prompt": "How old is Tom?",
+   "answer": "16",
+   "options": [
+    "16",
+    "6",
+    "10"
+   ],
+   "audio": "sounds/149",
+   "tip": "I am six. Tom is sixteen."
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Ben",
+   "options": [
+    "Ben",
+    "Dan",
+    "Ken"
+   ],
+   "audio": "sounds/150",
+   "tip": "B – E – N"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Sue",
+   "options": [
+    "Sue",
+    "Sam",
+    "Lou"
+   ],
+   "audio": "sounds/151",
+   "tip": "S – U – E"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Pat",
+   "options": [
+    "Pat",
+    "Pam",
+    "Tom"
+   ],
+   "audio": "sounds/152",
+   "tip": "P – A – T"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Jill",
+   "options": [
+    "Jill",
+    "Bill",
+    "Will"
+   ],
+   "audio": "sounds/153",
+   "tip": "J – I – L – L"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Ann",
+   "options": [
+    "Ann",
+    "Amy",
+    "Sue"
+   ],
+   "audio": "sounds/154",
+   "tip": "A – N – N"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Jane",
+   "options": [
+    "Jane",
+    "Jill",
+    "Kate"
+   ],
+   "audio": "sounds/155",
+   "tip": "J – A – N – E"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Mary",
+   "options": [
+    "Mary",
+    "Mark",
+    "Lily"
+   ],
+   "audio": "sounds/156",
+   "tip": "M – A – R – Y"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Bill",
+   "options": [
+    "Bill",
+    "Will",
+    "Nick"
+   ],
+   "audio": "sounds/157",
+   "tip": "B – I – L – L"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Tony",
+   "options": [
+    "Tony",
+    "Toby",
+    "Hugo"
+   ],
+   "audio": "sounds/158",
+   "tip": "T – O – N – Y"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Lucy",
+   "options": [
+    "Lucy",
+    "Lily",
+    "Mary"
+   ],
+   "audio": "sounds/159",
+   "tip": "L – U – C – Y"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Sally",
+   "options": [
+    "Sally",
+    "Molly",
+    "Daisy"
+   ],
+   "audio": "sounds/160",
+   "tip": "Please write my name. – S – A – L – L – Y"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "David",
+   "options": [
+    "David",
+    "Daisy",
+    "Harry"
+   ],
+   "audio": "sounds/161",
+   "tip": "Please write my name. – D – A – V – I – D"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Betty",
+   "options": [
+    "Betty",
+    "Benny",
+    "Billy"
+   ],
+   "audio": "sounds/162",
+   "tip": "Please write my name. – B – E – T – T – Y"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "James",
+   "options": [
+    "James",
+    "Jamie",
+    "Jenny"
+   ],
+   "audio": "sounds/163",
+   "tip": "Please write my name. – J – A – M – E – S"
+  },
+  {
+   "prompt": "Which name?",
+   "answer": "Jenny",
+   "options": [
+    "Jenny",
+    "Jerry",
+    "James"
+   ],
+   "audio": "sounds/164",
+   "tip": "Please write my name. – J – E – N – N – Y"
+  },
+  {
+   "prompt": "What colour?",
+   "answer": "Yellow",
+   "options": [
+    "Yellow",
+    "Red",
+    "Green"
+   ],
+   "audio": "sounds/165",
+   "tip": "Yellow."
+  },
+  {
+   "prompt": "What is it?",
+   "answer": "Robot",
+   "options": [
+    "Robot",
+    "Kite",
+    "Apple"
+   ],
+   "audio": "sounds/166",
+   "tip": "A robot."
+  },
+  {
+   "prompt": "What is it?",
+   "answer": "Boat",
+   "options": [
+    "Boat",
+    "Cat",
+    "Hat"
+   ],
+   "audio": "sounds/167",
+   "tip": "A boat."
+  },
+  {
+   "prompt": "What colour?",
+   "answer": "Blue",
+   "options": [
+    "Blue",
+    "Pink",
+    "Grey"
+   ],
+   "audio": "sounds/168",
+   "tip": "Blue."
+  },
+  {
+   "prompt": "Which fruit?",
+   "answer": "Orange",
+   "options": [
+    "Orange",
+    "Apple",
+    "Banana"
+   ],
+   "audio": "sounds/169",
+   "tip": "An orange."
+  },
+  {
+   "prompt": "What colour is the kite?",
+   "answer": "Purple",
+   "options": [
+    "Purple",
+    "Pink",
+    "Green"
+   ],
+   "audio": "sounds/170",
+   "tip": "My kite is purple."
+  },
+  {
+   "prompt": "How many boats?",
+   "answer": "5",
+   "options": [
+    "5",
+    "4",
+    "9"
+   ],
+   "audio": "sounds/171",
+   "tip": "I can see five boats."
+  },
+  {
+   "prompt": "Which animal?",
+   "answer": "Dog",
+   "options": [
+    "Dog",
+    "Mouse",
+    "Cat"
+   ],
+   "audio": "sounds/172",
+   "tip": "Look at the brown dog."
+  },
+  {
+   "prompt": "What colour is the hat?",
+   "answer": "Green",
+   "options": [
+    "Green",
+    "Blue",
+    "Yellow"
+   ],
+   "audio": "sounds/173",
+   "tip": "The hat is green."
+  },
+  {
+   "prompt": "Which fruit?",
+   "answer": "Apple",
+   "options": [
+    "Apple",
+    "Orange",
+    "Pear"
+   ],
+   "audio": "sounds/174",
+   "tip": "I have a red apple."
+  },
+  {
+   "prompt": "How many black cats?",
+   "answer": "2",
+   "options": [
+    "2",
+    "1",
+    "3"
+   ],
+   "audio": "sounds/175",
+   "tip": "Two cats are black. One is white."
+  },
+  {
+   "prompt": "What colour is the boat?",
+   "answer": "Pink",
+   "options": [
+    "Pink",
+    "Red",
+    "Blue"
+   ],
+   "audio": "sounds/176",
+   "tip": "My boat is pink. My kite is red."
+  },
+  {
+   "prompt": "Who has a kite?",
+   "answer": "Kim",
+   "options": [
+    "Kim",
+    "Ben",
+    "Tom"
+   ],
+   "audio": "sounds/177",
+   "tip": "Ben has a robot. Kim has a kite."
+  },
+  {
+   "prompt": "What colour is my hat?",
+   "answer": "Orange",
+   "options": [
+    "Orange",
+    "Yellow",
+    "Red"
+   ],
+   "audio": "sounds/178",
+   "tip": "I like yellow, but my hat is orange."
+  },
+  {
+   "prompt": "How many red apples?",
+   "answer": "4",
+   "options": [
+    "4",
+    "2",
+    "6"
+   ],
+   "audio": "sounds/179",
+   "tip": "There are six apples. Two are green. The others are red."
+  },
+  {
+   "prompt": "What is it?",
+   "answer": "Ear",
+   "options": [
+    "Ear",
+    "Eye",
+    "Hand"
+   ],
+   "audio": "sounds/180",
+   "tip": "An ear."
+  },
+  {
+   "prompt": "What is it?",
+   "answer": "Hand",
+   "options": [
+    "Hand",
+    "Eye",
+    "Ear"
+   ],
+   "audio": "sounds/181",
+   "tip": "A hand."
+  },
+  {
+   "prompt": "Touch your …",
+   "answer": "Hair",
+   "options": [
+    "Hair",
+    "Nose",
+    "Head"
+   ],
+   "audio": "sounds/182",
+   "tip": "Touch your hair."
+  },
+  {
+   "prompt": "How many arms?",
+   "answer": "2",
+   "options": [
+    "2",
+    "3",
+    "4"
+   ],
+   "audio": "sounds/183",
+   "tip": "Two arms."
+  },
+  {
+   "prompt": "What is it?",
+   "answer": "Leg",
+   "options": [
+    "Leg",
+    "Foot",
+    "Arm"
+   ],
+   "audio": "sounds/184",
+   "tip": "A leg."
+  },
+  {
+   "prompt": "How many hands?",
+   "answer": "4",
+   "options": [
+    "4",
+    "2",
+    "5"
+   ],
+   "audio": "sounds/185",
+   "tip": "The monster has four hands."
+  },
+  {
+   "prompt": "What is long?",
+   "answer": "Ears",
+   "options": [
+    "Ears",
+    "Legs",
+    "Arms"
+   ],
+   "audio": "sounds/186",
+   "tip": "The rabbit has long ears."
+  },
+  {
+   "prompt": "What colour are my eyes?",
+   "answer": "Brown",
+   "options": [
+    "Brown",
+    "Green",
+    "Black"
+   ],
+   "audio": "sounds/187",
+   "tip": "My eyes are brown."
+  },
+  {
+   "prompt": "How many feet?",
+   "answer": "1",
+   "options": [
+    "1",
+    "2",
+    "3"
+   ],
+   "audio": "sounds/188",
+   "tip": "The robot has one foot."
+  },
+  {
+   "prompt": "What colour is the frog?",
+   "answer": "Green",
+   "options": [
+    "Green",
+    "Yellow",
+    "Blue"
+   ],
+   "audio": "sounds/189",
+   "tip": "My frog is green."
+  },
+  {
+   "prompt": "How many eyes in all?",
+   "answer": "3",
+   "options": [
+    "3",
+    "1",
+    "2"
+   ],
+   "audio": "sounds/190",
+   "tip": "Two eyes are big. The other eye is small."
+  },
+  {
+   "prompt": "How many legs?",
+   "answer": "0",
+   "options": [
+    "0",
+    "6",
+    "2"
+   ],
+   "audio": "sounds/191",
+   "tip": "My monster has six arms but no legs."
+  },
+  {
+   "prompt": "Which animal is big?",
+   "answer": "Elephant",
+   "options": [
+    "Elephant",
+    "Frog",
+    "Dog"
+   ],
+   "audio": "sounds/192",
+   "tip": "The frog is small. The elephant is big."
+  },
+  {
+   "prompt": "What colour are its hands?",
+   "answer": "Blue",
+   "options": [
+    "Blue",
+    "Red",
+    "White"
+   ],
+   "audio": "sounds/193",
+   "tip": "My robot has blue hands and red feet."
+  },
+  {
+   "prompt": "Has the robot got a tail?",
+   "answer": "No, it hasn’t.",
+   "options": [
+    "No, it hasn’t.",
+    "Yes, it has.",
+    "Yes, they have."
+   ],
+   "audio": "sounds/194",
+   "tip": "The cat has a tail. My robot has no tail."
+  },
+  {
+   "prompt": "What is it?",
+   "answer": "Pen",
+   "options": [
+    "Pen",
+    "Ruler",
+    "Book"
+   ],
+   "audio": "sounds/195",
+   "tip": "A pen."
+  },
+  {
+   "prompt": "What is it?",
+   "answer": "Rubber",
+   "options": [
+    "Rubber",
+    "Pen",
+    "Book"
+   ],
+   "audio": "sounds/196",
+   "tip": "A rubber."
+  },
+  {
+   "prompt": "What is it?",
+   "answer": "Desk",
+   "options": [
+    "Desk",
+    "Chair",
+    "Book"
+   ],
+   "audio": "sounds/197",
+   "tip": "A desk."
+  },
+  {
+   "prompt": "What is it?",
+   "answer": "Chair",
+   "options": [
+    "Chair",
+    "Desk",
+    "Pen"
+   ],
+   "audio": "sounds/198",
+   "tip": "A chair."
+  },
+  {
+   "prompt": "What is it?",
+   "answer": "Bag",
+   "options": [
+    "Bag",
+    "Book",
+    "Pencil"
+   ],
+   "audio": "sounds/199",
+   "tip": "A school bag."
+  },
+  {
+   "prompt": "Where is the pencil?",
+   "answer": "In the bag",
+   "options": [
+    "In the bag",
+    "On the desk",
+    "Under the chair"
+   ],
+   "audio": "sounds/200",
+   "tip": "The pencil is in the bag."
+  },
+  {
+   "prompt": "What do you open?",
+   "answer": "Book",
+   "options": [
+    "Book",
+    "Box",
+    "Bag"
+   ],
+   "audio": "sounds/201",
+   "tip": "Open your book."
+  },
+  {
+   "prompt": "How many chairs?",
+   "answer": "9",
+   "options": [
+    "9",
+    "19",
+    "5"
+   ],
+   "audio": "sounds/202",
+   "tip": "There are nine chairs."
+  },
+  {
+   "prompt": "Who is reading?",
+   "answer": "Teacher",
+   "options": [
+    "Teacher",
+    "Ben",
+    "Kim"
+   ],
+   "audio": "sounds/203",
+   "tip": "The teacher is reading."
+  },
+  {
+   "prompt": "What colour is my pen?",
+   "answer": "Pink",
+   "options": [
+    "Pink",
+    "Purple",
+    "Red"
+   ],
+   "audio": "sounds/204",
+   "tip": "My pen is pink."
+  },
+  {
+   "prompt": "How many books are in my bag?",
+   "answer": "2",
+   "options": [
+    "2",
+    "4",
+    "1"
+   ],
+   "audio": "sounds/205",
+   "tip": "I have four books. Two are in my bag and two are on my desk."
+  },
+  {
+   "prompt": "Where is the ruler?",
+   "answer": "On the chair",
+   "options": [
+    "On the chair",
+    "Under the chair",
+    "In the bag"
+   ],
+   "audio": "sounds/206",
+   "tip": "The pen is under the chair. The ruler is on it."
+  },
+  {
+   "prompt": "Who is writing?",
+   "answer": "Lucy",
+   "options": [
+    "Lucy",
+    "Bill",
+    "Sam"
+   ],
+   "audio": "sounds/207",
+   "tip": "Lucy is writing. Bill is reading."
+  },
+  {
+   "prompt": "What colour is your bag?",
+   "answer": "Green",
+   "options": [
+    "Green",
+    "Blue",
+    "Pink"
+   ],
+   "audio": "sounds/208",
+   "tip": "My bag is blue. Your bag is green."
+  },
+  {
+   "prompt": "How many pens?",
+   "answer": "12",
+   "options": [
+    "12",
+    "10",
+    "2"
+   ],
+   "audio": "sounds/209",
+   "tip": "There are ten pencils and twelve pens."
+  },
+  {
+   "prompt": "Which sport?",
+   "answer": "Tennis",
+   "options": [
+    "Tennis",
+    "Hockey",
+    "Football"
+   ],
+   "audio": "sounds/210",
+   "tip": "Tennis."
+  },
+  {
+   "prompt": "Which sport?",
+   "answer": "Hockey",
+   "options": [
+    "Hockey",
+    "Tennis",
+    "Baseball"
+   ],
+   "audio": "sounds/211",
+   "tip": "Hockey."
+  },
+  {
+   "prompt": "Which action?",
+   "answer": "Jump",
+   "options": [
+    "Jump",
+    "Run",
+    "Walk"
+   ],
+   "audio": "sounds/212",
+   "tip": "Jump."
+  },
+  {
+   "prompt": "Which action?",
+   "answer": "Walk",
+   "options": [
+    "Walk",
+    "Run",
+    "Jump"
+   ],
+   "audio": "sounds/213",
+   "tip": "Walk."
+  },
+  {
+   "prompt": "Which sport?",
+   "answer": "Baseball",
+   "options": [
+    "Baseball",
+    "Football",
+    "Tennis"
+   ],
+   "audio": "sounds/214",
+   "tip": "Baseball."
+  },
+  {
+   "prompt": "What is she doing?",
+   "answer": "Running",
+   "options": [
+    "Running",
+    "Walking",
+    "Jumping"
+   ],
+   "audio": "sounds/215",
+   "tip": "She is running."
+  },
+  {
+   "prompt": "Which sport?",
+   "answer": "Tennis",
+   "options": [
+    "Tennis",
+    "Hockey",
+    "Baseball"
+   ],
+   "audio": "sounds/216",
+   "tip": "Ben is playing tennis."
+  },
+  {
+   "prompt": "What can I do?",
+   "answer": "Catch",
+   "options": [
+    "Catch",
+    "Kick",
+    "Throw"
+   ],
+   "audio": "sounds/217",
+   "tip": "I can catch a ball."
+  },
+  {
+   "prompt": "What colour is the ball?",
+   "answer": "Yellow",
+   "options": [
+    "Yellow",
+    "Green",
+    "Pink"
+   ],
+   "audio": "sounds/218",
+   "tip": "The ball is yellow."
+  },
+  {
+   "prompt": "Who is jumping?",
+   "answer": "Lucy",
+   "options": [
+    "Lucy",
+    "Anna",
+    "Ben"
+   ],
+   "audio": "sounds/219",
+   "tip": "Lucy is jumping."
+  },
+  {
+   "prompt": "What can Nick do?",
+   "answer": "Run",
+   "options": [
+    "Run",
+    "Swim",
+    "Read"
+   ],
+   "audio": "sounds/220",
+   "tip": "Nick can run, but he cannot swim."
+  },
+  {
+   "prompt": "How many bats has Ben got?",
+   "answer": "3",
+   "options": [
+    "3",
+    "2",
+    "5"
+   ],
+   "audio": "sounds/221",
+   "tip": "Tom has two bats. Ben has three."
+  },
+  {
+   "prompt": "What am I playing today?",
+   "answer": "Hockey",
+   "options": [
+    "Hockey",
+    "Tennis",
+    "Football"
+   ],
+   "audio": "sounds/222",
+   "tip": "I like tennis. Today I am playing hockey."
+  },
+  {
+   "prompt": "Who is catching the ball?",
+   "answer": "Anna",
+   "options": [
+    "Anna",
+    "Sam",
+    "Kim"
+   ],
+   "audio": "sounds/223",
+   "tip": "Sam is kicking a ball. Anna is catching it."
+  },
+  {
+   "prompt": "Which ball is small?",
+   "answer": "Blue",
+   "options": [
+    "Blue",
+    "Red",
+    "Green"
+   ],
+   "audio": "sounds/224",
+   "tip": "The red ball is big. The blue ball is small."
+  },
+  {
+   "prompt": "Which hobby?",
+   "answer": "Reading",
+   "options": [
+    "Reading",
+    "Singing",
+    "Swimming"
+   ],
+   "audio": "sounds/225",
+   "tip": "Reading."
+  },
+  {
+   "prompt": "Which hobby?",
+   "answer": "Dancing",
+   "options": [
+    "Dancing",
+    "Fishing",
+    "Painting"
+   ],
+   "audio": "sounds/226",
+   "tip": "Dancing."
+  },
+  {
+   "prompt": "Which instrument?",
+   "answer": "Guitar",
+   "options": [
+    "Guitar",
+    "Piano",
+    "Drum"
+   ],
+   "audio": "sounds/227",
+   "tip": "A guitar."
+  },
+  {
+   "prompt": "Which hobby?",
+   "answer": "Drawing",
+   "options": [
+    "Drawing",
+    "Reading",
+    "Fishing"
+   ],
+   "audio": "sounds/228",
+   "tip": "Drawing."
+  },
+  {
+   "prompt": "Which hobby?",
+   "answer": "Flying a kite",
+   "options": [
+    "Flying a kite",
+    "Reading",
+    "Singing"
+   ],
+   "audio": "sounds/229",
+   "tip": "Flying a kite."
+  },
+  {
+   "prompt": "What do I like making?",
+   "answer": "Cakes",
+   "options": [
+    "Cakes",
+    "Kites",
+    "Boats"
+   ],
+   "audio": "sounds/230",
+   "tip": "I like making cakes."
+  },
+  {
+   "prompt": "Who loves fishing?",
+   "answer": "Tom",
+   "options": [
+    "Tom",
+    "Dan",
+    "Sue"
+   ],
+   "audio": "sounds/231",
+   "tip": "Tom loves fishing."
+  },
+  {
+   "prompt": "Which instrument?",
+   "answer": "Piano",
+   "options": [
+    "Piano",
+    "Guitar",
+    "Drum"
+   ],
+   "audio": "sounds/232",
+   "tip": "Dad is playing the piano."
+  },
+  {
+   "prompt": "What are we doing?",
+   "answer": "Singing",
+   "options": [
+    "Singing",
+    "Reading",
+    "Dancing"
+   ],
+   "audio": "sounds/233",
+   "tip": "We are singing a song."
+  },
+  {
+   "prompt": "What do I draw?",
+   "answer": "Animals",
+   "options": [
+    "Animals",
+    "Cars",
+    "Flowers"
+   ],
+   "audio": "sounds/234",
+   "tip": "I enjoy drawing animals."
+  },
+  {
+   "prompt": "What does Dad like?",
+   "answer": "Dancing",
+   "options": [
+    "Dancing",
+    "Singing",
+    "Reading"
+   ],
+   "audio": "sounds/235",
+   "tip": "Mum likes singing. Dad likes dancing."
+  },
+  {
+   "prompt": "When do I swim?",
+   "answer": "Monday",
+   "options": [
+    "Monday",
+    "Friday",
+    "Sunday"
+   ],
+   "audio": "sounds/236",
+   "tip": "On Monday I swim. On Friday I go fishing."
+  },
+  {
+   "prompt": "What is Ben doing now?",
+   "answer": "Painting",
+   "options": [
+    "Painting",
+    "Reading",
+    "Fishing"
+   ],
+   "audio": "sounds/237",
+   "tip": "Ben likes reading, but he is painting now."
+  },
+  {
+   "prompt": "Who plays the guitar?",
+   "answer": "Anna",
+   "options": [
+    "Anna",
+    "Both of us",
+    "Neither of us"
+   ],
+   "audio": "sounds/238",
+   "tip": "Anna and I like music. Only Anna plays the guitar."
+  },
+  {
+   "prompt": "Who makes cakes with me?",
+   "answer": "Mum",
+   "options": [
+    "Mum",
+    "Dad",
+    "Ben"
+   ],
+   "audio": "sounds/239",
+   "tip": "I make cakes with Mum and fly kites with Dad."
+  }
+ ],
+ "plays": [
+  {
+   "kind": "drag",
+   "script": "Put the apple on the box.",
+   "args": [
+    "apple",
+    "on",
+    "pen,robot"
+   ]
+  },
+  {
+   "kind": "drag",
+   "script": "Put the apple next to the box.",
+   "args": [
+    "apple",
+    "beside",
+    "pen,robot"
+   ]
+  },
+  {
+   "kind": "drag",
+   "script": "Put the robot in the box.",
+   "args": [
+    "robot",
+    "in",
+    "pen,apple"
+   ]
+  },
+  {
+   "kind": "drag",
+   "script": "Put the ruler on the box.",
+   "args": [
+    "ruler",
+    "on",
+    "pen,apple"
+   ]
+  },
+  {
+   "kind": "drag",
+   "script": "Put the pen next to the box.",
+   "args": [
+    "pen",
+    "beside",
+    "apple,robot"
+   ]
+  },
+  {
+   "kind": "drag",
+   "script": "Put the book in the box.",
+   "args": [
+    "book",
+    "in",
+    "pen,apple"
+   ]
+  },
+  {
+   "kind": "drag",
+   "script": "Put the rubber on the box.",
+   "args": [
+    "rubber",
+    "on",
+    "pen,apple"
+   ]
+  },
+  {
+   "kind": "drag",
+   "script": "Put the kite on the box.",
+   "args": [
+    "kite",
+    "on",
+    "pen,apple"
+   ]
+  },
+  {
+   "kind": "drag",
+   "script": "Put the book next to the box.",
+   "args": [
+    "book",
+    "beside",
+    "pen,apple"
+   ]
+  },
+  {
+   "kind": "drag",
+   "script": "Put the kite next to the box.",
+   "args": [
+    "kite",
+    "beside",
+    "pen,apple"
+   ]
+  },
+  {
+   "kind": "colour",
+   "script": "Colour the apple green.",
+   "args": [
+    "apple",
+    "green"
+   ]
+  },
+  {
+   "kind": "colour",
+   "script": "Colour the kite yellow.",
+   "args": [
+    "kite",
+    "yellow"
+   ]
+  },
+  {
+   "kind": "colour",
+   "script": "Colour the star pink.",
+   "args": [
+    "star",
+    "pink"
+   ]
+  },
+  {
+   "kind": "colour",
+   "script": "Colour the ball purple.",
+   "args": [
+    "ball",
+    "purple"
+   ]
+  },
+  {
+   "kind": "colour",
+   "script": "Colour the heart red.",
+   "args": [
+    "heart",
+    "red"
+   ]
+  },
+  {
+   "kind": "colour",
+   "script": "Colour the boat blue.",
+   "args": [
+    "boat",
+    "blue"
+   ]
+  },
+  {
+   "kind": "colour",
+   "script": "Colour the leaf brown.",
+   "args": [
+    "leaf",
+    "brown"
+   ]
+  },
+  {
+   "kind": "colour",
+   "script": "Colour the flower orange.",
+   "args": [
+    "flower",
+    "orange"
+   ]
+  },
+  {
+   "kind": "colour",
+   "script": "Colour the hat green.",
+   "args": [
+    "hat",
+    "green"
+   ]
+  },
+  {
+   "kind": "colour",
+   "script": "Colour the box red.",
+   "args": [
+    "box",
+    "red"
+   ]
+  },
+  {
+   "kind": "match",
+   "script": "Ben has a book.|Dan has a pen.",
+   "args": [
+    "Ben,Dan",
+    "book,pen,ruler"
+   ]
+  },
+  {
+   "kind": "match",
+   "script": "Kim has a kite.|Jill has a robot.",
+   "args": [
+    "Kim,Jill",
+    "kite,robot,apple"
+   ]
+  },
+  {
+   "kind": "match",
+   "script": "May has a rubber.|Ben has a book.",
+   "args": [
+    "May,Ben",
+    "rubber,book,pen"
+   ]
+  },
+  {
+   "kind": "match",
+   "script": "Sam has a ruler.|Tom has a kite.",
+   "args": [
+    "Sam,Tom",
+    "ruler,kite,robot"
+   ]
+  },
+  {
+   "kind": "match",
+   "script": "Anna has a pen.|Sue has a rubber.",
+   "args": [
+    "Anna,Sue",
+    "pen,rubber,book"
+   ]
+  },
+  {
+   "kind": "match",
+   "script": "Jill has a book.|May has a pen.",
+   "args": [
+    "Jill,May",
+    "book,pen,ruler"
+   ]
+  },
+  {
+   "kind": "match",
+   "script": "Dan has a kite.|Nick has a robot.",
+   "args": [
+    "Dan,Nick",
+    "kite,robot,apple"
+   ]
+  },
+  {
+   "kind": "match",
+   "script": "Tom has a rubber.|Anna has a book.",
+   "args": [
+    "Tom,Anna",
+    "rubber,book,pen"
+   ]
+  },
+  {
+   "kind": "match",
+   "script": "Nick has a ruler.|Kim has a kite.",
+   "args": [
+    "Nick,Kim",
+    "ruler,kite,robot"
+   ]
+  },
+  {
+   "kind": "match",
+   "script": "Sue has a pen.|Sam has a rubber.",
+   "args": [
+    "Sue,Sam",
+    "pen,rubber,book"
+   ]
+  },
+  {
+   "kind": "write",
+   "script": "D",
+   "args": [
+    "Letter",
+    "D"
+   ]
+  },
+  {
+   "kind": "write",
+   "script": "P",
+   "args": [
+    "Letter",
+    "P"
+   ]
+  },
+  {
+   "kind": "write",
+   "script": "R",
+   "args": [
+    "Letter",
+    "R"
+   ]
+  },
+  {
+   "kind": "write",
+   "script": "B|E|N",
+   "args": [
+    "Name",
+    "Ben"
+   ]
+  },
+  {
+   "kind": "write",
+   "script": "P|A|T",
+   "args": [
+    "Name",
+    "Pat"
+   ]
+  },
+  {
+   "kind": "write",
+   "script": "J|A|N|E",
+   "args": [
+    "Name",
+    "Jane"
+   ]
+  },
+  {
+   "kind": "write",
+   "script": "B|I|L|L",
+   "args": [
+    "Name",
+    "Bill"
+   ]
+  },
+  {
+   "kind": "write",
+   "script": "J|E|N|N|Y",
+   "args": [
+    "Name",
+    "Jenny"
+   ]
+  },
+  {
+   "kind": "write",
+   "script": "S|A|L|L|Y",
+   "args": [
+    "Name",
+    "Sally"
+   ]
+  },
+  {
+   "kind": "write",
+   "script": "D|A|V|I|D",
+   "args": [
+    "Name",
+    "David"
+   ]
+  }
+ ],
+ "cards": [
+  {
+   "id": "plus0",
+   "unit": 0,
+   "pic": "pink",
+   "q": "What colour is this?",
+   "a": "It's pink."
+  },
+  {
+   "id": "plus1",
+   "unit": 0,
+   "pic": "17",
+   "q": "What number is it?",
+   "a": "It's seventeen."
+  },
+  {
+   "id": "plus2",
+   "unit": 6,
+   "pic": "ear*2",
+   "q": "What are these?",
+   "a": "They are ears."
+  },
+  {
+   "id": "plus3",
+   "unit": 6,
+   "pic": "hand*2",
+   "q": "How many hands can you see?",
+   "a": "I can see two hands."
+  },
+  {
+   "id": "plus4",
+   "unit": 7,
+   "pic": "pen*3",
+   "q": "How many pens are there?",
+   "a": "There are three pens."
+  },
+  {
+   "id": "plus5",
+   "unit": 7,
+   "pic": "rubber",
+   "q": "Is it a pencil?",
+   "a": "No, it isn't."
+  },
+  {
+   "id": "plus6",
+   "unit": 8,
+   "pic": "football",
+   "q": "Can you kick a ball?",
+   "a": "Yes, I can."
+  },
+  {
+   "id": "plus7",
+   "unit": 8,
+   "pic": "badminton",
+   "q": "Do you play badminton at school?",
+   "a": "Yes, I do."
+  },
+  {
+   "id": "plus8",
+   "unit": 9,
+   "pic": "piano",
+   "q": "Do you like playing the piano?",
+   "a": "Yes, I do."
+  },
+  {
+   "id": "plus9",
+   "unit": 9,
+   "pic": "me",
+   "q": "What do you do on Sunday?",
+   "a": "I fly my kite."
+  }
+ ]
+}

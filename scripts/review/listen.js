@@ -8,7 +8,7 @@ const roundKey=(i,l)=>'sound-'+i+'-'+l;
 let level=0;
 for(let i=0;i<8;i++)for(let l=0;l<3;l++){
  const start=i*15+l*5;
- catalog[roundKey(i,l)]={title:listeningSets[i][0]+' · '+levels[l],items:soundBank.slice(start,start+5)};
+ catalog[roundKey(i,l)]={title:listeningSets[i][0]+' · '+levels[l],items:soundBank.slice(start,start+5).concat(soundBank.slice(120+start,125+start))};
 }
 const mixAudio={title:'Listening mix'};
 const isAudio=id=>id==='listen'||id.startsWith('sound-');
@@ -41,7 +41,7 @@ function listeningHome(){
  '<div class="levels" role="group" aria-label="Level">'+levels.map((n,i)=>'<button aria-pressed="'+(level===i)+'">'+(i+1)+' · '+n+'</button>').join('')+'</div>'+
  '<div class="cards sounds">'+groups.map(([title,sub,icon],i)=>{
  const k=roundKey(i,level);
- return '<a class="tile" href="#'+(i===8?'sound-mix-'+level:k)+'"><span class="icon-tile">'+glyph(icon)+'</span><h3>'+title+'</h3><p>'+sub+'</p><span class="meta">'+(i===8?'8 questions':results[k]===undefined?'5 questions':'Best: '+results[k]+' / 5')+'</span></a>';
+ return '<a class="tile" href="#'+(i===8?'sound-mix-'+level:k)+'"><span class="icon-tile">'+glyph(icon)+'</span><h3>'+title+'</h3><p>'+sub+'</p><span class="meta">'+(i===8?'8 questions':results[k]===undefined?'10 questions':'Best: '+results[k]+' / 10')+'</span></a>';
  }).join('')+'</div><a class="btn secondary classic" href="#classic">Original listening · '+listening.length+' questions</a>');
  main.querySelectorAll('.levels button').forEach((b,i)=>b.onclick=()=>{level=i;listeningHome();main.querySelectorAll('.levels button')[i].focus({preventScroll:true})});
 }

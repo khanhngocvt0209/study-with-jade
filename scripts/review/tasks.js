@@ -19,13 +19,14 @@ const outlines={
 const detail={apple:'M49 28Q49 13 60 7M50 23Q29 23 30 8Q47 9 50 23',kite:'M50 5V84Q57 97 69 90M13 34H87',ball:'M8 50H92M50 8V92M22 19Q53 50 22 81M78 19Q47 50 78 81',leaf:'M8 91L73 25M38 61V42M48 51H67',flower:'M50 59V94M50 88L66 79',hat:'M21 62Q50 76 79 62M23 50Q50 64 77 50',box:'M10 29L48 48L90 29M48 48V92'};
 function mini(k){return '<img src="'+asset(drawings[k]+'.webp')+'" alt="'+escape(k)+'">'}
 function playLinks(){
- return '<div class="playlinks">'+modes.map((m,i)=>'<a href="#lab-'+m+'">'+glyph(labIcons[i])+'<span>'+labels[i]+'</span><small>'+(results['lab-'+m]===undefined?'10 tasks':results['lab-'+m]+' / 10')+'</small></a>').join('')+'</div>'
+ return '<div class="playlinks">'+modes.map((m,i)=>'<a href="#lab-'+m+'">'+glyph(labIcons[i])+'<span>'+labels[i]+'</span><small>'+(results['lab-'+m]===undefined?'20 tasks':results['lab-'+m]+' / 20')+'</small></a>').join('')+'</div>'
 }
 for(const [i,m] of modes.entries())catalog['lab-'+m]={title:'Listen & '+labels[i],items:labs.filter(x=>x.kind===m)};
 const by=s=>main.querySelector(s);
 const all=s=>[...main.querySelectorAll(s)];
 function labRound(mode,items=catalog['lab-'+mode].items,retry=false){
  const key='lab-'+mode,missed=[];
+ items=fresh(key+(retry?'-retry':''),items);
  let pos=0;
  function step(){
   const x=items[pos], [a,b,c,d]=x.args,idx=labs.indexOf(x);
@@ -107,13 +108,13 @@ function balancedCards(){
   if(row[0].unit===order.at(-1)?.unit)row.push(row.shift());
   order.push(...row)
  }
- return order
+ return [...fresh("random-first",order.slice(0,5),false),...order.slice(5)]
 }
 function talkHome(){
  frame('<section class="sky"><div><p>SPEAKING CARDS</p><h1>Let’s talk!</h1><strong>Look. Listen. Say it!</strong></div>'+bunny+'</section>'+
- '<div class="talkstart"><a href="#talk-random" class="btn cream">Random cards</a><span>100 cards · All 5 units in every set of 5</span></div>'+
+ '<div class="talkstart"><a href="#talk-random" class="btn cream">Random cards</a><span>110 cards · All 5 units in every set of 5</span></div>'+
  '<h2>Speaking tests</h2><div class="playlinks">'+mockSets.map((t,i)=>'<a href="#talk-test'+(i+1)+'">'+glyph('speak')+'Test 0'+(i+1)+'<small>12 cards</small></a>').join('')+'</div>'+
- '<h2>Choose a unit</h2><div class="cards sounds units">'+reviewUnits.map((u,i)=>'<a class="tile" href="#talk-unit'+u+'"><span class="icon-tile">'+glyph(listeningSets[i+3][2])+'</span><h3>'+unitLabel(u)+'</h3><p>'+escape(unitBank[i][1])+'</p><span class="meta">20 cards</span></a>').join('')+'</div><a class="btn secondary classic" href="#talk-original">Original 10 cards</a>')
+ '<h2>Choose a unit</h2><div class="cards sounds units">'+reviewUnits.map((u,i)=>'<a class="tile" href="#talk-unit'+u+'"><span class="icon-tile">'+glyph(listeningSets[i+3][2])+'</span><h3>'+unitLabel(u)+'</h3><p>'+escape(unitBank[i][1])+'</p><span class="meta">22 cards</span></a>').join('')+'</div><a class="btn secondary classic" href="#talk-original">Original 10 cards</a>')
 }
 function viewCard(c){
  if(c.pic==='me')return '<div class="person">'+bunny+'</div>';
@@ -127,7 +128,7 @@ function viewCard(c){
 }
 function talking(mode,again){
  const test=mode.startsWith('test'),random=mode==='random';
- const queue=again||(test?mockSets[Number(mode.at(-1))-1].map(id=>talkCards.find(x=>x.id===id)):random?balancedCards():shuffled(talkCards.filter(x=>x.unit===Number(mode.at(-1)))));
+ const queue=again?fresh(mode+'-redo',again):test?newTest(mode):random?balancedCards():fresh(mode,talkCards.filter(x=>x.unit===Number(mode.at(-1))));
  let i=0,hide=false,autoplay=false;
  const flag=new Set();
  function show(){

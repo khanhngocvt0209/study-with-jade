@@ -3,13 +3,18 @@ const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 export function enhanceReview(files){
  const data=JSON.parse(read('practice.json'));
  if(data.cards.length!==100||data.plays.length!==40)throw Error('Missing practice content');
+ const extra=JSON.parse(read('extra.json'));
+ if(extra.bank.length!==120||extra.cards.length!==10||extra.plays.length!==40||
+    extra.bank.some(q=>!q.options.includes(q.answer)||new Set(q.options).size!==q.options.length))throw Error('Invalid extra practice');
+ data.cards.push(...extra.cards);
+ data.plays.push(...extra.plays);
  files['data.js']=files['data.js'].replace('const mixBank =', "listening.forEach((q,i)=>q.audio='sounds/old'+i);\nconst mixBank =");
  files['data.js']+='\nconst practiceData='+JSON.stringify(data)+';\n';
  const rows=JSON.parse(read('bank.json'));
  if(rows.length!==120||rows.some(q=>!q.options.includes(q.answer))) throw Error('Invalid listening bank');
- files['data.js']+='\nconst soundBank='+JSON.stringify(rows)+';\n';
+ files['data.js']+='\nconst soundBank='+JSON.stringify(rows.concat(extra.bank))+';\n'+read('extend.js');
  files['style.css']+='\n'+read('play.css')+'\n'+read('tasks.css');
- files['index.html']=files['index.html'].replace(/\?v=[^"]+/g,'?v=clear-4');
+ files['index.html']=files['index.html'].replace(/\?v=[^"]+/g,'?v=rounds-5');
  files['index.html']=files['index.html'].replace('<a href="/npl/" class="library-back">Classroom Library</a>', '<div class="campus"><a href="/access/home">Home</a><a href="/npl/">NPL</a><a href="/npl/starters/">Starters</a></div>');
  let app=files['app.js'];
  function edit(a,b){
@@ -37,7 +42,7 @@ export function enhanceReview(files){
  edit("onclick=id==='mix'?mixHome:", "onclick=id==='sound-mix'?startSoundMix:id==='mix'?mixHome:");
  edit('Start full activity again\'}</button>', 'Play again\'}</button>${isAudio(id)?\'<a class="btn secondary" href="#listen">All listening</a>\':\'\'}');
  edit('controls.querySelector(\'audio\');',"controls.querySelector('audio'); replayButtons(controls,clip);");
- edit("asset(key+'.mp3')","(window.offlineAssets?.[key+'.mp3'] || asset(key+'.mp3')+'?v=clear-4')");
+ edit("asset(key+'.mp3')","(window.offlineAssets?.[key+'.mp3'] || asset(key+'.mp3')+'?v=rounds-5')");
  edit('<audio controls preload=', '<audio controls controlslist="noplaybackrate" preload=');
  edit('replayButtons(controls,clip);','clip.preservesPitch=true; replayButtons(controls,clip);');
  edit('let audioSpeed = 1;',`let audioSpeed = 1;
@@ -58,7 +63,7 @@ export function enhanceReview(files){
  edit("listening.length+' audio questions'","(soundBank.length+listening.length)+' audio questions'");
  edit("listen:{title:'Listening'", "listen:{title:'Original listening'");
  edit('<a href="#${id}">${activity.title}', '<a href="#${id===\'listen\'?\'classic\':id}">${activity.title}');
- edit('<span class="option-letter" aria-hidden="true">${letter}</span>',"${question.audio?.startsWith('sounds/0')&&Number(question.audio.slice(-3))<30?'':'<span class=\"option-letter\" aria-hidden=\"true\">'+letter+'</span>'}");
+ edit('<span class="option-letter" aria-hidden="true">${letter}</span>',"${question.audio?.startsWith('sounds/')&&Number(question.audio.slice(7))%120<30?'':'<span class=\"option-letter\" aria-hidden=\"true\">'+letter+'</span>'}");
  edit('class="option" type="button" aria-pressed="false" aria-label=', 'class="option ${option.length>12?"wide":""}" type="button" aria-pressed="false" aria-label=');
  edit('${question.panels?`<span>Picture ', '${visualChoice(question,option)}${question.panels?`<span>Picture ');
  edit("else if(page==='speak') startSpeaking();","else if(page==='speak') talkHome();");
@@ -66,5 +71,11 @@ export function enhanceReview(files){
  edit("(soundBank.length+listening.length)", "(soundBank.length+listening.length+labs.length)");
  edit('Say your answer aloud, then check the model.', 'Pick a card, listen and speak. Try a full test or a random mix.');
 
+ edit('question.panels,question.clue]', 'question.panels,question.clue,question.options]');
+ edit('function shuffled(list){',read('shuffle.js')+'\nfunction shuffled(list){');
+ edit('questions:questions||catalog[id].items','questions:newQuiz(id+(retry?"-retry":""),questions||catalog[id].items)');
+ edit('function readingWorksheet(spec){','function readingWorksheet(spec){\n spec=newReading(spec);');
+ edit('order:shuffled(speaking.map','order:fresh("original-speaking",speaking.map');
+ edit('>________</span>', '>(${number}) ________</span>');
  files['app.js']=app;
 }
