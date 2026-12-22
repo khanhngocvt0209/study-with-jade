@@ -49,3 +49,15 @@
 @media(max-width:410px){.schoolbar form{margin-left:auto}.schoolbar button{font-size:.77rem;padding:6px}.schoolbar a{font-size:.8rem;padding:8px 6px}#schoolmain .sky .bun{font-size:6px}#schoolmain .sky .bun:after{display:none}}
 .filters button[aria-pressed=true]{background:#305bd6;color:white}
 @media(min-width:362px) and (max-width:500px){#schoolmain .switch:not(.filters){gap:5px}#schoolmain .switch:not(.filters) a{font-size:.8rem;padding:10px 6px}}
+.checks .step,.checks .endcheck{padding:18px;border-radius:20px;border:2px solid #d8e9fb;background:linear-gradient(120deg,#f1faff,#fff);box-shadow:0 4px #d5eafa;margin:20px 0}
+.checks .step:nth-of-type(even){background:linear-gradient(120deg,#f7f2ff,#fff);border-color:#e7defb;box-shadow:0 4px #e9e1fb}
+.checks .endcheck{background:#fff7d8;border-color:#ffdf88;box-shadow:0 4px #f8d585}
+.stephead,.checks .buttons{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.stephead{justify-content:space-between;margin-bottom:10px}
+.stephead h3{font-size:1.13rem;line-height:1.35}
+.checks .buttons{margin-top:16px}
+.step .example{margin-top:8px;color:#245390;font-weight:700}
+.checks .status{color:#314e81;font-size:.85rem;padding:6px 10px;background:#dfedff;border-radius:12px;font-weight:700}
+.checks .met{background:#cefae2;color:#11553a}.checks .revise{background:#ffebc7;color:#804408}
+.checks .rule li{margin:8px 0}.checks .rule li b{margin:0}
+@media(max-width:520px){.checks .step,.checks .endcheck{padding:13px}.checks .buttons{gap:10px}.checks .buttons .btn{font-size:.86rem!important;padding:9px!important}}
