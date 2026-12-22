@@ -39,10 +39,19 @@ try {
   writeFileSync(join(unpack,'review','name-may.mp3'),decrypt(audioPatch));
   const reviewPatch=Buffer.from(readFileSync('npl-release/review-ui.txt','utf8').trim(),'base64');
   const reviewFiles=JSON.parse(gunzipSync(decrypt(reviewPatch)).toString('utf8'));
+  // Bind the student picture pages to the existing private NPL bundle.
+  const pack=readFileSync('npl-release/scene-pack.bin');
+  const sceneKey=createHash('sha256').update('npl-student-scenes-v1').update(reviewFiles['data.js']).digest();
+  const decoder=createDecipheriv('aes-256-gcm',sceneKey,pack.subarray(0,12));
+  decoder.setAuthTag(pack.subarray(12,28));
+  const pages=Buffer.concat([decoder.update(pack.subarray(28)),decoder.final()]);
+  if(spawnSync('tar',['-xzf','-','-C',join(unpack,'review')],{input:pages}).status!==0) throw Error('Speaking pictures missing');
   addNplAudioControls(reviewFiles);
   enhanceReview(reviewFiles);
-  const media=spawnSync("tar",["-xzf","npl-release/listening-media.tgz","-C",join(unpack,"review")],{stdio:"inherit"});
+  for(const name of ["listening-media","practice-media","prompt-media","model-media"]){
+  const media=spawnSync("tar",["-xzf","npl-release/"+name+".tgz","-C",join(unpack,"review")],{stdio:"inherit"});
   if(media.status!==0) throw Error("Could not install listening media");
+  }
   for (const name of ['app.js','data.js','style.css','index.html']) {
     if (typeof reviewFiles[name] !== 'string') throw new Error('NPL review update is missing '+name);
     writeFileSync(join(unpack,'review',name),reviewFiles[name]);
@@ -54,6 +63,18 @@ try {
     if (typeof tracks[name] !== 'string') throw new Error('NPL listening update is missing '+name);
     writeFileSync(join(unpack,'review',name),Buffer.from(tracks[name],'base64'));
   }
+  const starter=join(unpack,'starters');
+  mkdirSync(starter,{recursive:true});
+  for (const group of ['starters-pages','starters-study']) {
+    const parts=readdirSync('npl-release').filter(f=>f.startsWith(group+'-')&&f.endsWith('.bin')).sort();
+    const buf=Buffer.concat(parts.map(f=>readFileSync(join('npl-release',f))));
+    const dec=createDecipheriv('aes-256-gcm',sceneKey,buf.subarray(0,12));
+    dec.setAuthTag(buf.subarray(12,28));
+    const payload=Buffer.concat([dec.update(buf.subarray(28)),dec.final()]);
+    if(spawnSync('tar',['-xzf','-','-C',starter],{input:payload}).status!==0)throw Error('Starters resources missing');
+  }
+  for(const f of ['index.html','learn.js','class.css'])cpSync(join('starter',f),join(starter,f));
+  cpSync('starter/hub.html',join(unpack,'index.html'));
   cpSync(unpack,'public/npl',{recursive:true});
   const vars=join(temp,'runtime.json');
   writeFileSync(vars,JSON.stringify(runtime),{mode:0o600});

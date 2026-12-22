@@ -37,7 +37,7 @@ function glyph(k){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="
 const bunny='<div class="bun" aria-hidden="true"><i></i><i></i><b></b><em></em><u></u><span></span></div>';
 function listeningHome(){
  const groups=[...listeningSets,['Mix','All topics','mix']];
- frame('<section class="sky"><div><p>HELLO &amp; UNITS 6–9</p><h1>Listening</h1><strong>Pick a level and a topic.</strong></div>'+bunny+'</section>'+
+ frame('<section class="sky"><div><p>HELLO &amp; UNITS 6–9</p><h1>Listening</h1><strong>Pick a level and a topic.</strong></div>'+bunny+'</section>'+playLinks()+
  '<div class="levels" role="group" aria-label="Level">'+levels.map((n,i)=>'<button aria-pressed="'+(level===i)+'">'+(i+1)+' · '+n+'</button>').join('')+'</div>'+
  '<div class="cards sounds">'+groups.map(([title,sub,icon],i)=>{
  const k=roundKey(i,level);

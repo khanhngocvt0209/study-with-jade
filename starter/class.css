@@ -1,0 +1,51 @@
+.schoolbar{display:flex;align-items:center;gap:10px;padding:15px max(4vw,15px);background:white;box-shadow:0 4px 0 #cde4f6;flex-wrap:wrap}
+.schoolbar a{color:#254474;text-decoration:none;font-weight:650;padding:12px;border-radius:16px;min-height:44px}
+.schoolbar a:hover,.schoolbar a[aria-current]{background:#d9f2ff;color:#174195}
+.schoolbar .school{margin-right:auto;font-weight:850;font-size:1.12rem;padding-left:0}
+.school b{background:linear-gradient(#ff7788,#e73054);color:white;border-radius:14px;padding:9px;box-shadow:0 4px #b9274e}
+.schoolbar form{margin:0}.schoolbar button{border:none;background:#f0f5ff;color:#254474;border-radius:15px;padding:11px}
+#schoolmain{max-width:1190px}
+#schoolmain .sky{min-height:190px}
+#schoolmain h1{font-size:clamp(1.8rem,4.4vw,3.5rem)}
+#schoolmain h2{font-size:clamp(1.24rem,3vw,1.7rem);margin:14px 0}
+#schoolmain .cards{margin:22px 0}
+#schoolmain .topic{display:flex;align-items:flex-start;gap:8px;overflow-wrap:anywhere}
+#schoolmain .topic .icon-tile{width:42px;height:42px;border-radius:14px}
+#schoolmain .tile .meta{color:#355d83}
+#schoolmain .switch{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0 20px}
+.switch a,.switch button{border:2px solid #c8e0f3;background:white;border-radius:16px;text-decoration:none;color:#234575;padding:11px 15px;box-shadow:0 3px #c8e0f3;font-weight:700}
+.switch .on{color:white;background:#315cde;border-color:#305ad1;box-shadow:0 3px #193c9d}
+#schoolmain .focusbox{max-width:850px;margin:auto}
+#schoolmain .flash{display:grid;place-content:center;text-align:center;gap:20px;min-height:245px;width:100%;background:linear-gradient(145deg,#fffbd5,#ffeadb);border:3px solid white;border-radius:25px;box-shadow:0 6px #f3d2bc;color:#223d69;padding:20px;margin:18px 0;overflow-wrap:anywhere}
+#schoolmain .flash.flipped{background:linear-gradient(145deg,#d3fff0,#d5f1ff);box-shadow:0 6px #b4deea}
+.flash strong{font-size:clamp(1.65rem,5vw,3.4rem);line-height:1.13}
+.flash small,.info{color:#47618a;font-size:.95rem}
+#schoolmain .actions{flex-wrap:wrap;justify-content:center}
+#schoolmain .input{width:100%;min-width:0;box-sizing:border-box}
+#schoolmain .option{width:100%;justify-content:center;text-align:center}
+#schoolmain .options{grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr))}
+#schoolmain .rule{background:#e0f6ff;padding:18px;border-radius:17px;margin:14px 0;line-height:1.55}
+#schoolmain .rule b{display:block;margin-top:10px}
+#schoolmain .pagemap{margin-top:18px}
+#schoolmain .paper{display:block;max-width:100%;max-height:75vh;margin:12px auto;border-radius:9px}
+#schoolmain .reader{overflow:auto;max-height:76vh}
+#schoolmain .zoom .paper{max-width:none;max-height:none;width:1400px}
+#schoolmain .question{font-size:clamp(1.3rem,3vw,1.8rem);margin:18px 0 25px;text-align:center;line-height:1.45}
+#schoolmain .tag{display:inline-flex;border-radius:12px;padding:7px 12px;background:#fee3ee;color:#993d69;font-weight:700}
+#schoolmain audio{width:min(100%,360px)}
+#schoolmain .audiobox{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+#schoolmain select{background:white;border:2px solid #bbe2fa;border-radius:12px;padding:10px;color:#223d69}
+#schoolmain .hero-buttons{display:flex;gap:15px;flex-wrap:wrap;margin-top:17px}
+#schoolmain .tile{cursor:pointer}
+@media(max-width:760px){.schoolbar{gap:5px;padding:8px 12px}.schoolbar .school{flex-basis:100%;padding:9px 0;font-size:1rem}.schoolbar a,.schoolbar button{font-size:.88rem;padding:9px;min-height:38px}
+#schoolmain{padding:17px 13px 35px}#schoolmain .sky{min-height:149px}#schoolmain .sky .bun{font-size:8px;flex-shrink:0}
+#schoolmain .switch{gap:8px}.switch a,.switch button{font-size:.87rem;padding:9px 10px}
+#schoolmain .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#schoolmain .tile{padding:13px}#schoolmain .tile h3{font-size:1rem}#schoolmain .tile p{font-size:.87rem}
+#schoolmain .panel{padding:13px}#schoolmain .btn{font-size:.93rem;padding:10px 12px}#schoolmain .actions{gap:10px}
+#schoolmain .hero-buttons .btn{font-size:.85rem;padding:7px 9px}#schoolmain .hero-buttons{gap:9px}
+#schoolmain .flash{min-height:185px}
+}
+@media(max-width:410px){.schoolbar form{margin-left:auto}.schoolbar button{font-size:.77rem;padding:6px}.schoolbar a{font-size:.8rem;padding:8px 6px}#schoolmain .sky .bun{font-size:6px}#schoolmain .sky .bun:after{display:none}}
+.filters button[aria-pressed=true]{background:#305bd6;color:white}
+@media(min-width:362px) and (max-width:500px){#schoolmain .switch:not(.filters){gap:5px}#schoolmain .switch:not(.filters) a{font-size:.8rem;padding:10px 6px}}

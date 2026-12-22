@@ -143,7 +143,7 @@ async function asset(request, env, path, privateAsset) {
 function adminMenu(request) {
   const html = `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Quản trị | Ms Jade</title><style>
   *{box-sizing:border-box}body{background:#edf5fd;color:#24384f;font:16px system-ui,sans-serif;margin:0;min-height:100vh;display:grid;place-items:center;padding:24px}main{width:min(100%,520px);background:white;border-radius:24px;padding:32px;box-shadow:0 12px 40px #315c8320}h1{font-size:28px;margin:0 0 20px}nav{display:grid;gap:12px}a{display:block;padding:16px;background:#edf5fd;border-radius:12px;color:#244c70;font-weight:600;text-decoration:none}a:hover,a:focus-visible{background:#dcecff}button{margin-top:24px;border:1px solid #bdd0e2;border-radius:10px;background:white;color:#244c70;padding:12px 18px;font:inherit;cursor:pointer}
-  </style></head><body><main><h1>Quản trị · Ms Jade</h1><nav aria-label="Khu vực học tập"><a href="/studio/#/home">Jade Studio</a><a href="/toeic/vqa/">VQA – TOEIC</a><a href="/communication/when-friends-click.html">Communication</a><a href="/npl/">NPL Pre-Starters</a><a href="/flashcards/grade-10/">Grade 10 – Flashcards</a><a href="/teacher-resources/">Teacher Resource Library</a></nav><form method="post" action="/access/lock"><button type="submit">Đăng xuất</button></form></main></body></html>`;
+  </style></head><body><main><h1>Quản trị · Ms Jade</h1><nav aria-label="Khu vực học tập"><a href="/studio/#/home">Jade Studio</a><a href="/toeic/vqa/">VQA – TOEIC</a><a href="/communication/when-friends-click.html">Communication</a><a href="/npl/">NPL Classroom</a><a href="/npl/review/">Pre-Starters</a><a href="/npl/starters/">Starters</a><a href="/flashcards/grade-10/">Grade 10 – Flashcards</a><a href="/teacher-resources/">Teacher Resource Library</a></nav><form method="post" action="/access/lock"><button type="submit">Đăng xuất</button></form></main></body></html>`;
   return new Response(request.method === 'HEAD' ? null : html, { headers: { ...security, 'Content-Type': 'text/html; charset=utf-8' } });
 }
 
@@ -179,6 +179,10 @@ export default {
       return new Response(request.method==='HEAD'?null:body,{headers:{...security,'Content-Type':'application/json; charset=utf-8','Vary':'Cookie'}});
     }
     if (request.method !== 'GET' && request.method !== 'HEAD') return failure(405, 'Method not allowed.');
+    if (path === '/access/home') {
+      if (await authorized(request,env,'admin') || await authorized(request,env,'studio')) return redirect('/studio/#/home');
+      return redirect('/');
+    }
     if (path === '/access/admin') {
       if (!await authorized(request, env, 'admin')) return redirect('/');
       return adminMenu(request);
@@ -186,7 +190,16 @@ export default {
     if (path === '/' || path === '/entry' || path === '/entry/' || path === '/entry/index.html') {
       const entry = new URL(request.url);
       entry.pathname = '/';
-      return asset(new Request(entry, request), env, '/', true);
+      const gate=await asset(new Request(entry, request), env, '/', true);
+      if(path!=='/' || request.method!=='GET' || url.searchParams.has('next')) return gate;
+      const admin=await authorized(request,env,'admin');
+      const studio=admin || await authorized(request,env,'studio');
+      const npl=admin || await authorized(request,env,'npl');
+      if(!studio&&!npl)return gate;
+      const links=[...(admin?[['/access/admin','Quản trị']]:[]),...(studio?[['/studio/#/home','Jade Studio']]:[]),...(npl?[['/npl/','NPL Classroom'],['/npl/review/','Pre-Starters'],['/npl/starters/','Starters']]:[])];
+      const nav='<nav style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:0 0 20px">'+links.map(([href,title])=>'<a style="background:#e2f1ff;color:#193e84;padding:12px;border-radius:15px;font-weight:700" href="'+href+'">'+title+'</a>').join('')+'</nav>';
+      return new Response((await gate.text()).replace('<h1>',nav+'<h1>'),{headers:{...security,'Content-Type':'text/html; charset=utf-8','Vary':'Cookie'}});
+
     }
     if (path === '/entry/gate.css' || path === '/entry/gate.js') return asset(request, env, path, false);
     if (path.startsWith('/entry/') || path.startsWith('/access/')) return failure(404, 'Not found.');
@@ -200,7 +213,7 @@ export default {
       }
       return failure(403, 'Access code required.');
     }
-    const sectionPath = { '/teacher-resources':'/teacher-resources/', '/npl':'/npl/', '/toeic/vqa':'/toeic/vqa/', '/communication':'/communication/', '/studio':'/studio/' }[path];
+    const sectionPath = { '/teacher-resources':'/teacher-resources/', '/npl':'/npl/', '/npl/starters':'/npl/starters/', '/npl/review':'/npl/review/', '/toeic/vqa':'/toeic/vqa/', '/communication':'/communication/', '/studio':'/studio/' }[path];
     if (sectionPath) return redirect(sectionPath + url.search);
     const target = path === '/toeic/vqa/shared.css' ? '/styles.css'
       : path === '/studio/index.html' || path === '/studio/' || path === '/index.html'
