@@ -9,7 +9,7 @@ export function enhanceReview(files){
  if(rows.length!==120||rows.some(q=>!q.options.includes(q.answer))) throw Error('Invalid listening bank');
  files['data.js']+='\nconst soundBank='+JSON.stringify(rows)+';\n';
  files['style.css']+='\n'+read('play.css')+'\n'+read('tasks.css');
- files['index.html']=files['index.html'].replace(/\?v=[^"]+/g,'?v=cards-3');
+ files['index.html']=files['index.html'].replace(/\?v=[^"]+/g,'?v=clear-4');
  files['index.html']=files['index.html'].replace('<a href="/npl/" class="library-back">Classroom Library</a>', '<div class="campus"><a href="/access/home">Home</a><a href="/npl/">NPL</a><a href="/npl/starters/">Starters</a></div>');
  let app=files['app.js'];
  function edit(a,b){
@@ -37,11 +37,14 @@ export function enhanceReview(files){
  edit("onclick=id==='mix'?mixHome:", "onclick=id==='sound-mix'?startSoundMix:id==='mix'?mixHome:");
  edit('Start full activity again\'}</button>', 'Play again\'}</button>${isAudio(id)?\'<a class="btn secondary" href="#listen">All listening</a>\':\'\'}');
  edit('controls.querySelector(\'audio\');',"controls.querySelector('audio'); replayButtons(controls,clip);");
- edit('let audioSpeed = 1;',`let audioSpeed = .9;
- try{const value=Number(localStorage.getItem('npl-speed'));if([.5,.65,.75,.8,.9,1,1.25,1.5,2].includes(value))audioSpeed=value}catch{}`);
+ edit("asset(key+'.mp3')","(window.offlineAssets?.[key+'.mp3'] || asset(key+'.mp3')+'?v=clear-4')");
+ edit('<audio controls preload=', '<audio controls controlslist="noplaybackrate" preload=');
+ edit('replayButtons(controls,clip);','clip.preservesPitch=true; replayButtons(controls,clip);');
+ edit('let audioSpeed = 1;',`let audioSpeed = 1;
+ try{const value=Number(localStorage.getItem('npl-clear-speed-v1'));if([.5,.65,.75,.8,.9,1,1.25,1.5,2].includes(value))audioSpeed=value}catch{}`);
  edit('0.5, 0.75, 0.9','0.5, 0.65, 0.75, 0.8, 0.9');
  edit('audioSpeed = Number(speed.value);',`audioSpeed = Number(speed.value);
-   try{localStorage.setItem('npl-speed',speed.value)}catch{}
+   try{localStorage.setItem('npl-clear-speed-v1',speed.value)}catch{}
    for(const other of main.querySelectorAll('.npl-audio')){
     other.querySelector('select').value=speed.value;
     const a=other.querySelector('audio');a.defaultPlaybackRate=audioSpeed;a.playbackRate=audioSpeed;
