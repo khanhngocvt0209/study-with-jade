@@ -2,7 +2,7 @@ function artGallery(i=0){
  const group=i?art.pre[i]:[...art.pre[0].slice(32),...art.pre[0].slice(0,32)];
  frame(heading('Picture words','Say the word first. Tap a picture to check.')+
  '<div class="actions">'+reviewUnits.map((u,j)=>'<a class="btn '+(i===j?'cream':'secondary')+'" href="#gallery'+j+'">'+unitLabel(u)+'</a>').join('')+'</div>'+
- '<div class="actions"><a class="btn" href="#look'+i+'">Look & choose</a><a class="btn secondary" href="#gap'+i+'">Missing letters</a><button class="btn secondary" id="showWords">Show all words</button></div>'+
+ '<div class="actions"><a class="btn cream" href="#cards'+i+'">Flashcards</a><a class="btn" href="#say'+i+'">Speaking cards</a><a class="btn" href="#look'+i+'">Look & choose</a><a class="btn secondary" href="#gap'+i+'">Missing letters</a><button class="btn secondary" id="showWords">Show all words</button></div>'+
  '<div class="artGrid">'+group.map(([word,vn,k])=>'<button aria-expanded="false"><img loading="lazy" src="'+artSrc(k)+'" alt="Picture '+(group.findIndex(r=>r[2]===k)+1)+'"><span class="revealLabel">Tap to check</span><strong>'+escape(word)+'</strong><small>'+escape(vn)+'</small></button>').join('')+'</div>');
  const cards=all('.artGrid button');
  for(const b of cards)b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true');

@@ -16,6 +16,7 @@ let course,idx,lesson,base;
 function show(html){
  get('audio')?.pause();
  main.innerHTML='<div class="switch">'+[['home','Starters'],['vocab','Vocabulary'],['pictures','Picture quiz'],['grammar','Grammar'],['scores','Scores']].map(([h,t])=>'<a class="'+(course===h?'on':'')+'" href="#'+h+'">'+t+'</a>').join('')+'</div>'+html;
+ soundSwitch(main);
  const a=get('audio');
  if(a){const s=get('#speed');s.value=String([.8,.9,1,1.1,1.25].includes(progress.speed)?progress.speed:1);a.preservesPitch=true;s.onchange=()=>{a.defaultPlaybackRate=a.playbackRate=Number(s.value);progress.speed=Number(s.value);save()};s.onchange()}
 }
@@ -36,8 +37,8 @@ function lessonHome(){
  if(course==="grammar")return unitSteps();
  const v=course==='vocab';
  show('<section class="panel focusbox"><span class="tag">'+(v?'Topic '+(idx+1):'Grammar')+'</span><h2>'+title()+'</h2>'+
- (v?'<p class="info">'+lesson[2].length+' flashcards · Listen and turn each card.</p>':'<div class="rule">'+lesson.rule+'<b>'+lesson.example+'</b></div>')+
- '<div class="actions">'+(v?btn(base+'-cards','Flashcards','cream')+btn(base+'-look','Look & choose','')+btn(base+'-meaning','Choose the picture','')+btn(base+'-listen','Listen & choose','')+btn(base+'-spell','Spelling','')+btn(base+'-gap','Missing letters','cream'):btn(base+'-quiz','Start practice','cream'))+'</div>'+
+ (v?'<p class="info">'+lesson[2].length+' flashcards · Listen, read and practise speaking.</p>':'<div class="rule">'+lesson.rule+'<b>'+lesson.example+'</b></div>')+
+ '<div class="actions">'+(v?btn(base+'-cards','Flashcards','cream')+btn(base+'-say','Speaking cards','')+btn(base+'-look','Look & choose','')+btn(base+'-meaning','Choose the picture','')+btn(base+'-listen','Listen & choose','')+btn(base+'-spell','Spelling','')+btn(base+'-gap','Missing letters','cream'):btn(base+'-quiz','Start practice','cream'))+'</div>'+
  '<div class="pagemap">'+btn(base+'-pages',v?'Picture list · IPA & examples':'Open grammar pages')+'</div></section>')
 }
 function study(page){
@@ -50,16 +51,9 @@ function study(page){
  get('#zoom').onclick=e=>{e.target.textContent=get('.reader').classList.toggle('zoom')?'Fit':'Zoom'};
  get('.paper').onclick=()=>get('#zoom').click();update()
 }
-function cards(){
- let items=lesson[2],i=0;
- function render(){
-  const [word,vn,id]=items[i];
-  show('<section class="panel focusbox"><div class="progress-head">'+btn(base,'All modes')+'<span>'+(i+1)+' / '+items.length+'</span></div><h2>'+title()+'</h2><button class="flash" aria-label="Turn card">'+illustrated(art.star[idx][lesson[2].indexOf(items[i])][2])+'<strong>Say it!</strong><small>Tap for the word</small></button>'+correctAudio(id)+'<div class="actions"><button id="prev" class="btn secondary">Back</button><button class="btn cream" id="shuffle">Shuffle</button><button id="next" class="btn">Next</button></div></section>');
-  get('.flash').onclick=()=>{const flip=get('.flash').classList.toggle('flipped');get('.flash strong').textContent=flip?word:'Say it!';get('.flash small').textContent=flip?vn:'Tap for the word'};
-  get('#prev').onclick=()=>{i=(i+items.length-1)%items.length;render()};
-  get('#next').onclick=()=>{i=(i+1)%items.length;render()};
-  get('#shuffle').onclick=()=>{i=0;items=shuffle(items);render()}
- }render()
+function cards(speaking){
+ const rows=lesson[2].map(([word,vn,id],j)=>[word,vn,art.star[idx][j][2],id]);
+ wordDeck(main,show,rows,title(),base,speaking,true)
 }
 const names={look:'Look & choose',gap:'Missing letters',meaning:'Choose the picture',listen:'Listen & choose',spell:'Spelling',quiz:'Grammar practice'};
 function missing(word){
@@ -160,7 +154,7 @@ function exercise(mode,prior){
    e.preventDefault();if(check.disabled||answered)return;answered=true;
    const exact=part&&idx===0&&mode==='part1';
    const ok=expected.some(v=>exact?v===choice.trim():norm(v)===norm(choice));
-   if(!ok)misses.push(list[i]);
+   answerTone(ok);if(!ok)misses.push(list[i]);
    opts.forEach(b=>{b.disabled=true;if(choices[b.dataset.index]===correct)b.classList.add('good');else if(choices[b.dataset.index]===choice)b.classList.add('bad')});
    if(get('input'))get('input').disabled=true;
    const box=get('#feedback');box.className='feedback'+(ok?' correct':'');box.innerHTML='<strong>'+(ok?'Well done! ':'Try again later. ')+correct+'</strong><p>'+(part?part.note:grammar?lesson.rule:q+' · '+a)+'</p>';
@@ -189,7 +183,7 @@ function route(){
   lesson=(course==='grammar'?rules:words)[idx];
   if(!lesson)menu();
   else if(m==='pages')study(r);
-  else if(m==='cards'&&course==='vocab')cards();
+  else if(['cards','say'].includes(m)&&course==='vocab')cards(m==='say');
   else if(course==='grammar'?(m==='quiz'||parts[idx].some(p=>p.id===m)):['listen','meaning','spell','gap','look'].includes(m))exercise(m,r==='retry'?progress[base+'-'+m]?.misses?.length?progress[base+'-'+m].misses:null:null);
   else lessonHome()
  }else{course='home';home()}
