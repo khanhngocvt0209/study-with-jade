@@ -37,7 +37,7 @@ function lessonHome(){
  const v=course==='vocab';
  show('<section class="panel focusbox"><span class="tag">'+(v?'Topic '+(idx+1):'Grammar')+'</span><h2>'+title()+'</h2>'+
  (v?'<p class="info">'+lesson[2].length+' flashcards · Listen and turn each card.</p>':'<div class="rule">'+lesson.rule+'<b>'+lesson.example+'</b></div>')+
- '<div class="actions">'+(v?btn(base+'-cards','Flashcards','cream')+btn(base+'-look','Look & choose','')+btn(base+'-meaning','Choose the word','')+btn(base+'-listen','Listen & choose','')+btn(base+'-spell','Spelling','')+btn(base+'-gap','Missing letters','cream'):btn(base+'-quiz','Start practice','cream'))+'</div>'+
+ '<div class="actions">'+(v?btn(base+'-cards','Flashcards','cream')+btn(base+'-look','Look & choose','')+btn(base+'-meaning','Choose the picture','')+btn(base+'-listen','Listen & choose','')+btn(base+'-spell','Spelling','')+btn(base+'-gap','Missing letters','cream'):btn(base+'-quiz','Start practice','cream'))+'</div>'+
  '<div class="pagemap">'+btn(base+'-pages',v?'Picture list · IPA & examples':'Open grammar pages')+'</div></section>')
 }
 function study(page){
@@ -61,7 +61,7 @@ function cards(){
   get('#shuffle').onclick=()=>{i=0;items=shuffle(items);render()}
  }render()
 }
-const names={look:'Look & choose',gap:'Missing letters',meaning:'Choose the word',listen:'Listen & choose',spell:'Spelling',quiz:'Grammar practice'};
+const names={look:'Look & choose',gap:'Missing letters',meaning:'Choose the picture',listen:'Listen & choose',spell:'Spelling',quiz:'Grammar practice'};
 function missing(word){
  const chars=[...word],ix=chars.map((c,i)=>/[A-Za-z]/.test(c)?i:-1).filter(i=>i>=0);
  const pool=ix.length>2?ix.slice(1):ix;
@@ -69,8 +69,21 @@ function missing(word){
  return {mask:chars.map((c,i)=>holes.includes(i)?'_':c).join(''),letters:holes.map(i=>chars[i]).join('')};
 }
 function grammarScene(q,skill,n){
- if(!skill)return '';
  const tables={
+ '1-quiz':[null,null,null,null,null,'banana',null,'pen','book','cat'],
+ '2-quiz':[null,null,null,null,'house','book','ball','book:9',null,'cat:2'],
+ '3-quiz':['orange fruit','robot','egg','blue umbrella','old bike','elephant','pencil','uniform boy','clock','ice cream'],
+ '4-quiz':['book:2','box:3','bus:4','baby:2','boy:3','child:2','sheep:5','mice','teeth','feet'],
+ '5-quiz':['swimming','teacher','red kite','boys without hats','green pencil:2',null,'happy me','dad','happy girls','house'],
+ '6-quiz':['six candles','girl','blue sneakers','school','red kite','pencil:2','boys without hats',null,'ready boy',null],
+ '7-quiz':['red ball','car','cat with tail:2','book','dog','boy biking','empty hands',null,'eyes','spider'],
+ '5-part1':['happy me','girl','jumping','swimming','book'],
+ '5-part2':['boys without hats','sleeping cats','kids reading','tennis',null],
+ '6-part1':['hungry boy','white rabbit','boys without hats','happy girls','boy home'],
+ '6-part2':['kids reading',null,'happy me',null,null],
+ '6-part3':[null,'kids reading','uniform boy',null,'blue sneakers'],
+ '6-part4':['boys without hats',null,'yellow bag','ready boy',null],
+ '6-part5':['pen:2','six candles','happy me','black kitten','blue ball:2'],
  '1-part3':['mouse',null,'kite','pencil','window'],
  '1-part4':['bag','chair','school','ruler','clock'],
  '2-part5':['chair:2','pencil','apple:3','kite:3',null],
@@ -84,15 +97,15 @@ function grammarScene(q,skill,n){
  '4-part4':['woman:2','child:3','feet','mice','teeth'],
  '4-part5':['sheep:5','tomato:3','photo:2','potatoes','piano:2'],
  '4-part6':['duck:3','child:3','mouse','feet','ball'],
- '5-part3':['man','girl',null,'running','drawing pictures'],
+ '5-part3':['dad singing','girl','green ball','running','drawing animals'],
  '5-part4':['football','robot','basketball','grandmother','teacher:2'],
  '7-part1':['bike','bird','book:2','bag','pen'],
  '7-part2':['kite','cat','tail',null,null],
  '7-part3':[null,null,'fish',null,null],
  '7-part4':['dog','robot','bike:2','pen','book:2'],
- '7-part5':['car',null,'ball','cat with tail',null]
+ '7-part5':['car','empty hands','ball','cat with tail','boys without hats']
  };
- const tag=tables[(idx+1)+'-'+skill.id]?.[n];
+ const tag=tables[(idx+1)+'-'+(skill?.id||'quiz')]?.[n];
  if(!tag)return '';
  const [k,count]=tag.split(':');
  return pictureGroup(k,Number(count||1))
@@ -108,11 +121,23 @@ function exercise(mode,prior){
  }
  let i=0;
  function ask(){
-  const [q,a,...rest]=bank[list[i]];
+  let [q,a,...rest]=bank[list[i]];
+  const short=grammar&&q.match(/\? (Yes|No), ___/);
+  if(short){
+   q=q.slice(0,short.index+1).replace('Write the short answer. ','').replace('Are they your pens?', 'Are they pens?');
+   const subject=a.split(' ')[0];
+   const verb=/^Have/.test(q)?'have':/^Has/.test(q)?'has':subject==='I'?'am':subject==='they'?'are':'is';
+   const yes='Yes, '+subject+' '+verb+'.',no='No, '+subject+' '+(verb==='am'?'am not':verb+'n’t')+'.';
+   const positive=short[1]==='Yes';
+   a=positive?yes:no;
+   rest=[positive?no:yes,...rest.slice(0,1).map(x=>short[1]+', '+x+'.')];
+  }
+  if(grammar&&idx===0&&mode==='quiz'&&list[i]>=7)q=['P _ N','B O _ K','Put the letters in order. T – A – C.'][list[i]-7];
+  const images=mode==='meaning'||listen;
   const gap=mode==='gap'?missing(q):null;
   const expected=gap?[q,gap.letters,[...gap.letters].join(' ')]:grammar?a.split('/'): [q], correct=expected[0];
   const look=mode==='look',pic=grammar?'':art.star[idx][list[i]][2];
-  const prompt=look?'Look and choose.':gap?'<span style="letter-spacing:.12em;overflow-wrap:anywhere">'+gap.mask+'</span>':grammar?q:listen?'Listen and choose the word.':mode==='spell'?'Write in English · '+a:a;
+  const prompt=look?'Look and choose.':gap?'<span style="letter-spacing:.12em;overflow-wrap:anywhere">'+gap.mask+'</span>':grammar?q:listen?'Listen and choose the picture.':mode==='spell'?'Look, listen and write the word.':q;
   const choices=gap?[]:grammar?(rest.length?[correct,...rest]:[]):mode==='spell'?[]:[q,...shuffle(bank.filter(row=>row[1]!==a&&row[0]!==q)).slice(0,2).map(row=>row[0])];
   if(look||listen||mode==="meaning"){
    const candidates=[art.star[idx][list[i]]];
@@ -123,20 +148,20 @@ function exercise(mode,prior){
    choices.splice(0,choices.length,...candidates.map(x=>x[0]));
   }
   let choice='',answered=false,heard=!listen;
-  show('<section class="panel focusbox">'+(look?btn('pictures','All topics'):btn(base,grammar?'Unit progress':'All modes'))+'<h2>'+title()+'</h2><div class="progress-head"><span>'+label+'</span><span>'+(i+1)+' / '+list.length+'</span></div><div class="meter"><span style="width:'+100*(i+1)/list.length+'%"></span></div><p class="question">'+prompt+'</p>'+(grammar?grammarScene(q,part,list[i]):listen?'':illustrated(pic))+(gap?optionalHint(a):'')+
-   (listen||mode==='spell'?correctAudio(rest[0]):'')+'<form>'+(choices.length?'<div class="options">'+shuffle(choices).map(w=>'<button type="button" class="option" aria-pressed="false">'+(listen?illustrated(art.star[idx].find(x=>x[0]===w)[2],'pickArt'):'')+w+'</button>').join('')+'</div>':'<input class="input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Your answer" placeholder="'+(gap?'Missing letters or full word':'Type your answer')+'" >')+'<div class="actions"><button id="check" class="btn" disabled>Check answer</button></div></form><div role="status" id="feedback"></div><div class="actions"><button id="next" class="btn" hidden>'+(i===list.length-1?'Finish':'Next')+'</button></div></section>');
+  show('<section class="panel focusbox">'+(look?btn('pictures','All topics'):btn(base,grammar?'Unit progress':'All modes'))+'<h2>'+title()+'</h2><div class="progress-head"><span>'+label+'</span><span>'+(i+1)+' / '+list.length+'</span></div><div class="meter"><span style="width:'+100*(i+1)/list.length+'%"></span></div><p class="question">'+prompt+'</p>'+(grammar?grammarScene(q,part,list[i]):images?'':illustrated(pic))+
+   (listen||mode==='spell'?correctAudio(rest[0]):'')+'<form>'+(choices.length?'<div class="options">'+shuffle(choices).map((w,j)=>'<button type="button" class="option" data-index="'+choices.indexOf(w)+'" aria-pressed="false">'+(images?'<span aria-label="Picture '+(j+1)+'">'+illustrated(art.star[idx].find(x=>x[0]===w)[2],'pictureAnswer')+'</span>':w)+'</button>').join('')+'</div>':'<input class="input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Your answer" placeholder="'+(gap?'Missing letters or full word':'Type your answer')+'" >')+'<div class="actions"><button id="check" class="btn" disabled>Check answer</button></div></form><div role="status" id="feedback"></div><div class="actions"><button id="next" class="btn" hidden>'+(i===list.length-1?'Finish':'Next')+'</button></div></section>');
   const check=get('#check');
   function sync(){check.disabled=!heard||answered||!choice.trim()}
   if(listen)get('audio').onplaying=()=>{heard=true;sync()};
   if(!choices.length)get('input').oninput=e=>{choice=e.target.value;sync()};
   const opts=[...main.querySelectorAll('.option')];
-  for(const b of opts)b.onclick=()=>{choice=b.textContent;opts.forEach(x=>x.setAttribute('aria-pressed',x===b));sync()};
+  for(const b of opts)b.onclick=()=>{choice=choices[b.dataset.index];opts.forEach(x=>x.setAttribute('aria-pressed',x===b));sync()};
   get('form').onsubmit=e=>{
    e.preventDefault();if(check.disabled||answered)return;answered=true;
    const exact=part&&idx===0&&mode==='part1';
    const ok=expected.some(v=>exact?v===choice.trim():norm(v)===norm(choice));
    if(!ok)misses.push(list[i]);
-   opts.forEach(b=>{b.disabled=true;if(b.textContent===correct)b.classList.add('good');else if(b.textContent===choice)b.classList.add('bad')});
+   opts.forEach(b=>{b.disabled=true;if(choices[b.dataset.index]===correct)b.classList.add('good');else if(choices[b.dataset.index]===choice)b.classList.add('bad')});
    if(get('input'))get('input').disabled=true;
    const box=get('#feedback');box.className='feedback'+(ok?' correct':'');box.innerHTML='<strong>'+(ok?'Well done! ':'Try again later. ')+correct+'</strong><p>'+(part?part.note:grammar?lesson.rule:q+' · '+a)+'</p>';
    check.hidden=true;get('#next').hidden=false;get('#next').focus()
@@ -342,7 +367,7 @@ Put in order. ready / you / are / ?|Are you ready?
 Put in order. she / is / here / ?|Is she here?`)
 skill(6,5,3,'Short answers with be','Use the same form of be in the answer. Answer Are you with I am or I’m not.','Is it a kite? Yes, it is.',`
 Are they pens? Yes, ___.|they are|it is|they do
-Is she six? No, ___.|she isn’t|she doesn’t|she aren’t
+Is she seven? No, ___.|she isn’t|she doesn’t|she aren’t
 Are you happy? Yes, ___.|I am|you are|I do
 Is the cat black? Yes, ___.|it is
 Are the balls red? No, ___.|they aren't/they are not`)

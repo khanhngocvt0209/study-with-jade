@@ -25,3 +25,9 @@
 .sceneLabel{display:table;margin:10px auto 0;background:#d8f5ff;color:#18477b;font-weight:700;padding:6px 16px;border-radius:16px}
 .artGrid img{aspect-ratio:1;object-fit:contain}
 #schoolmain .option:has(img.pickArt){gap:10px}
+.visual:has(.freshScene){background:#fff;padding:6px;grid-template-columns:minmax(0,1fr)}
+.freshScene{display:flex;justify-content:center;gap:5px;width:100%}
+.freshScene .testPicture{object-fit:contain;min-width:0;width:min(100%,420px,48vh);height:auto;aspect-ratio:1;border-radius:17px}
+.slot:has(i img) .zonePic{display:none}.slot:has(img.zonePic){padding-top:19px}
+#schoolmain .option:has(.pictureAnswer){justify-content:center;min-width:0;padding:5px}
+.pictureAnswer{width:min(100%,148px);height:clamp(82px,15vh,145px);object-fit:contain;border-radius:12px}

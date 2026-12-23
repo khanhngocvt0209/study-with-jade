@@ -21,31 +21,32 @@ for(const [i,bank] of art.pre.entries()){
  }}
 }
 function listeningPictures(q,o){
+ if(q.prompt==='Choose the odd one out.')return illustrated(o,'pickArt');
  if(!q.audio?.startsWith('sounds/')||q.panels)return '';
- const dict={painting:'painting a picture',orange:/fruit|apple|eat/i.test(q.prompt)?'orange fruit':'orange',reading:'reading a book'};
+ const dict={hands:'hand',legs:'leg',arms:'arm',cars:'car',flowers:'flower',students:'pupil',cakes:'cake',boats:'boat',robots:'robot',kites:'kite',park:'park scene',sea:'sea scene',bus:'red bus',painting:'painting a picture',orange:q.options.includes('Apple')?'orange fruit':'orange',reading:'reading a book'};
  const key=w=>dict[w.toLowerCase()]||w.toLowerCase();
  if(!q.options.every(w=>!(/^[A-Z]{2,}$/.test(w))&&hasArt(key(w))))return '';
- return illustrated(key(o),'pickArt')
+ return illustrated(key(o),'pickArt').repeat(/^(Hands|Legs|Arms|Cars|Flowers|Students|Cakes|Boats|Robots|Kites)$/.test(o)?2:1)
 }
 const ynScenes=[
  ['ruler','pen','apple','dog','kite','teddy bear','book','box','ear','foot'],
  ['football','fishing','playing the piano','swimming','riding a bike','tennis','drawing pictures','apple','reading stories','hockey'],
  ['cat with tail','two eyed monster','long eared rabbit','bird standing on two legs','clown with red nose','snake with no wings','robot with exactly two arms','doll with brown eyes','monster with big feet','robot with eyes and no mouth'],
  ['pen and book in bag','dog in box','book on desk','shoe under chair','teacher and kids','two pens in pencil case','apple and banana on table','two birds in tree','computer on desk','clock on wall'],
- ['book','pencil','ball','dog','child','chair','bird','ruler','apple','kite']
+ Array.from({length:10},(_,i)=>'scene'+i)
 ];
 function sceneFor(q){
  const [,g,i]=q.promptAudio.match(/q(\d)(\d)$/);
  const pic=ynScenes[g][i];
- if(g==='1'){
-  const happy=i%2===0;
+ return g==='1'?preference(pic,i%2===0):pictureGroup(pic)
+}
+function preference(pic,happy){
   return '<div class="miniArt">'+illustrated(pic)+'<svg viewBox="0 0 64 64" role="img" aria-label="'+(happy?'Like':'Dislike')+'"><circle cx="32" cy="32" r="30" fill="#ffdc50"/><path d="M20 23v3M44 23v3M17 '+(happy?'37Q32 56 47 37':'47Q32 28 47 47')+'" fill="none" stroke="#633b20" stroke-width="5" stroke-linecap="round"/></svg></div>'
  }
- if(g==='4'){
-  const tags=['On the desk','In the bag','In the box','Under the table','In the park','In the room','In the tree','On the desk','In the bag','In the sky'];
-  return '<div class="sceneLabel">'+tags[i]+'</div>'+pictureGroup(pic,[2,1,4,1,5,3,2,2,4,1][i])
- }
- return pictureGroup(pic)
+function picturePrompt(q){
+ if(q.mode==='Read the clue')return q.answer==='thirteen'?'11, 12, ___, 14':q.answer==='feet'?'One foot, two ___.':'Look at the picture. Which word matches?';
+ if(q.prompt.startsWith('Choose the question.'))return 'Which question matches the picture?';
+ return q.prompt.replace(/ [(][✓✗][)]$/,'')
 }
 function visualPrompt(q){
  if(q.artKey)return illustrated(q.artKey);
@@ -53,6 +54,9 @@ function visualPrompt(q){
  if(q.promptAudio?.startsWith('voice/q'))return sceneFor(q);
  if(q.pics||q.audio||q.panels||q.text)return '';
  const p=q.prompt.toLowerCase();
+ if(p.startsWith('choose the question.'))return q.answer.startsWith('Are')?pictureGroup('pen',2):illustrated('rubber');
+ if(p.startsWith('have the robots'))return pictureGroup('no arms',2);
+ if(p.startsWith('fix the answer')&&!p.includes('do you'))return p.includes('rulers')?pictureGroup('ruler',2):illustrated(p.includes('apple')?'banana':'ruler');
  if(p.includes('three kites'))return pictureGroup('kite',3);
  if(p.includes('one kite'))return illustrated('kite');
  if(p.startsWith('it’s ___ eye'))return illustrated('eye');
@@ -61,13 +65,16 @@ function visualPrompt(q){
   return illustrated(q.answer==='painting'?'painting a picture':q.answer);
  }
  if(p.includes('do you like')||p.includes('can you play')){
-  const k=['football','badminton','tennis','hockey','reading stories','flying a kite','making cakes','drawing','riding a bike','flying kites','singing songs'].find(s=>p.includes(s));
-  return illustrated(k==='flying kites'?'flying a kite':k)
+  const k=['football','badminton','tennis','hockey','reading stories','flying a kite','making cakes','drawing animals','riding a bike','flying kites','singing songs'].find(s=>p.includes(s));
+  return preference(k==='flying kites'?'flying a kite':k,q.answer.startsWith('Yes'))
  }
  return ''
 }
 function talkArt(c){
- const icons={hockey:'hockey',love:'singing',music:'listening to music',sit:'sitting',tennis:'table tennis',play8:'basketball',park9:'jumping in the park',guitar:'playing the guitar',listen:'listening to music',fishing:'fishing with Dad',swim:'swimming in the sea',sing:'singing',plus9:'flying a kite'};
+ const icons={name:'happy me',spell:'alphabet',how:'happy me',hockey:'hockey',love:'singing',music:'listening to music',sit:'sitting',tennis:'table tennis',play8:'basketball',park9:'jumping in the park',guitar:'playing the guitar',listen:'listening to music',fishing:'fishing with Dad',swim:'swimming in the sea',sing:'singing',plus9:'flying a kite'};
+ if(c.id==='age')return illustrated('six candles');
+ if(art.nums && /^\d+$/.test(c.pic))return illustrated(Object.keys(art.nums).find(k=>art.nums[k]===c.pic));
+ if(['blue','red','pink'].includes(c.pic))return illustrated(c.pic);
  if(icons[c.id])return illustrated(icons[c.id]);
  if(c.q.includes('touch your nose'))return illustrated('touch nose');
  if(c.q.includes('touch your ear'))return illustrated('touch ear');
