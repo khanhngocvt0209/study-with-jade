@@ -1,3 +1,4 @@
+import {illustrate} from "./illustrate.mjs";
 import {upgrade} from "./upgrade.mjs";
 import { readFileSync } from 'node:fs';
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
@@ -80,4 +81,5 @@ export function enhanceReview(files){
  edit('>________</span>', '>(${number}) ________</span>');
  files['app.js']=app;
  upgrade(files);
+ illustrate(files);
 }

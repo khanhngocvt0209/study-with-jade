@@ -49,11 +49,21 @@ try {
   if(spawnSync('tar',['-xzf','-','-C',join(unpack,'review')],{input:pages}).status!==0) throw Error('Speaking pictures missing');
   addNplAudioControls(reviewFiles);
   enhanceReview(reviewFiles);
-  for(const name of ["listening-media","practice-media","prompt-media","model-media","extra-media","more-media","voice0","voice1","voice2","voice3"]){
+  for(const name of ["listening-media","practice-media","prompt-media","model-media","extra-media","more-media","voice0","voice1","voice2","voice3","pix0","pix1","pix2","pix3"]){
   const media=spawnSync("tar",["-xzf","npl-release/"+name+".tgz","-C",join(unpack,"review")],{stdio:"inherit"});
   if(media.status!==0) throw Error("Could not install listening media");
   }
   checkVoice(join(unpack,"review"));
+  const art=JSON.parse(readFileSync('scripts/review/pictures.json','utf8'));
+  const imageDir=join(unpack,'review','pix');
+  for(const id of Object.values(art.ids)){
+    const bytes=readFileSync(join(imageDir,id+'.webp'));
+    if(bytes.toString('ascii',8,12)!=='WEBP'||bytes.readUInt32LE(4)+8!==bytes.length)throw Error('Damaged picture '+id);
+  }
+  for(const bank of [art.pre,art.star])for(const topic of bank)for(const [term,,key] of topic){
+    if(!art.ids[art.alias[key]||key])throw Error('Missing picture for '+term);
+  }
+  writeFileSync(join(unpack,'review','illustrations.js'),'const art='+JSON.stringify(art)+';\n'+readFileSync('scripts/review/art.js','utf8'));
   for (const name of ['app.js','data.js','style.css','index.html']) {
     if (typeof reviewFiles[name] !== 'string') throw new Error('NPL review update is missing '+name);
     writeFileSync(join(unpack,'review',name),reviewFiles[name]);

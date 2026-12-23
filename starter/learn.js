@@ -15,14 +15,17 @@ const correctAudio=i=>'<div class="audiobox"><audio controls preload="metadata" 
 let course,idx,lesson,base;
 function show(html){
  get('audio')?.pause();
- main.innerHTML='<div class="switch">'+[['home','Starters'],['vocab','Vocabulary'],['grammar','Grammar'],['scores','Scores']].map(([h,t])=>'<a class="'+(course===h?'on':'')+'" href="#'+h+'">'+t+'</a>').join('')+'</div>'+html;
+ main.innerHTML='<div class="switch">'+[['home','Starters'],['vocab','Vocabulary'],['pictures','Picture quiz'],['grammar','Grammar'],['scores','Scores']].map(([h,t])=>'<a class="'+(course===h?'on':'')+'" href="#'+h+'">'+t+'</a>').join('')+'</div>'+html;
  const a=get('audio');
  if(a){const s=get('#speed');s.value=String([.8,.9,1,1.1,1.25].includes(progress.speed)?progress.speed:1);a.preservesPitch=true;s.onchange=()=>{a.defaultPlaybackRate=a.playbackRate=Number(s.value);progress.speed=Number(s.value);save()};s.onchange()}
 }
 function banner(title,tag){return '<section class="sky"><div><p>NPL · STARTERS</p><h1>'+title+'</h1><strong>'+tag+'</strong></div>'+bunny+'</section>'}
 function tile(h,no,title,detail){return '<a href="#'+h+'" class="tile topic"><span class="icon-tile">'+no+'</span><h3>'+title+'</h3><p>'+detail+'</p></a>'}
 function home(){
- show(banner('Ready to play?','Pick your next activity.')+'<div class="cards">'+tile('vocab','Aa','Vocabulary','15 topics · Learn, spell & fill gaps')+tile('grammar','G','Grammar','33 checks · 7 unit reviews')+tile('scores','<svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12 2l3 6.4 7 1-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-1Z"/></svg>','My scores','Practise your mistakes again.')+'</div>')
+ show(banner('Ready to play?','Pick your next activity.')+'<div class="cards">'+tile('vocab','Aa','Vocabulary','15 topics · Learn, spell & fill gaps')+tile('pictures','Aa','Look & choose','15 picture games · See it and say it')+tile('grammar','G','Grammar','33 checks · 7 unit reviews')+tile('scores','<svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M12 2l3 6.4 7 1-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-1Z"/></svg>','My scores','Practise your mistakes again.')+'</div>')
+}
+function pictureMenu(){
+ show(banner('Look & choose','Choose a topic. Say the word, then tap your answer.')+'<div class="cards">'+words.map(([name,,items],i)=>tile('vocab-'+i+'-look',i+1,name,Math.min(10,items.length)+' questions')).join('')+'</div>')
 }
 function menu(){
  const vocab=course==='vocab';
@@ -34,7 +37,7 @@ function lessonHome(){
  const v=course==='vocab';
  show('<section class="panel focusbox"><span class="tag">'+(v?'Topic '+(idx+1):'Grammar')+'</span><h2>'+title()+'</h2>'+
  (v?'<p class="info">'+lesson[2].length+' flashcards · Listen and turn each card.</p>':'<div class="rule">'+lesson.rule+'<b>'+lesson.example+'</b></div>')+
- '<div class="actions">'+(v?btn(base+'-cards','Flashcards','cream')+btn(base+'-meaning','Choose the word','')+btn(base+'-listen','Listen & choose','')+btn(base+'-spell','Spelling','')+btn(base+'-gap','Missing letters','cream'):btn(base+'-quiz','Start practice','cream'))+'</div>'+
+ '<div class="actions">'+(v?btn(base+'-cards','Flashcards','cream')+btn(base+'-look','Look & choose','')+btn(base+'-meaning','Choose the word','')+btn(base+'-listen','Listen & choose','')+btn(base+'-spell','Spelling','')+btn(base+'-gap','Missing letters','cream'):btn(base+'-quiz','Start practice','cream'))+'</div>'+
  '<div class="pagemap">'+btn(base+'-pages',v?'Picture list · IPA & examples':'Open grammar pages')+'</div></section>')
 }
 function study(page){
@@ -51,26 +54,55 @@ function cards(){
  let items=lesson[2],i=0;
  function render(){
   const [word,vn,id]=items[i];
-  show('<section class="panel focusbox"><div class="progress-head">'+btn(base,'All modes')+'<span>'+(i+1)+' / '+items.length+'</span></div><h2>'+title()+'</h2><button class="flash" aria-label="Turn card"><strong>'+word+'</strong><small>Tap for meaning</small></button>'+correctAudio(id)+'<div class="actions"><button id="prev" class="btn secondary">Back</button><button class="btn cream" id="shuffle">Shuffle</button><button id="next" class="btn">Next</button></div></section>');
-  get('.flash').onclick=()=>{const flip=get('.flash').classList.toggle('flipped');get('.flash strong').textContent=flip?vn:word;get('.flash small').textContent=flip?word:'Tap for meaning'};
+  show('<section class="panel focusbox"><div class="progress-head">'+btn(base,'All modes')+'<span>'+(i+1)+' / '+items.length+'</span></div><h2>'+title()+'</h2><button class="flash" aria-label="Turn card">'+illustrated(art.star[idx][lesson[2].indexOf(items[i])][2])+'<strong>Say it!</strong><small>Tap for the word</small></button>'+correctAudio(id)+'<div class="actions"><button id="prev" class="btn secondary">Back</button><button class="btn cream" id="shuffle">Shuffle</button><button id="next" class="btn">Next</button></div></section>');
+  get('.flash').onclick=()=>{const flip=get('.flash').classList.toggle('flipped');get('.flash strong').textContent=flip?word:'Say it!';get('.flash small').textContent=flip?vn:'Tap for the word'};
   get('#prev').onclick=()=>{i=(i+items.length-1)%items.length;render()};
   get('#next').onclick=()=>{i=(i+1)%items.length;render()};
   get('#shuffle').onclick=()=>{i=0;items=shuffle(items);render()}
  }render()
 }
-const names={gap:'Missing letters',meaning:'Choose the word',listen:'Listen & choose',spell:'Spelling',quiz:'Grammar practice'};
+const names={look:'Look & choose',gap:'Missing letters',meaning:'Choose the word',listen:'Listen & choose',spell:'Spelling',quiz:'Grammar practice'};
 function missing(word){
  const chars=[...word],ix=chars.map((c,i)=>/[A-Za-z]/.test(c)?i:-1).filter(i=>i>=0);
  const pool=ix.length>2?ix.slice(1):ix;
  const holes=shuffle(pool).slice(0,Math.max(1,Math.min(4,Math.floor(ix.length/3)))).sort((a,b)=>a-b);
  return {mask:chars.map((c,i)=>holes.includes(i)?'_':c).join(''),letters:holes.map(i=>chars[i]).join('')};
 }
+function grammarScene(q,skill,n){
+ if(!skill)return '';
+ const tables={
+ '1-part3':['mouse',null,'kite','pencil','window'],
+ '1-part4':['bag','chair','school','ruler','clock'],
+ '2-part5':['chair:2','pencil','apple:3','kite:3',null],
+ '3-part1':['dog','hat:2','egg','tree','onion'],
+ '3-part2':['ant','pen','umbrella','ant','elephant'],
+ '3-part3':['apple','angry lion','egg','old car','orange fruit'],
+ '3-part4':['unicorn',null,'hat','bag','boy'],
+ '4-part1':['pen:3','cat','dog:5','book:2','chair:2'],
+ '4-part2':['bus:2','fox:3','watch:4','brush:2','box:2'],
+ '4-part3':['toy:2','baby:3','monkey:2','story:2','boy:2'],
+ '4-part4':['woman:2','child:3','feet','mice','teeth'],
+ '4-part5':['sheep:5','tomato:3','photo:2','potatoes','piano:2'],
+ '4-part6':['duck:3','child:3','mouse','feet','ball'],
+ '5-part3':['man','girl',null,'running','drawing pictures'],
+ '5-part4':['football','robot','basketball','grandmother','teacher:2'],
+ '7-part1':['bike','bird','book:2','bag','pen'],
+ '7-part2':['kite','cat','tail',null,null],
+ '7-part3':[null,null,'fish',null,null],
+ '7-part4':['dog','robot','bike:2','pen','book:2'],
+ '7-part5':['car',null,'ball','cat with tail',null]
+ };
+ const tag=tables[(idx+1)+'-'+skill.id]?.[n];
+ if(!tag)return '';
+ const [k,count]=tag.split(':');
+ return pictureGroup(k,Number(count||1))
+}
 function exercise(mode,prior){
  const part=course==='grammar'?parts[idx].find(p=>p.id===mode):null;
  const label=part?part.name:names[mode];
  const key=base+'-'+mode,grammar=!!part||mode==='quiz',listen=mode==='listen',bank=part?part.q:grammar?lesson.q:lesson[2];
  const list=prior||shuffle(bank.map((_,i)=>i)).slice(0,10),misses=[];
- if(mode==='gap'&&!prior&&list.length>1){
+ if((mode==='gap'||mode==='look')&&!prior&&list.length>1){
   try{if(Number(sessionStorage.getItem(key+'-first')??-1)===list[0])[list[0],list[1]]=[list[1],list[0]];
   sessionStorage.setItem(key+'-first',list[0])}catch{}
  }
@@ -79,11 +111,20 @@ function exercise(mode,prior){
   const [q,a,...rest]=bank[list[i]];
   const gap=mode==='gap'?missing(q):null;
   const expected=gap?[q,gap.letters,[...gap.letters].join(' ')]:grammar?a.split('/'): [q], correct=expected[0];
-  const prompt=gap?'<span style="letter-spacing:.12em;overflow-wrap:anywhere">'+gap.mask+'</span><br><small>'+a+'</small>':grammar?q:listen?'Listen and choose the word.':mode==='spell'?'Write in English · '+a:a;
+  const look=mode==='look',pic=grammar?'':art.star[idx][list[i]][2];
+  const prompt=look?'Look and choose.':gap?'<span style="letter-spacing:.12em;overflow-wrap:anywhere">'+gap.mask+'</span>':grammar?q:listen?'Listen and choose the word.':mode==='spell'?'Write in English · '+a:a;
   const choices=gap?[]:grammar?(rest.length?[correct,...rest]:[]):mode==='spell'?[]:[q,...shuffle(bank.filter(row=>row[1]!==a&&row[0]!==q)).slice(0,2).map(row=>row[0])];
+  if(look||listen||mode==="meaning"){
+   const candidates=[art.star[idx][list[i]]];
+   for(const row of shuffle(art.star[idx])){
+    if(candidates.every(x=>differentWord(x,row)))candidates.push(row);
+    if(candidates.length===3)break;
+   }
+   choices.splice(0,choices.length,...candidates.map(x=>x[0]));
+  }
   let choice='',answered=false,heard=!listen;
-  show('<section class="panel focusbox">'+btn(base,grammar?'Unit progress':'All modes')+'<h2>'+title()+'</h2><div class="progress-head"><span>'+label+'</span><span>'+(i+1)+' / '+list.length+'</span></div><div class="meter"><span style="width:'+100*(i+1)/list.length+'%"></span></div><p class="question">'+prompt+'</p>'+
-   (listen||mode==='spell'?correctAudio(rest[0]):'')+'<form>'+(choices.length?'<div class="options">'+shuffle(choices).map(w=>'<button type="button" class="option" aria-pressed="false">'+w+'</button>').join('')+'</div>':'<input class="input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Your answer" placeholder="'+(gap?'Missing letters or full word':'Type your answer')+'" >')+'<div class="actions"><button id="check" class="btn" disabled>Check answer</button></div></form><div role="status" id="feedback"></div><div class="actions"><button id="next" class="btn" hidden>'+(i===list.length-1?'Finish':'Next')+'</button></div></section>');
+  show('<section class="panel focusbox">'+(look?btn('pictures','All topics'):btn(base,grammar?'Unit progress':'All modes'))+'<h2>'+title()+'</h2><div class="progress-head"><span>'+label+'</span><span>'+(i+1)+' / '+list.length+'</span></div><div class="meter"><span style="width:'+100*(i+1)/list.length+'%"></span></div><p class="question">'+prompt+'</p>'+(grammar?grammarScene(q,part,list[i]):listen?'':illustrated(pic))+(gap?optionalHint(a):'')+
+   (listen||mode==='spell'?correctAudio(rest[0]):'')+'<form>'+(choices.length?'<div class="options">'+shuffle(choices).map(w=>'<button type="button" class="option" aria-pressed="false">'+(listen?illustrated(art.star[idx].find(x=>x[0]===w)[2],'pickArt'):'')+w+'</button>').join('')+'</div>':'<input class="input" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Your answer" placeholder="'+(gap?'Missing letters or full word':'Type your answer')+'" >')+'<div class="actions"><button id="check" class="btn" disabled>Check answer</button></div></form><div role="status" id="feedback"></div><div class="actions"><button id="next" class="btn" hidden>'+(i===list.length-1?'Finish':'Next')+'</button></div></section>');
   const check=get('#check');
   function sync(){check.disabled=!heard||answered||!choice.trim()}
   if(listen)get('audio').onplaying=()=>{heard=true;sync()};
@@ -118,13 +159,13 @@ function scores(){
 function route(){
  const [c,k,m,r]=location.hash.slice(1).split('-');
  course=c||'home';idx=Number(k);base=course+'-'+idx;
- if(course==='scores')scores();
+ if(course==='pictures')pictureMenu();else if(course==='scores')scores();
  else if(['grammar','vocab'].includes(course)){
   lesson=(course==='grammar'?rules:words)[idx];
   if(!lesson)menu();
   else if(m==='pages')study(r);
   else if(m==='cards'&&course==='vocab')cards();
-  else if(course==='grammar'?(m==='quiz'||parts[idx].some(p=>p.id===m)):['listen','meaning','spell','gap'].includes(m))exercise(m,r==='retry'?progress[base+'-'+m]?.misses?.length?progress[base+'-'+m].misses:null:null);
+  else if(course==='grammar'?(m==='quiz'||parts[idx].some(p=>p.id===m)):['listen','meaning','spell','gap','look'].includes(m))exercise(m,r==='retry'?progress[base+'-'+m]?.misses?.length?progress[base+'-'+m].misses:null:null);
   else lessonHome()
  }else{course='home';home()}
  window.scrollTo(0,0)

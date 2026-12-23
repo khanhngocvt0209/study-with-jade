@@ -1,0 +1,27 @@
+.artPic{object-fit:contain;width:min(206px,55vw);height:clamp(124px,23vh,208px);display:block;margin:8px auto;background:white;border:5px solid white;border-radius:22px;box-shadow:0 5px 0 #b6d7ec55}
+.artGroup{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin:10px auto;max-width:570px}
+.artGroup .artPic{margin:0}.artGroup:not(.count1) .artPic{width:min(28%,112px);height:clamp(64px,12vh,116px);border-width:2px}
+.artGroup.count2 .artPic{width:min(42%,145px)}
+.artHint{margin:10px auto;text-align:center;color:#2e517e;font-weight:600}
+.artHint summary{width:fit-content;margin:auto;border:1px solid #b4d9ec;border-radius:20px;padding:7px 19px;cursor:pointer;background:#effaff}
+.artGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,43%),1fr));gap:13px;margin-top:18px}
+.artGrid button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px;border:2px solid #e1edf8;border-radius:20px;background:white;color:#233858;box-shadow:0 4px #ccdfed;cursor:pointer;overflow-wrap:anywhere}
+.artGrid img{width:100%;height:135px;object-fit:contain}.artGrid strong{font-size:1.08rem}.artGrid small{color:#3d5a7f}
+.artGrid button:focus-visible,.artGrid button:hover{border-color:#3387ec}
+.artGrid button[aria-expanded=false] small,.artGrid button[aria-expanded=false] strong{display:none}
+.artGrid button[aria-expanded=true] .revealLabel{display:none}
+.artGrid button .revealLabel{font-size:.88rem;color:#2365ae}
+#schoolmain .flash:has(img){gap:6px;padding:10px;justify-items:center}
+#schoolmain .flash .artPic{margin:0 auto 8px}
+#schoolmain .flash:has(img) strong{font-size:clamp(1.4rem,4vw,2.2rem)}
+#schoolmain .question:has(+.artPic){margin-bottom:8px}
+.pickArt{width:clamp(44px,14vw,88px);max-width:100%;height:76px;object-fit:contain;border-radius:12px;background:white}
+.option:has(.pickArt){flex-wrap:wrap;justify-content:center;text-align:center}
+.option:has(.pickArt) span:last-child{flex-basis:100%}
+.echo .artPic{height:115px}.miniArt{display:flex;align-items:center;justify-content:center;gap:12px}
+.miniArt svg{width:55px;flex-shrink:0}.miniArt .artPic{margin:7px 0}
+@media(max-width:520px){.artGrid{gap:9px}.artGrid img{height:103px}.artGroup .artPic{max-height:137px}.option:has(.pickArt){padding:7px}.pickArt{height:52px}.artGrid button{padding:7px}.artHint{margin:7px auto}}
+
+.sceneLabel{display:table;margin:10px auto 0;background:#d8f5ff;color:#18477b;font-weight:700;padding:6px 16px;border-radius:16px}
+.artGrid img{aspect-ratio:1;object-fit:contain}
+#schoolmain .option:has(img.pickArt){gap:10px}
