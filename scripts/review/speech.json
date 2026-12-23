@@ -1,0 +1,381 @@
+{
+ "sets": [
+  {
+   "name": "Is it",
+   "answers": [
+    "Yes, it is.",
+    "No, it isn't."
+   ],
+   "rows": [
+    [
+     "Is it a ruler?",
+     "I use it to draw straight lines.",
+     0
+    ],
+    [
+     "Is it a pencil?",
+     "It is a pen.",
+     1
+    ],
+    [
+     "Is it an apple?",
+     "It is a red fruit called an apple.",
+     0
+    ],
+    [
+     "Is it a cat?",
+     "It says “woof” and wags its tail.",
+     1
+    ],
+    [
+     "Is it a kite?",
+     "I fly it on a string.",
+     0
+    ],
+    [
+     "Is it a robot?",
+     "It is a teddy bear.",
+     1
+    ],
+    [
+     "Is it a book?",
+     "It has pages. I read it.",
+     0
+    ],
+    [
+     "Is it a ball?",
+     "It is a box.",
+     1
+    ],
+    [
+     "Is it an ear?",
+     "I hear with it.",
+     0
+    ],
+    [
+     "Is it a hand?",
+     "It is a foot.",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Do you",
+   "answers": [
+    "Yes, I do.",
+    "No, I don't."
+   ],
+   "rows": [
+    [
+     "Do you like football?",
+     "I love football!",
+     0
+    ],
+    [
+     "Do you like fishing?",
+     "I don’t like fishing.",
+     1
+    ],
+    [
+     "Do you play the piano?",
+     "I play the piano after school.",
+     0
+    ],
+    [
+     "Do you like swimming?",
+     "I don’t enjoy swimming.",
+     1
+    ],
+    [
+     "Do you ride a bike?",
+     "I ride my bike on Sundays.",
+     0
+    ],
+    [
+     "Do you play tennis?",
+     "I never play tennis.",
+     1
+    ],
+    [
+     "Do you like drawing?",
+     "Drawing is my favourite hobby.",
+     0
+    ],
+    [
+     "Do you like apples?",
+     "I don’t like apples.",
+     1
+    ],
+    [
+     "Do you read stories?",
+     "I read a story every night.",
+     0
+    ],
+    [
+     "Do you play hockey?",
+     "I don’t play hockey.",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Has it got",
+   "answers": [
+    "Yes, it has.",
+    "No, it hasn't."
+   ],
+   "rows": [
+    [
+     "Has it got a tail?",
+     "The cat has a long tail.",
+     0
+    ],
+    [
+     "Has it got three eyes?",
+     "The monster has only two eyes.",
+     1
+    ],
+    [
+     "Has it got long ears?",
+     "The rabbit has two long ears.",
+     0
+    ],
+    [
+     "Has it got four legs?",
+     "The bird has two legs.",
+     1
+    ],
+    [
+     "Has it got a red nose?",
+     "The clown toy has a red nose.",
+     0
+    ],
+    [
+     "Has it got wings?",
+     "The snake has no wings.",
+     1
+    ],
+    [
+     "Has it got two arms?",
+     "The robot has two arms.",
+     0
+    ],
+    [
+     "Has it got blue eyes?",
+     "The doll has brown eyes.",
+     1
+    ],
+    [
+     "Has it got big feet?",
+     "The monster has two big feet.",
+     0
+    ],
+    [
+     "Has it got a mouth?",
+     "The robot has eyes but no mouth.",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Is there",
+   "answers": [
+    "Yes, there is.",
+    "No, there isn't."
+   ],
+   "rows": [
+    [
+     "Is there a pen in the bag?",
+     "In the bag · a pen and a book",
+     0
+    ],
+    [
+     "Is there a cat in the box?",
+     "In the box · one dog only",
+     1
+    ],
+    [
+     "Is there a book on the desk?",
+     "On the desk · a book",
+     0
+    ],
+    [
+     "Is there a ball under the chair?",
+     "Under the chair · a shoe only",
+     1
+    ],
+    [
+     "Is there a teacher in the room?",
+     "In the room · a teacher and six children",
+     0
+    ],
+    [
+     "Is there a ruler in the pencil case?",
+     "In the pencil case · two pens only",
+     1
+    ],
+    [
+     "Is there an apple on the table?",
+     "On the table · an apple and a banana",
+     0
+    ],
+    [
+     "Is there a kite in the tree?",
+     "In the tree · two birds only",
+     1
+    ],
+    [
+     "Is there a computer on the desk?",
+     "On the desk · a computer",
+     0
+    ],
+    [
+     "Is there a poster on the wall?",
+     "On the wall · one clock only",
+     1
+    ]
+   ]
+  },
+  {
+   "name": "Are there",
+   "answers": [
+    "Yes, there are.",
+    "No, there aren't."
+   ],
+   "rows": [
+    [
+     "Are there two books on the desk?",
+     "On the desk · 2 books",
+     0
+    ],
+    [
+     "Are there three pencils in the bag?",
+     "In the bag · 1 pencil only",
+     1
+    ],
+    [
+     "Are there four balls in the box?",
+     "In the box · 4 balls",
+     0
+    ],
+    [
+     "Are there two cats under the table?",
+     "Under the table · 1 dog only",
+     1
+    ],
+    [
+     "Are there five children in the park?",
+     "In the park · 5 children",
+     0
+    ],
+    [
+     "Are there six chairs in the room?",
+     "In the room · 3 chairs only",
+     1
+    ],
+    [
+     "Are there two birds in the tree?",
+     "In the tree · 2 birds",
+     0
+    ],
+    [
+     "Are there three rulers on the desk?",
+     "On the desk · 2 rulers only",
+     1
+    ],
+    [
+     "Are there four apples in the bag?",
+     "In the bag · 4 apples",
+     0
+    ],
+    [
+     "Are there two kites in the sky?",
+     "In the sky · 1 kite only",
+     1
+    ]
+   ]
+  }
+ ],
+ "write": {
+  "30": {
+   "answer": "B",
+   "script": "The letter B. B as in ball."
+  },
+  "31": {
+   "answer": "H",
+   "script": "The letter H. H as in hat."
+  },
+  "32": {
+   "answer": "8",
+   "script": "My number is eight."
+  },
+  "33": {
+   "answer": "13",
+   "script": "I am thirteen years old."
+  },
+  "34": {
+   "answer": "Sam",
+   "script": "My name is Sam. S – A – M"
+  },
+  "35": {
+   "answer": "Kim",
+   "script": "My name is Kim. K – I – M"
+  },
+  "36": {
+   "answer": "Lucy",
+   "script": "My name is Lucy. L – U – C – Y"
+  },
+  "37": {
+   "answer": "12",
+   "script": "There are twelve books and seven pens. How many books are there?"
+  },
+  "38": {
+   "answer": "15",
+   "script": "My friend is nine. I am fifteen. How old am I?"
+  },
+  "39": {
+   "answer": "Alice",
+   "script": "My name is Alice. A – L – I – C – E"
+  },
+  "70": {
+   "answer": "D",
+   "script": "The letter D. D as in dog."
+  },
+  "71": {
+   "answer": "P",
+   "script": "The letter P. P as in pen."
+  },
+  "72": {
+   "answer": "R",
+   "script": "The letter R. R as in red."
+  },
+  "73": {
+   "answer": "Ben",
+   "script": "My name is Ben. B – E – N"
+  },
+  "74": {
+   "answer": "Pat",
+   "script": "My name is Pat. P – A – T"
+  },
+  "75": {
+   "answer": "Jane",
+   "script": "My name is Jane. J – A – N – E"
+  },
+  "76": {
+   "answer": "Bill",
+   "script": "My name is Bill. B – I – L – L"
+  },
+  "77": {
+   "answer": "Jenny",
+   "script": "My name is Jenny. J – E – N – N – Y"
+  },
+  "78": {
+   "answer": "Sally",
+   "script": "My name is Sally. S – A – L – L – Y"
+  },
+  "79": {
+   "answer": "David",
+   "script": "My name is David. D – A – V – I – D"
+  }
+ }
+}

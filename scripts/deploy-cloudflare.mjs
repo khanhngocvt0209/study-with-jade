@@ -1,3 +1,4 @@
+import {checkVoice} from "./review/check-voice.mjs";
 import { enhanceReview } from './review/install.mjs';
 import { createDecipheriv, createHash } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
@@ -48,10 +49,11 @@ try {
   if(spawnSync('tar',['-xzf','-','-C',join(unpack,'review')],{input:pages}).status!==0) throw Error('Speaking pictures missing');
   addNplAudioControls(reviewFiles);
   enhanceReview(reviewFiles);
-  for(const name of ["listening-media","practice-media","prompt-media","model-media","extra-media","more-media"]){
+  for(const name of ["listening-media","practice-media","prompt-media","model-media","extra-media","more-media","voice0","voice1","voice2","voice3"]){
   const media=spawnSync("tar",["-xzf","npl-release/"+name+".tgz","-C",join(unpack,"review")],{stdio:"inherit"});
   if(media.status!==0) throw Error("Could not install listening media");
   }
+  checkVoice(join(unpack,"review"));
   for (const name of ['app.js','data.js','style.css','index.html']) {
     if (typeof reviewFiles[name] !== 'string') throw new Error('NPL review update is missing '+name);
     writeFileSync(join(unpack,'review',name),reviewFiles[name]);

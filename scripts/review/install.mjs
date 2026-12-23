@@ -1,3 +1,4 @@
+import {upgrade} from "./upgrade.mjs";
 import { readFileSync } from 'node:fs';
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 export function enhanceReview(files){
@@ -78,4 +79,5 @@ export function enhanceReview(files){
  edit('order:shuffled(speaking.map','order:fresh("original-speaking",speaking.map');
  edit('>________</span>', '>(${number}) ________</span>');
  files['app.js']=app;
+ upgrade(files);
 }
