@@ -52,6 +52,43 @@ function wireListening(code,pre){
   return "'use strict';\n("+installListeningPlayer.toString()+")();\n"+code;
 }
 
+
+// NPL UK release: use the same recordings for all devices and speeds.
+function installUK(root) {
+  const archive=Buffer.concat(Array.from({length:6},(_,i)=>readFileSync('npl-release/uk8.part0'+i)));
+  if(createHash('sha256').update(archive).digest('hex')!=='59c9838090b5dd7ee17a49df9474a56e1d9571de829a07701f2fcb381565adf2')throw Error('Incomplete UK audio release');
+  const dest=join(root,'uk8');
+  mkdirSync(dest,{recursive:true});
+  if(spawnSync('tar',['-xzf','-','-C',dest],{input:archive}).status!==0)throw Error('UK audio extraction failed');
+  const ids=readdirSync(dest).filter(x=>x.endsWith('.mp3')).map(x=>x.slice(0,-4));
+  if(ids.length!==756)throw Error('Unexpected UK track count');
+  const words=[...new Set(JSON.parse(readFileSync('scripts/review/pictures.json','utf8')).star.flat().map(row=>row[0]))];
+  if(createHash('sha256').update(JSON.stringify(words)).digest('hex')!=='d74d5d97f671fe5116cd5ca3a17a8d3305cf9816bfc909eb7259d3b8fe13545f')throw Error('Starters vocabulary changed: verify UK track mapping');
+  const paths={};
+  for(const id of ids){
+    if(id.startsWith('s'))continue;
+    paths[(/^[qaw]/.test(id)?'voice/':'sounds/')+id]='/npl/uk8/'+id+'.mp3';
+  }
+  return {paths,words};
+}
+function applyUK(source,pre,uk){
+  if(pre){
+    const header='function audioControls(key, label, listening = false) {';
+    if(!source.includes(header))throw Error('Missing listening controls');
+    const start=source.indexOf(header),end=source.indexOf('let audioSpeed',start);
+    const block=source.slice(start,end);
+    const edited=block.replace('data-src="${escape(', 'data-src="${escape(nplUKPaths[key] || ');
+    if(block===edited)throw Error('Missing listening source');
+    return "'use strict';\nconst nplUKPaths="+JSON.stringify(uk.paths)+";\n"+source.slice(0,start)+edited+source.slice(end);
+  }
+  const map=Object.fromEntries(uk.words.map((w,i)=>[w,'/npl/uk8/s'+i+'.mp3']));
+  const edited=source.replace('const correctAudio=i=>','const correctAudio=(i,word)=>')
+    .replace("src=\"audio/'+i+'.mp3\"", "src=\"'+(nplUKWords[word]||('audio/'+i+'.mp3'))+'\"" )
+    .replace('correctAudio(rest[0])','correctAudio(rest[0],q)');
+  if(!edited.includes('nplUKWords[word]'))throw Error('Missing vocabulary source');
+  return "'use strict';\nconst nplUKWords="+JSON.stringify(map)+";\n"+edited;
+}
+
 const config = JSON.parse(process.env.JADE_RELEASE_CONFIG || '{}');
 const secret = config.JADE_RELEASE_KEY;
 if (!secret || !/^[a-f0-9]{64}$/.test(secret)) throw new Error('JADE_RELEASE_KEY is missing or invalid.');
@@ -93,8 +130,9 @@ try {
   if(spawnSync('tar',['-xzf','-','-C',join(unpack,'review')],{input:pages}).status!==0) throw Error('Speaking pictures missing');
   addNplAudioControls(reviewFiles);
   enhanceReview(reviewFiles);
-  reviewFiles['app.js']=wireListening(reviewFiles['app.js'],true);
-  reviewFiles['index.html']=reviewFiles['index.html'].replace(/app\.js(?:\?[\w=-]+)?/g,'app.js?v=listen7');
+  const uk=installUK(unpack);
+  reviewFiles['app.js']=applyUK(wireListening(reviewFiles['app.js'],true),true,uk);
+  reviewFiles['index.html']=reviewFiles['index.html'].replace(/app\.js(?:\?[\w=-]+)?/g,'app.js?v=uk8');
   for(const name of ["listening-media","practice-media","prompt-media","model-media","extra-media","more-media","voice0","voice1","voice2","voice3","pix0","pix1","pix2","pix3"]){
   const media=spawnSync("tar",["-xzf","npl-release/"+name+".tgz","-C",join(unpack,"review")],{stdio:"inherit"});
   if(media.status!==0) throw Error("Could not install listening media");
@@ -132,8 +170,8 @@ try {
     if(spawnSync('tar',['-xzf','-','-C',starter],{input:payload}).status!==0)throw Error('Starters resources missing');
   }
   for(const f of ['index.html','learn.js','class.css'])cpSync(join('starter',f),join(starter,f));
-  writeFileSync(join(starter,'learn.js'),wireListening(readFileSync('starter/learn.js','utf8'),false));
-  writeFileSync(join(starter,'index.html'),readFileSync('starter/index.html','utf8').replace('learn.js?v=deck-9','learn.js?v=listen7'));
+  writeFileSync(join(starter,'learn.js'),applyUK(wireListening(readFileSync('starter/learn.js','utf8'),false),false,uk));
+  writeFileSync(join(starter,'index.html'),readFileSync('starter/index.html','utf8').replace('learn.js?v=deck-9','learn.js?v=uk8'));
   cpSync('starter/hub.html',join(unpack,'index.html'));
   cpSync(unpack,'public/npl',{recursive:true});
   const vars=join(temp,'runtime.json');
