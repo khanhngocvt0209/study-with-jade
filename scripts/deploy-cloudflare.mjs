@@ -8,6 +8,50 @@ import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { addNplAudioControls } from './npl-audio-controls.mjs';
 
+
+// One controller for both NPL listening pages. Keep native seek and pause.
+function installListeningPlayer(){
+  const channel=typeof BroadcastChannel==='function'?new BroadcastChannel('npl-listening-v1'):null;
+  let current=null;
+  function stop(){
+    current=null;
+    document.querySelectorAll('audio').forEach(a=>a.pause());
+    document.querySelector('#repeat')?.dispatchEvent(new Event('npl-stop'));
+  }
+  if(channel)channel.onmessage=stop;
+  window.addEventListener('pagehide',stop);
+  window.addEventListener('hashchange',stop,true);
+  document.addEventListener('play',e=>{
+    const a=e.target;
+    if(!(a instanceof HTMLAudioElement))return;
+    if(a.paused||!a.isConnected){e.stopImmediatePropagation();a.pause();return}
+    if(current&&current!==a)current.pause();
+    current=a;
+    a.preservesPitch=true;
+    document.querySelectorAll('audio').forEach(b=>{if(b!==a)b.pause()});
+    channel?.postMessage('stop');
+  },true);
+  new MutationObserver(()=>{
+    if(current&&!current.isConnected){current.pause();current=null}
+  }).observe(document.documentElement,{childList:true,subtree:true});
+}
+function wireListening(code,pre){
+  const rates='[0.5,0.65,0.75,0.8,0.9,1,1.1,1.25,1.5]';
+  if(pre){
+    code=code.replace('const speeds = [0.8, 0.9, 1, 1.1, 1.25];','const speeds = '+rates+';')
+      .replace('let audioSpeed = 1;','let audioSpeed = 0.8;')
+      .replace('audioSpeed=1;','')
+      .replace('const src = clip.dataset.src;', 'audioResources.push(()=>clip.pause()); const src = clip.dataset.src;')
+      .replace('audioResources.push(stop);',"button.addEventListener('npl-stop',stop); audioResources.push(stop);")
+      .replace("clip.addEventListener('error', showError);","clip.addEventListener('error', showError); clip.addEventListener('loadedmetadata',()=>{clip.playbackRate=audioSpeed;clip.preservesPitch=true});");
+  }else{
+    code=code.replaceAll('[.8,.9,1,1.1,1.25]',rates)
+      .replace('?progress.speed:1','?progress.speed:0.9')
+      .replace('<audio controls preload','<audio controls controlslist="noplaybackrate" preload');
+  }
+  return "'use strict';\n("+installListeningPlayer.toString()+")();\n"+code;
+}
+
 const config = JSON.parse(process.env.JADE_RELEASE_CONFIG || '{}');
 const secret = config.JADE_RELEASE_KEY;
 if (!secret || !/^[a-f0-9]{64}$/.test(secret)) throw new Error('JADE_RELEASE_KEY is missing or invalid.');
@@ -49,6 +93,8 @@ try {
   if(spawnSync('tar',['-xzf','-','-C',join(unpack,'review')],{input:pages}).status!==0) throw Error('Speaking pictures missing');
   addNplAudioControls(reviewFiles);
   enhanceReview(reviewFiles);
+  reviewFiles['app.js']=wireListening(reviewFiles['app.js'],true);
+  reviewFiles['index.html']=reviewFiles['index.html'].replace(/app\.js(?:\?[\w=-]+)?/g,'app.js?v=listen7');
   for(const name of ["listening-media","practice-media","prompt-media","model-media","extra-media","more-media","voice0","voice1","voice2","voice3","pix0","pix1","pix2","pix3"]){
   const media=spawnSync("tar",["-xzf","npl-release/"+name+".tgz","-C",join(unpack,"review")],{stdio:"inherit"});
   if(media.status!==0) throw Error("Could not install listening media");
@@ -86,6 +132,8 @@ try {
     if(spawnSync('tar',['-xzf','-','-C',starter],{input:payload}).status!==0)throw Error('Starters resources missing');
   }
   for(const f of ['index.html','learn.js','class.css'])cpSync(join('starter',f),join(starter,f));
+  writeFileSync(join(starter,'learn.js'),wireListening(readFileSync('starter/learn.js','utf8'),false));
+  writeFileSync(join(starter,'index.html'),readFileSync('starter/index.html','utf8').replace('learn.js?v=deck-9','learn.js?v=listen7'));
   cpSync('starter/hub.html',join(unpack,'index.html'));
   cpSync(unpack,'public/npl',{recursive:true});
   const vars=join(temp,'runtime.json');
