@@ -113,7 +113,7 @@ function balancedCards(){
 function talkHome(){
  frame('<section class="sky"><div><p>SPEAKING CARDS</p><h1>Let’s talk!</h1><strong>Look. Listen. Say it!</strong></div>'+bunny+'</section>'+
  '<div class="talkstart"><a href="#talk-random" class="btn cream">Random cards</a><span>110 cards · All 5 units in every set of 5</span></div>'+
- '<h2>Speaking tests</h2><div class="playlinks">'+mockSets.map((t,i)=>'<a href="#talk-test'+(i+1)+'">'+glyph('speak')+'Test 0'+(i+1)+'<small>12 cards</small></a>').join('')+'</div>'+
+ '<h2>Speaking tests</h2><div class="actions"><a class="btn" href="#talk-mix">Mix speaking tests</a><a class="btn cream" href="#shadow">Shadowing</a></div><div class="playlinks">'+mockSets.map((t,i)=>'<a href="#talk-test'+(i+1)+'">'+glyph('speak')+'Test 0'+(i+1)+'<small>12 cards</small></a>').join('')+'</div>'+
  '<h2>Choose a unit</h2><div class="cards sounds units">'+reviewUnits.map((u,i)=>'<a class="tile" href="#talk-unit'+u+'"><span class="icon-tile">'+glyph(listeningSets[i+3][2])+'</span><h3>'+unitLabel(u)+'</h3><p>'+escape(unitBank[i][1])+'</p><span class="meta">22 cards</span></a>').join('')+'</div><a class="btn secondary classic" href="#talk-original">Original 10 cards</a>')
 }
 function viewCard(c){
@@ -128,12 +128,12 @@ function viewCard(c){
 }
 function talking(mode,again){
  const test=mode.startsWith('test'),random=mode==='random';
- const queue=again?fresh(mode+'-redo',again):test?newTest(mode):random?balancedCards():fresh(mode,talkCards.filter(x=>x.unit===Number(mode.at(-1))));
+ const queue=again?fresh(mode+'-redo',again):mode==='mixed'?mixDeck(mixedOptions):test?newTest(mode):random?balancedCards():fresh(mode,talkCards.filter(x=>x.unit===Number(mode.at(-1))));
  let i=0,hide=false,autoplay=false;
  const flag=new Set();
  function show(){
   const c=queue[i];
-  const label=again?'Review · '+unitLabel(c.unit):test?'Test 0'+mode.at(-1)+' · Part '+(i<4?'A':i<6?'B':'C'):unitLabel(c.unit);
+  const label=again?'Review · '+unitLabel(c.unit):mode==='mixed'?'Mix · '+unitLabel(c.unit):test?'Test 0'+mode.at(-1)+' · Part '+(i<4?'A':i<6?'B':'C'):unitLabel(c.unit);
   frame('<header class="talktools"><a class="return" href="#speak">All cards</a><label><input type="checkbox" id="auto" '+(autoplay?'checked':'')+'> Auto play</label><label><input id="blind" type="checkbox" '+(hide?'checked':'')+'> Hide text</label></header>'+
    '<section class="panel talking"><div class="progress-head"><strong>'+label+'</strong><span>'+(i+1)+' / '+queue.length+'</span></div><div class="meter"><span style="width:'+100*(i+1)/queue.length+'%"></span></div>'+
    '<div class="visual">'+viewCard(c)+'</div><h2 class="prompt" '+(hide?'hidden':'')+'>'+escape(c.q)+'</h2>'+
@@ -141,6 +141,7 @@ function talking(mode,again){
    '<div class="actions"><button class="btn secondary" id="prev" '+(!i?'disabled':'')+'>Back</button><button class="btn cream" id="flip">Show answer</button><button class="btn" id="forward">'+(i===queue.length-1?'Finish':random?'Next random card':'Next card')+'</button></div>'+
    '<div class="modelcard" hidden><small>Sample answer</small><h2>'+escape(c.a)+'</h2>'+audioControls('sounds/a'+c.id,'Hear the answer')+'</div>'+
    '<label class="flag"><input type="checkbox" '+(flag.has(c)?'checked':'')+'> Practise again</label></section>');
+  if(mode==='mixed'){by('.talktools a').href='#talk-mix';by('.talktools a').textContent='Change mix'}
   const clip=by('audio');
   if(autoplay)clip.addEventListener('canplay',()=>{if(clip.isConnected)clip.play().catch(()=>{})},{once:true});
   bindAudio();
@@ -163,4 +164,82 @@ function talking(mode,again){
   main.scrollIntoView()
  }
  show()
+}
+
+// Keep cards and pictures together, including questions shared by two tests.
+let mixedOptions={sets:[0,1,2,3],size:12};
+function mixDeck({sets,size}){
+ const pools=shuffled(sets).map(i=>shuffled(mockSets[i].map(id=>talkCards.find(c=>c.id===id))));
+ const seen=new Set(),deck=[];
+ while(pools.some(p=>p.length)){
+  for(const pool of pools){
+   while(pool.length){
+    const c=pool.pop(),key=c.q+'|'+c.a;
+    if(seen.has(key))continue;
+    seen.add(key);deck.push(c);break
+   }
+  }
+ }
+ return fresh('mixed-speaking',deck.slice(0,size));
+}
+function mixSetup(){
+ frame('<section class="panel echo"><a class="return" href="#speak">Speaking</a><h1>Mix speaking tests</h1><p>Choose your tests. Each question and answer pair appears once.</p><div class="actions">'+mockSets.map((_,i)=>'<label class="btn secondary"><input type="checkbox" name="source" value="'+i+'" '+(mixedOptions.sets.includes(i)?'checked':'')+'> Test 0'+(i+1)+'</label>').join('')+'</div><p><label>Questions <select id="amount">'+[6,12,18,48].map(n=>'<option value="'+n+'" '+(n===mixedOptions.size?'selected':'')+'>'+(n===48?'All':n)+'</option>').join('')+'</select></label></p><p role="status" id="available"></p><button class="btn" id="beginMix">Start mix</button></section>');
+ function update(){
+  const sets=Array.from(main.querySelectorAll('[name=source]:checked'),b=>Number(b.value));
+  const size=Number(by('#amount').value);
+  const total=new Set(sets.flatMap(i=>mockSets[i]).map(id=>{const c=talkCards.find(x=>x.id===id);return c.q+'|'+c.a})).size;
+  by('#available').textContent=total?Math.min(total,size)+' of '+total+' different questions':'Choose at least one test.';
+  by('#beginMix').disabled=!total;
+  if(total)mixedOptions={sets,size}
+ }
+ main.querySelectorAll('[name=source],#amount').forEach(b=>b.onchange=update);
+ update();by('#beginMix').onclick=()=>talking('mixed');
+}
+const shadowIds=["number","plus1","colour","these","count","letter","got","fingers","tail","face","have","ears2","read","boy","girl","group7","books","where","kick","bike","now","can","play8","fav","fly","kite","love","cakes","music","best"];
+const shadowSpeech=["What number is it?","It’s twelve.","It's seventeen.","What colour is it?","It’s blue.","What are these?","They’re apples.","How many kites are there?","There are two kites.","What letter is this?","It’s G.","How many legs has the monster got?","It’s got two legs.","How many ears has it got?","It’s got two ears.","Has it got a tail?","Yes, it has.","Has the monster got two eyes?","No, it hasn’t. It’s got three eyes.","Have the monsters got three eyes each?","Yes, they have.","Have the monsters got long ears?","No, they haven’t.","What is she doing?","She’s reading a book.","What is the boy doing?","He’s painting a picture.","What is the girl doing?","What are they doing?","He’s painting and she’s reading.","How many books are there?","There are four books.","Where is the rubber?","It’s on the desk.","What is he doing?","He’s kicking the ball.","She’s riding a bike.","What are you doing?","I’m riding a bike.","Can you play football?","Yes, I can.","What sport can you play?","I can play basketball.","What is your favourite sport?","My favourite sport is badminton.","What is your hobby?","I like flying a kite.","Do you like flying a kite?","Yes, I do.","Do you love singing songs?","Do you enjoy making cakes?","No, I don’t.","What do you like doing?","I like listening to music.","What is your favourite hobby?","My favourite hobby is playing the piano."];
+function shadowHome(){
+ frame('<section class="sky"><div><p>SPEAKING</p><h1>Shadowing</h1><strong>Listen. Copy the voice. Try without words.</strong></div>'+bunny+'</section><div class="cards sounds units">'+[0,6,7,8,9,'mix'].map(u=>'<a class="tile" href="#shadow'+u+'"><span class="icon-tile">'+glyph('speak')+'</span><h3>'+(u==='mix'?'All units · Mix':unitLabel(u))+'</h3><span class="meta">'+(u==='mix'?30:6)+' dialogues</span></a>').join('')+'</div>')
+}
+function shadowRound(u){
+ const rows=shadowIds.map(id=>talkCards.find(c=>c.id===id));
+ const deck=u==='mix'?fresh('shadow-mix',rows):rows.filter(c=>c.unit===Number(u));
+ let pos=0,hidden=false;
+ function render(){
+  const c=deck[pos];
+  function line(t,label){return '<h2 class="prompt" '+(hidden?'hidden':'')+'>'+escape(t)+'</h2>'+audioControls('shadow/'+shadowSpeech.indexOf(t),label)}
+  frame('<section class="panel echo"><div class="progress-head"><a class="return" href="#shadow">Shadowing</a><strong>'+unitLabel(c.unit)+' · '+(pos+1)+' / '+deck.length+'</strong></div><div class="visual">'+viewCard(c)+'</div><div class="actions"><button class="btn" id="repeat">Listen & repeat</button><label><input id="hideWords" type="checkbox" '+(hidden?'checked':'')+'> Hide text</label></div><p role="status" id="cue">Listen, then say each line.</p>'+line(c.q,'Question')+line(c.a,'Answer')+'<div class="actions"><button class="btn secondary" id="prev" '+(!pos?'disabled':'')+'>Back</button><button class="btn" id="next">'+(pos+1===deck.length?'Finish':'Next')+'</button></div></section>');
+  const clips=[...main.querySelectorAll('audio')],btn=by('#repeat'),cue=by('#cue');
+  let timer,run=0,active=false,expected=null;
+  function stop(){
+   run++;active=false;clearTimeout(timer);expected=null;
+   clips.forEach(a=>{a.onended=null;a.pause()});btn.textContent='Listen & repeat';cue.textContent='Ready?'
+  }
+  btn.addEventListener('npl-stop',stop);
+  audioResources.push(stop);
+  btn.disabled=true;
+  for(const a of clips){
+   a.addEventListener('loadedmetadata',()=>btn.disabled=!clips.every(x=>x.readyState>=1));
+   a.addEventListener('play',()=>{if(active&&expected!==a){clearTimeout(timer);active=false;run++;clips.forEach(x=>x.onended=null);btn.textContent='Listen & repeat';cue.textContent='Listen to one line.'}});
+   a.closest('.npl-audio').querySelectorAll('button,audio').forEach(x=>x.addEventListener('pointerdown',()=>{if(active)stop()}))
+  }
+  bindAudio();
+  function play(i,token){
+   if(token!==run||!btn.isConnected)return;
+   const a=expected=clips[i];a.currentTime=0;cue.textContent=i?'Listen to the answer.':'Listen to the question.';
+   a.onended=()=>{
+    if(token!==run)return;
+    expected=null;cue.textContent='Your turn!';
+    timer=setTimeout(()=>{if(token!==run)return;if(!i)play(1,token);else{stop();cue.textContent='Well done!'}},Math.max(3000,a.duration*1200/a.playbackRate+700))
+   };
+   a.play().catch(()=>{if(token===run){stop();cue.textContent='Tap play to try again.'}})
+  }
+  btn.onclick=()=>{if(active)return stop();stop();active=true;btn.textContent='Stop';play(0,run)};
+  by('#hideWords').onchange=e=>{hidden=e.target.checked;main.querySelectorAll('.prompt').forEach(h=>h.hidden=hidden)};
+  by('#prev').onclick=()=>{if(pos){pos--;render()}};
+  by('#next').onclick=()=>{if(++pos<deck.length)return render();
+   frame('<section class="panel echo"><h2>Well done!</h2><p>'+deck.length+' dialogues reviewed.</p><div class="actions"><button id="againShadow" class="btn">Try again</button><a class="btn secondary" href="#shadow">All units</a></div></section>');
+   by('#againShadow').onclick=()=>shadowRound(u)
+  }
+ }
+ render()
 }
