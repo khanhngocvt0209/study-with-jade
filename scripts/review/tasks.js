@@ -215,7 +215,8 @@ function shadowRound(u){
    clips.forEach(a=>{a.onended=null;a.pause()});btn.textContent='Listen & repeat';cue.textContent='Ready?'
   }
   btn.addEventListener('npl-stop',stop);
-  audioResources.push(stop);
+  // Keep the legacy echo player's build-time stop hook scoped to that player.
+  audioResources.push(()=>stop());
   btn.disabled=true;
   for(const a of clips){
    a.addEventListener('loadedmetadata',()=>btn.disabled=!clips.every(x=>x.readyState>=1));
