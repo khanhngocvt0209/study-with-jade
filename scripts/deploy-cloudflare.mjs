@@ -131,17 +131,17 @@ try {
   addNplAudioControls(reviewFiles);
   enhanceReview(reviewFiles);
   const uk=installUK(unpack);
-  const shadowArchive=readFileSync('npl-release/shadow1.tgz');
-  if(createHash('sha256').update(shadowArchive).digest('hex')!=='ee8499e2788c7e0826131154fa02e91a3c3caa8821682bbeaa0071a75721b38d')throw Error('Invalid shadow audio archive');
-  const shadowDir=join(unpack,'shadow1');
+  const shadowArchive=readFileSync('npl-release/shadow-us1.tgz');
+  if(createHash('sha256').update(shadowArchive).digest('hex')!=='63fad890635aa4a1a3dcf9dae749df1604bd7ee8a252e81bd46c455c61ba61b1')throw Error('Invalid shadow audio archive');
+  const shadowDir=join(unpack,'shadow-us1');
   mkdirSync(shadowDir,{recursive:true});
   if(spawnSync('tar',['-xzf','-','-C',shadowDir],{input:shadowArchive}).status!==0)throw Error('Shadow extraction failed');
   for(let i=0;i<56;i++){
     if(readFileSync(join(shadowDir,i+'.mp3')).length<2000)throw Error('Missing shadow model '+i);
-    uk.paths['shadow/'+i]='/npl/shadow1/'+i+'.mp3';
+    uk.paths['shadow/'+i]='/npl/shadow-us1/'+i+'.mp3';
   }
   reviewFiles['app.js']=applyUK(wireListening(reviewFiles['app.js'],true),true,uk);
-  reviewFiles['index.html']=reviewFiles['index.html'].replace(/app\.js(?:\?[\w=-]+)?/g,'app.js?v=shadow2');
+  reviewFiles['index.html']=reviewFiles['index.html'].replace(/app\.js(?:\?[\w=-]+)?/g,'app.js?v=shadow-us1');
   for(const name of ["listening-media","practice-media","prompt-media","model-media","extra-media","more-media","voice0","voice1","voice2","voice3","pix0","pix1","pix2","pix3"]){
   const media=spawnSync("tar",["-xzf","npl-release/"+name+".tgz","-C",join(unpack,"review")],{stdio:"inherit"});
   if(media.status!==0) throw Error("Could not install listening media");
