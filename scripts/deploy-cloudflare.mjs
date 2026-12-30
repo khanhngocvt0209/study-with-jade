@@ -42,7 +42,7 @@ function wireListening(code,pre){
       .replace('let audioSpeed = 1;','let audioSpeed = 0.8;')
       .replace('audioSpeed=1;','')
       .replace('const src = clip.dataset.src;', 'audioResources.push(()=>clip.pause()); const src = clip.dataset.src;')
-      .replace('audioResources.push(stop);',"button.addEventListener('npl-stop',stop); audioResources.push(stop);")
+      .replace('audioResources.push(stop);',"by('#repeat')?.addEventListener('npl-stop',stop); audioResources.push(stop);")
       .replace("clip.addEventListener('error', showError);","clip.addEventListener('error', showError); clip.addEventListener('loadedmetadata',()=>{clip.playbackRate=audioSpeed;clip.preservesPitch=true});");
   }else{
     code=code.replaceAll('[.8,.9,1,1.1,1.25]',rates)
@@ -141,7 +141,7 @@ try {
     uk.paths['shadow/'+i]='/npl/shadow1/'+i+'.mp3';
   }
   reviewFiles['app.js']=applyUK(wireListening(reviewFiles['app.js'],true),true,uk);
-  reviewFiles['index.html']=reviewFiles['index.html'].replace(/app\.js(?:\?[\w=-]+)?/g,'app.js?v=shadow1');
+  reviewFiles['index.html']=reviewFiles['index.html'].replace(/app\.js(?:\?[\w=-]+)?/g,'app.js?v=shadow2');
   for(const name of ["listening-media","practice-media","prompt-media","model-media","extra-media","more-media","voice0","voice1","voice2","voice3","pix0","pix1","pix2","pix3"]){
   const media=spawnSync("tar",["-xzf","npl-release/"+name+".tgz","-C",join(unpack,"review")],{stdio:"inherit"});
   if(media.status!==0) throw Error("Could not install listening media");
